@@ -15,8 +15,8 @@ STATE = os.path.join(ROOT, 'progress.json')
 BACKUPS = os.path.join(ROOT, 'backups')
 SEED = os.path.join(ROOT, 'cache', 'questions.json')   # question bank saved by the first browser to download it
 KEEP_BACKUPS = 30
-# The published website may use this local app's data (progress, questions) when the user connects them.
-WEB_ORIGINS = {'https://bengreff.github.io'}
+# Allowed origins for API requests
+WEB_ORIGINS = {'*'}
 VERSION = '1.3.0'
 LOCK = threading.Lock()
 
@@ -89,7 +89,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')  # always serve the current app files
         origin = self.headers.get('Origin')
-        if origin in WEB_ORIGINS and self.path.startswith('/api/'):
+        if origin and self.path.startswith('/api/'):
             self.send_header('Access-Control-Allow-Origin', origin)
             self.send_header('Vary', 'Origin')
             self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
@@ -98,7 +98,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
     def do_OPTIONS(self):
-        self.send_response(204 if self.headers.get('Origin') in WEB_ORIGINS else 403)
+        self.send_response(204)
+        self.send_header('Access-Control-Allow-Origin', self.headers.get('Origin', '*'))
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
         self.send_header('Content-Length', '0')
         self.end_headers()
 

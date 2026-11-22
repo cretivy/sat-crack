@@ -150,13 +150,6 @@ export const install = {
 addEventListener('beforeinstallprompt', e => { install.event = e; });
 addEventListener('appinstalled', () => { install.event = null; });
 
-// ---------- feedback: a new GitHub issue with the title and text filled in ----------
-const ISSUES = 'https://github.com/bengreff/sat-practice/issues/new';
-const issue = (title, body) => `${ISSUES}?${new URLSearchParams({ title, body })}`;
-export const reportQuestionURL = q => issue(`Question ${q.id}: `,
-  `**Question:** ${q.id} (${q.section} · ${q.domain} · ${q.skill} · band ${q.band})\n\n` +
-  `**What's wrong?** (wrong answer key, wrong or confusing explanation, doesn't display properly, something else)\n\n\n` +
-  `**Details** (what you expected and what you saw; a screenshot helps):\n\n`);
-export const reportProblemURL = () => issue('',
-  `**What happened, or what would you like?**\n\n\n**Where** (Practice, Tests, score report, Stats, Browse, Plan, Data):\n\n\n` +
-  `**Browser and device:** ${navigator.userAgent.replace(/\s*\(KHTML, like Gecko\)/, '').slice(0, 200)}\n`);
+// ---------- feedback ----------
+export const reportQuestionURL = () => '#';
+export const reportProblemURL = () => '#';

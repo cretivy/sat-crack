@@ -5,8 +5,8 @@ import { $, esc, fmtDate, toast, n, install, reportProblemURL } from './util.js'
 import { exportBank, importBank } from './bank.js';
 import { addQuestions } from './data.js';
 
-export const REPO = 'bengreff/sat-practice';
-export const WEB_URL = 'https://bengreff.github.io/sat-practice/';
+export const REPO = '';
+export const WEB_URL = '';
 
 export async function renderData(view, { resync, reload }) {
   const info = await metaGet('bankSynced');
@@ -45,15 +45,6 @@ export async function renderData(view, { resync, reload }) {
         : install.ios() ? 'On iPhone or iPad: tap the Share button in Safari, then <b>Add to Home Screen</b>.'
         : 'In Chrome or Edge, use the install icon in the address bar, or the browser menu › <b>Install SAT Practice</b> (on Android: <b>Add to Home screen</b>).'}</p>
       ${install.event && !install.standalone() ? '<p><button class="btn" id="d-install">Install app</button></p>' : ''}</div>
-    <div class="panel"><h3>Feedback</h3>
-      <p>Found a wrong answer key, a question that doesn't display properly, or a bug? Every question has a <b>Report</b> link next to
-        its number. For anything else: <a href="${reportProblemURL()}" target="_blank" rel="noopener">report a problem or suggest something</a>
-        (on GitHub; a free account is needed).</p></div>
-    <div class="panel"><h3>Use it on another device</h3>
-      <p><b>Any browser, phone included:</b> <a href="${WEB_URL}">${WEB_URL}</a> (downloads the questions on first open).</p>
-      <p><b>Local app</b> (saves progress to a file; needs Python 3):</p>
-      <p class="small">Mac / Linux, in Terminal:</p><pre>curl -fsSL https://raw.githubusercontent.com/${REPO}/main/install.sh | bash</pre>
-      <p class="small">Windows, in PowerShell:</p><pre>irm https://raw.githubusercontent.com/${REPO}/main/install.ps1 | iex</pre></div>
     <div class="panel danger"><h3>Reset</h3>
       <p>Erase all answers, notes, flags and tests on this device${onServer ? ' (the local app keeps a backup file)' : ''}. Settings and your score plan are kept.</p>
       <p><button class="btn-lite" id="d-reset">Reset progress</button></p></div>

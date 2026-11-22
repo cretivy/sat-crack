@@ -1,9 +1,9 @@
 # SAT Practice installer for Windows.
-#   irm https://raw.githubusercontent.com/bengreff/sat-practice/main/install.ps1 | iex
+#   irm #/sat-mock/main/install.ps1 | iex
 # Installs (or updates) the app in %USERPROFILE%\SATPractice, adds a desktop shortcut, and starts it.
 # Your progress (progress.json, backups\) is never touched by an update.
 $ErrorActionPreference = 'Stop'
-$Repo = 'bengreff/sat-practice'
+$Repo = 'sat-mock'
 $Dest = if ($env:SAT_PRACTICE_DIR) { $env:SAT_PRACTICE_DIR } else { Join-Path $HOME 'SATPractice' }
 $Zip = "https://codeload.github.com/$Repo/zip/refs/heads/main"
 

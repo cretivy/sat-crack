@@ -300,7 +300,7 @@ export function runTest(view, t, onExit, onFinish) {
         <span class="menu-wrap"><button class="tool-btn" data-t="more" aria-haspopup="true">More ▾</button>
           <span class="menu" hidden><span class="menu-row">Text size <span><button data-t="ts-" aria-label="Smaller text">A−</button>
             <b class="ts-val">${textScale.label(textScale.get())}</b><button data-t="ts+" aria-label="Larger text">A+</button></span></span>
-            <button data-t="keys">Keyboard shortcuts</button><a data-t="report" href="#" target="_blank" rel="noopener">Report a problem with this question</a>
+            <button data-t="keys">Keyboard shortcuts</button>
             <button data-t="exit">Save and exit</button></span></span>
       </div></div>
     <div class="run-main"></div>
@@ -348,10 +348,8 @@ export function runTest(view, t, onExit, onFinish) {
     $('.navbtn', view).textContent = i < m.ids.length ? `Question ${i + 1} of ${m.ids.length} ▴` : 'Review ▴';
     $('.back', view).disabled = i === 0;
     $('.next', view).textContent = i >= m.ids.length ? 'Submit' : 'Next';
-    const report = $('[data-t=report]', view);
-    if (i >= m.ids.length) { report.href = reportProblemURL(); return review(); }
+    if (i >= m.ids.length) return review();
     const q = bank.byId.get(m.ids[i]);
-    report.href = reportQuestionURL(q);
     // R&W passage on the left, question on the right; math grid-ins show the entry rules on the left, as in Bluebook
     const left = rw && q.stimulus ? `<div class="stimulus hl-area zoomable">${q.stimulus}</div>` : !rw && q.type !== 'mcq' ? `<div class="spr-rules zoomable">${SPR_RULES}</div>` : '';
     main.innerHTML = `<div class="rq${left ? ' split' : ''}"${left && t.split ? ` style="--split:${t.split}fr"` : ''}>

@@ -7,8 +7,7 @@ export function setFlag(id, on) { state.flags[id] = { on, u: Date.now() }; save(
 
 export function metaLine(q) {
   return `<span>${esc(q.section)} · ${esc(q.domain)} · ${esc(q.skill)}</span>
-    <span class="meta-r"><span class="band b${q.band}" title="College Board difficulty: ${q.difficulty}, score band ${q.band} of 7">Band ${q.band}</span><span class="qid">#${q.id}</span>
-      <a class="report" href="${reportQuestionURL(q)}" target="_blank" rel="noopener" title="Report a wrong answer key or a display problem (opens GitHub; needs a free account)">Report</a></span>`;
+    <span class="meta-r"><span class="band b${q.band}" title="Difficulty: ${q.difficulty}, Band ${q.band}">Band ${q.band}</span><span class="qid">#${q.id}</span></span>`;
 }
 
 // Body markup: passage, stem, choices (or grid-in box). Choices carry a strike-out button.

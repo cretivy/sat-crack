@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # SAT Practice installer for macOS and Linux.
-#   curl -fsSL https://raw.githubusercontent.com/bengreff/sat-practice/main/install.sh | bash
+#   curl -fsSL #/sat-mock/main/install.sh | bash
 # Installs (or updates) the app in ~/SATPractice, adds a launcher, and starts it.
 # Your progress (progress.json, backups/) is never touched by an update.
 set -euo pipefail
 
-REPO="bengreff/sat-practice"
+REPO="sat-mock"
 DEST="${SAT_PRACTICE_DIR:-$HOME/SATPractice}"
 SRC="${SAT_PRACTICE_TARBALL:-https://codeload.github.com/$REPO/tar.gz/refs/heads/main}"
 

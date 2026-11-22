@@ -137,9 +137,8 @@ onSync(({ serverOk }) => {
   el.classList.toggle('linked', linked && serverOk);
 });
 
-// ---------- install button, feedback link, text size ----------
+// ---------- install button, text size ----------
 textScale.apply();
-$('#report-link').href = reportProblemURL();
 const installBtn = $('#install');
 const paintInstall = () => { installBtn.hidden = !install.event || install.standalone(); };
 addEventListener('beforeinstallprompt', () => setTimeout(paintInstall));
