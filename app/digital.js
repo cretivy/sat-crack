@@ -511,8 +511,10 @@ function showBreak(view, t, onExit, onFinish) {
 }
 
 export const progressText = t => {
+  if (!t || !t.stage) return '';
   if (t.stage.phase === 'break') return 'on break';
-  const m = t.modules[t.stage.i];
-  return `${SPEC[m.sec].name} module ${m.kind === 'm1' ? 1 : 2}, question ${Math.min(m.idx + 1, m.ids.length)} of ${m.ids.length}`;
+  const m = t.modules?.[t.stage.i];
+  if (!m || !SPEC[m.sec]) return 'in progress';
+  return `${SPEC[m.sec].name} module ${m.kind === 'm1' ? 1 : 2}, question ${Math.min((m.idx || 0) + 1, m.ids?.length || 0)} of ${m.ids?.length || 0}`;
 };
 export { scoredIds };

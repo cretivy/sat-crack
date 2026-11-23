@@ -24,9 +24,9 @@ const setTiming = v => {
 };
 
 async function loadPredictionData() {
-  if (predData && predData.questions?.length === 98) return predData;
+  if (predData && predData.questions?.length) return predData;
   try {
-    const r = await fetch('data/predictions_dec5.json');
+    const r = await fetch('data/predictions_dec5.json', { cache: 'no-store' });
     if (r.ok) {
       predData = await r.json();
       if (predData?.questions?.length) {
@@ -58,15 +58,19 @@ export function run(t) {
   runTest(view, t, exit, report);
 }
 
-const isPredTest = t => t.kind === 'digital' && !t.deleted && (
-  t.name.includes('Prediction') ||
-  t.fixedModules?.some(m => m.ids?.some(id => id.startsWith('dec5-')))
+const isPredTest = t => t && t.kind === 'digital' && !t.deleted && (
+  (t.name || '').includes('Prediction') ||
+  t.fixedModules?.some(m => m?.ids?.some(id => typeof id === 'string' && id.startsWith('dec5-')))
 );
 
 export async function renderPredictions(v) {
   view = v;
   keys.ctl = null;
-  await loadPredictionData();
+  try {
+    await loadPredictionData();
+  } catch (err) {
+    console.warn('Error fetching prediction questions:', err);
+  }
 
   const timing = getTiming();
   const allTests = state.tests || [];
@@ -178,11 +182,14 @@ export async function renderPredictions(v) {
   `;
 
   // Timing change handler
-  $('.pred-timing', view).onchange = e => {
-    const tm = +e.target.value;
-    setTiming(tm);
-    renderPredictions(view);
-  };
+  const timingSelect = $('.pred-timing', view);
+  if (timingSelect) {
+    timingSelect.onchange = e => {
+      const tm = +e.target.value;
+      setTiming(tm);
+      renderPredictions(view);
+    };
+  }
 
   // Launch handlers
   view.querySelectorAll('[data-launch]').forEach(btn => {

@@ -86,6 +86,12 @@ export async function loginWithGoogle() {
   return await signInWithPopup(auth, googleProvider);
 }
 
+export async function resetPassword(email) {
+  if (!auth) throw new Error('Firebase service is not initialized');
+  const { sendPasswordResetEmail } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+  return await sendPasswordResetEmail(auth, email);
+}
+
 export async function logoutUser() {
   if (!auth) return;
   const { signOut } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
@@ -222,7 +228,7 @@ export function updateAuthUI() {
 }
 
 export function openAuthModal() {
-  let isSignup = false;
+  let mode = 'signin'; // 'signin' | 'signup' | 'forgot'
 
   openModal(card => {
     const render = () => {
@@ -232,23 +238,25 @@ export function openAuthModal() {
             <img src="icons/sat-logo.jpg" alt="Logo" style="width: 44px; height: 44px; border-radius: 10px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.15);">
             <h2 style="margin: 0 0 6px 0; color: #ffffff; font-size: 20px; font-weight: 700;">SAT Crack</h2>
             <p style="margin: 0; color: #a1a1aa; font-size: 13px;">
-              ${isSignup ? 'Create your student account to save scores' : 'Sign in to sync your mock test progress'}
+              ${mode === 'forgot' ? 'Enter your email to receive a password reset link' : (mode === 'signup' ? 'Create your student account to save scores' : 'Sign in to sync your mock test progress')}
             </p>
           </div>
 
-          <button id="btn-google-auth" class="btn-google-auth" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; border-radius: 8px; font-weight: 500; font-size: 13.5px; margin-bottom: 16px; background: #141417; border: 1px solid rgba(255, 255, 255, 0.12); color: #f4f4f5; cursor: pointer;">
-            <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/><path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.347 2.825.957 4.039l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/></svg>
-            Continue with Google
-          </button>
+          ${mode !== 'forgot' ? `
+            <button id="btn-google-auth" class="btn-google-auth" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; border-radius: 8px; font-weight: 500; font-size: 13.5px; margin-bottom: 16px; background: #141417; border: 1px solid rgba(255, 255, 255, 0.12); color: #f4f4f5; cursor: pointer;">
+              <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/><path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.347 2.825.957 4.039l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/></svg>
+              Continue with Google
+            </button>
 
-          <div class="auth-divider" style="display: flex; align-items: center; text-align: center; margin: 16px 0; color: #71717a; font-size: 12px;">
-            <div style="flex: 1; border-bottom: 1px solid rgba(255, 255, 255, 0.08);"></div>
-            <span style="padding: 0 10px;">or with email</span>
-            <div style="flex: 1; border-bottom: 1px solid rgba(255, 255, 255, 0.08);"></div>
-          </div>
+            <div class="auth-divider" style="display: flex; align-items: center; text-align: center; margin: 16px 0; color: #71717a; font-size: 12px;">
+              <div style="flex: 1; border-bottom: 1px solid rgba(255, 255, 255, 0.08);"></div>
+              <span style="padding: 0 10px;">or with email</span>
+              <div style="flex: 1; border-bottom: 1px solid rgba(255, 255, 255, 0.08);"></div>
+            </div>
+          ` : ''}
 
           <form id="auth-email-form" style="display: flex; flex-direction: column; gap: 12px;">
-            ${isSignup ? `
+            ${mode === 'signup' ? `
               <div>
                 <label style="display: block; font-size: 12px; font-weight: 500; margin-bottom: 4px; color: #d4d4d8;">Full Name</label>
                 <input type="text" id="auth-name" placeholder="John Doe" required style="width: 100%; padding: 9px 12px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; font-size: 13.5px; background: #141417; color: #ffffff;">
@@ -258,56 +266,100 @@ export function openAuthModal() {
               <label style="display: block; font-size: 12px; font-weight: 500; margin-bottom: 4px; color: #d4d4d8;">Email address</label>
               <input type="email" id="auth-email" placeholder="student@example.com" required style="width: 100%; padding: 9px 12px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; font-size: 13.5px; background: #141417; color: #ffffff;">
             </div>
-            <div>
-              <label style="display: block; font-size: 12px; font-weight: 500; margin-bottom: 4px; color: #d4d4d8;">Password</label>
-              <input type="password" id="auth-password" placeholder="At least 6 characters" required style="width: 100%; padding: 9px 12px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; font-size: 13.5px; background: #141417; color: #ffffff;">
-            </div>
+            ${mode !== 'forgot' ? `
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <label style="font-size: 12px; font-weight: 500; color: #d4d4d8; margin: 0;">Password</label>
+                  <button type="button" id="modal-forgot-btn" style="background: none; border: none; color: #a1a1aa; font-size: 11.5px; cursor: pointer; padding: 0; text-decoration: underline;">Forgot password?</button>
+                </div>
+                <input type="password" id="auth-password" placeholder="At least 6 characters" required style="width: 100%; padding: 9px 12px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; font-size: 13.5px; background: #141417; color: #ffffff;">
+              </div>
+            ` : ''}
 
-            <div id="auth-error-msg" class="auth-error-box" style="display: none; padding: 9px 12px; border-radius: 8px; font-size: 12.5px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5;"></div>
+            <div id="auth-error-msg" class="auth-error-box" style="display: none; padding: 9px 12px; border-radius: 8px; font-size: 12.5px;"></div>
 
             <button type="submit" id="auth-submit-btn" class="primary-submit-btn" style="width: 100%; padding: 10px; margin-top: 6px; font-weight: 600; font-size: 13.5px; background: #ffffff; color: #000000; border: none; border-radius: 8px; cursor: pointer;">
-              ${isSignup ? 'Create Account' : 'Sign In'}
+              ${mode === 'forgot' ? 'Send Reset Link' : (mode === 'signup' ? 'Create Account' : 'Sign In')}
             </button>
           </form>
 
           <div style="text-align: center; margin-top: 16px; font-size: 12.5px; color: #a1a1aa;">
-            ${isSignup ? `
+            ${mode === 'forgot' ? `
+              Remember your password? <button type="button" id="modal-back-signin" class="linkbtn" style="font-weight: 600; color: #ffffff;">Sign In</button>
+            ` : (mode === 'signup' ? `
               Already have an account? <button type="button" id="switch-auth-mode" class="linkbtn" style="font-weight: 600; color: #ffffff;">Sign In</button>
             ` : `
               Don't have an account? <button type="button" id="switch-auth-mode" class="linkbtn" style="font-weight: 600; color: #ffffff;">Create Account</button>
-            `}
+            `)}
           </div>
         </div>
       `;
 
       // Event handlers
-      $('#btn-google-auth', card).onclick = async () => {
-        try {
-          await loginWithGoogle();
-          closeModal();
-          toast('Signed in with Google successfully!');
-        } catch (e) {
-          showError(e.message);
-        }
-      };
+      const gBtn = $('#btn-google-auth', card);
+      if (gBtn) {
+        gBtn.onclick = async () => {
+          try {
+            await loginWithGoogle();
+            closeModal();
+            toast('Signed in with Google successfully!');
+          } catch (e) {
+            showError(friendlyAuthError(e.code || e.message));
+          }
+        };
+      }
 
-      $('#switch-auth-mode', card).onclick = () => {
-        isSignup = !isSignup;
-        render();
-      };
+      const forgotLink = $('#modal-forgot-btn', card);
+      if (forgotLink) {
+        forgotLink.onclick = () => {
+          mode = 'forgot';
+          render();
+        };
+      }
+
+      const backLink = $('#modal-back-signin', card);
+      if (backLink) {
+        backLink.onclick = () => {
+          mode = 'signin';
+          render();
+        };
+      }
+
+      const switchLink = $('#switch-auth-mode', card);
+      if (switchLink) {
+        switchLink.onclick = () => {
+          mode = mode === 'signup' ? 'signin' : 'signup';
+          render();
+        };
+      }
 
       $('#auth-email-form', card).onsubmit = async e => {
         e.preventDefault();
         const email = $('#auth-email', card).value.trim();
-        const pass = $('#auth-password', card).value;
-        const name = isSignup ? $('#auth-name', card)?.value.trim() : '';
+        const pass = $('#auth-password', card)?.value;
+        const name = mode === 'signup' ? $('#auth-name', card)?.value.trim() : '';
 
         const submitBtn = $('#auth-submit-btn', card);
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Please wait...';
 
+        if (mode === 'forgot') {
+          submitBtn.textContent = 'Sending email...';
+          try {
+            await resetPassword(email);
+            toast('Password reset link sent to ' + email + '! Check your inbox.');
+            showSuccess('Password reset link sent to ' + email + '. Check your inbox and spam folder.');
+          } catch (err) {
+            showError(friendlyAuthError(err.code || err.message));
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Reset Link';
+          }
+          return;
+        }
+
+        submitBtn.textContent = 'Please wait...';
         try {
-          if (isSignup) {
+          if (mode === 'signup') {
             await registerWithEmail(email, pass, name);
             toast('Account created and signed in successfully!');
           } else {
@@ -319,7 +371,7 @@ export function openAuthModal() {
           showError(friendlyAuthError(err.code || err.message));
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = isSignup ? 'Create Account' : 'Sign In';
+          submitBtn.textContent = mode === 'signup' ? 'Create Account' : 'Sign In';
         }
       };
     };
@@ -327,6 +379,20 @@ export function openAuthModal() {
     const showError = msg => {
       const el = $('#auth-error-msg', card);
       if (el) {
+        el.style.background = 'rgba(239, 68, 68, 0.1)';
+        el.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+        el.style.color = '#fca5a5';
+        el.textContent = msg;
+        el.style.display = 'block';
+      }
+    };
+
+    const showSuccess = msg => {
+      const el = $('#auth-error-msg', card);
+      if (el) {
+        el.style.background = 'rgba(34, 197, 94, 0.1)';
+        el.style.border = '1px solid rgba(34, 197, 94, 0.3)';
+        el.style.color = '#86efac';
         el.textContent = msg;
         el.style.display = 'block';
       }
@@ -386,33 +452,70 @@ export function setupAuthGate() {
   const tabSignIn = $('#gate-tab-signin');
   const tabSignUp = $('#gate-tab-signup');
   const nameField = $('#gate-name-field');
+  const passField = $('#gate-password-field');
+  const passInput = $('#gate-password');
+  const forgotBtn = $('#gate-forgot-btn');
+  const backBtn = $('#gate-back-btn');
+  const backWrap = $('#gate-forgot-back');
   const submitBtn = $('#gate-submit-btn');
   const errorBox = $('#gate-error-box');
 
-  let mode = 'signin'; // 'signin' | 'signup'
+  let mode = 'signin'; // 'signin' | 'signup' | 'forgot'
 
   const setMode = newMode => {
     mode = newMode;
-    if (tabSignIn && tabSignUp) {
-      tabSignIn.classList.toggle('on', mode === 'signin');
-      tabSignUp.classList.toggle('on', mode === 'signup');
-    }
-    if (nameField) {
-      nameField.style.display = mode === 'signup' ? 'block' : 'none';
-      const nameInput = $('#gate-name');
-      if (nameInput) nameInput.required = mode === 'signup';
-    }
-    if (submitBtn) {
-      submitBtn.textContent = mode === 'signup' ? 'Create Free Account' : 'Sign In';
+    const formHeader = $('.form-header h3', gate);
+    const formSubtitle = $('.form-header p', gate);
+    const divider = $('.auth-divider', gate);
+    const authTabs = $('.auth-tabs', gate);
+
+    if (mode === 'forgot') {
+      if (formHeader) formHeader.textContent = 'Reset Password';
+      if (formSubtitle) formSubtitle.textContent = 'Enter your email address to receive a secure password reset link.';
+      if (googleBtn) googleBtn.style.display = 'none';
+      if (divider) divider.style.display = 'none';
+      if (authTabs) authTabs.style.display = 'none';
+      if (nameField) nameField.style.display = 'none';
+      if (passField) passField.style.display = 'none';
+      if (passInput) passInput.required = false;
+      if (backWrap) backWrap.style.display = 'block';
+      if (submitBtn) submitBtn.textContent = 'Send Reset Link';
+    } else {
+      if (formHeader) formHeader.textContent = 'Get Started';
+      if (formSubtitle) formSubtitle.textContent = 'Sign in or create a student account to unlock full access and track your progress.';
+      if (googleBtn) googleBtn.style.display = 'flex';
+      if (divider) divider.style.display = 'flex';
+      if (authTabs) authTabs.style.display = 'flex';
+      if (passField) passField.style.display = 'block';
+      if (passInput) passInput.required = true;
+      if (backWrap) backWrap.style.display = 'none';
+
+      if (tabSignIn && tabSignUp) {
+        tabSignIn.classList.toggle('on', mode === 'signin');
+        tabSignUp.classList.toggle('on', mode === 'signup');
+      }
+      if (nameField) {
+        nameField.style.display = mode === 'signup' ? 'block' : 'none';
+        const nameInput = $('#gate-name');
+        if (nameInput) nameInput.required = mode === 'signup';
+      }
+      if (submitBtn) {
+        submitBtn.textContent = mode === 'signup' ? 'Create Free Account' : 'Sign In';
+      }
     }
     if (errorBox) {
       errorBox.style.display = 'none';
       errorBox.textContent = '';
+      errorBox.style.background = 'rgba(239, 68, 68, 0.1)';
+      errorBox.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+      errorBox.style.color = '#fca5a5';
     }
   };
 
   if (tabSignIn) tabSignIn.onclick = () => setMode('signin');
   if (tabSignUp) tabSignUp.onclick = () => setMode('signup');
+  if (forgotBtn) forgotBtn.onclick = () => setMode('forgot');
+  if (backBtn) backBtn.onclick = () => setMode('signin');
 
   if (googleBtn) {
     googleBtn.onclick = async () => {
@@ -439,6 +542,35 @@ export function setupAuthGate() {
       const pass = $('#gate-password')?.value;
       const name = $('#gate-name')?.value.trim();
 
+      if (mode === 'forgot') {
+        if (!email) return;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending email...';
+        try {
+          await resetPassword(email);
+          toast('Password reset link sent to ' + email + '! Check your inbox.');
+          if (errorBox) {
+            errorBox.style.background = 'rgba(34, 197, 94, 0.1)';
+            errorBox.style.borderColor = 'rgba(34, 197, 94, 0.3)';
+            errorBox.style.color = '#86efac';
+            errorBox.textContent = 'Password reset link sent to ' + email + '. Check your inbox and spam folder.';
+            errorBox.style.display = 'block';
+          }
+        } catch (err) {
+          if (errorBox) {
+            errorBox.style.background = 'rgba(239, 68, 68, 0.1)';
+            errorBox.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+            errorBox.style.color = '#fca5a5';
+            errorBox.textContent = friendlyAuthError(err.code || err.message);
+            errorBox.style.display = 'block';
+          }
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Reset Link';
+        }
+        return;
+      }
+
       if (!email || !pass) return;
 
       submitBtn.disabled = true;
@@ -455,6 +587,9 @@ export function setupAuthGate() {
         }
       } catch (err) {
         if (errorBox) {
+          errorBox.style.background = 'rgba(239, 68, 68, 0.1)';
+          errorBox.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+          errorBox.style.color = '#fca5a5';
           errorBox.textContent = friendlyAuthError(err.code || err.message);
           errorBox.style.display = 'block';
         }
