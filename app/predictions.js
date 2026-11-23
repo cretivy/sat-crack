@@ -111,7 +111,7 @@ export async function renderPredictions(v) {
         <span class="small"><b>Format:</b> 54 Questions (Reading & Writing Modules 1 & 2)</span>
         <span class="small"><b>Interface:</b> Bluebook Mock</span>
         <span class="small"><b>Scoring:</b> 200–800 Scaled IRT</span>
-        <span class="chip small" style="background: #fef3c7; color: #92400e; font-weight: 600;">Math bo'limi vaqtincha yopildi</span>
+        <span class="chip small" style="background: #fef3c7; color: #92400e; font-weight: 600;">Math Section: In Preparation</span>
       </div>
     </div>
 
@@ -124,9 +124,9 @@ export async function renderPredictions(v) {
           <span class="about">Both Reading and Writing prediction modules back-to-back. Official Bluebook timer, tools, and 200–800 scaled score report.</span>
         </button>
         <button class="test-card" disabled style="opacity: 0.6; cursor: not-allowed; background: #fafafa;">
-          <b style="color: #64748b;">Math Section <span class="chip small" style="background: #fee2e2; color: #991b1b; vertical-align: middle;">Yopiq / Closed</span></b>
-          <span class="len" style="color: #94a3b8;">44 questions · Qayta ishlanmoqda</span>
-          <span class="about">Math savollari qayta ko'rib chiqilmoqda va yangilangandan so'ng qayta ochiladi.</span>
+          <b style="color: #64748b;">Math Section <span class="chip small" style="background: #fee2e2; color: #991b1b; vertical-align: middle;">Coming Soon</span></b>
+          <span class="len" style="color: #94a3b8;">44 questions · In Preparation</span>
+          <span class="about">Math prediction questions are currently under review and will be released soon.</span>
         </button>
       </div>
 
@@ -245,7 +245,7 @@ function launchPrediction(mode, timing) {
     return;
   }
   if (mode === 'math' || mode === 'mathm1' || mode === 'mathm2') {
-    toast("Math bo'limi savollari qayta ko'rib chiqilmoqda. Hozirda Reading & Writing testi mavjud.");
+    toast("Math prediction questions are under review. Reading & Writing is currently available.");
     return;
   }
   const rwM1 = predData.modules.find(m => m.sec === 'rw' && m.kind === 'm1');

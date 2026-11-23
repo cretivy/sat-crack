@@ -89,7 +89,7 @@ export async function logoutUser() {
   if (!auth) return;
   const { signOut } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
   await signOut(auth);
-  toast('Tizimdan muvaffaqiyatli chiqildi');
+  toast('Signed out successfully');
 }
 
 // ---------- Cloud Sync with Firestore ----------
@@ -195,14 +195,14 @@ export function updateAuthUI() {
   if (!container) return;
 
   if (currentUser) {
-    const name = currentUser.displayName || currentUser.email?.split('@')[0] || 'O\'quvchi';
+    const name = currentUser.displayName || currentUser.email?.split('@')[0] || 'Student';
     const email = currentUser.email || '';
     container.innerHTML = `
       <div style="display: flex; align-items: center; gap: 8px;">
         <span class="chip" style="background: #e8f0fe; color: #1a73e8; border-color: #d2e3fc; font-weight: 600; padding: 4px 10px;" title="${email}">
           👤 ${name}
         </span>
-        <button id="auth-logout-btn" class="btn-lite small" style="padding: 4px 10px; font-size: 12px;">Chiqish</button>
+        <button id="auth-logout-btn" class="btn-lite small" style="padding: 4px 10px; font-size: 12px;">Sign out</button>
       </div>
     `;
     const logoutBtn = $('#auth-logout-btn', container);
@@ -210,7 +210,7 @@ export function updateAuthUI() {
   } else {
     container.innerHTML = `
       <button id="auth-login-open-btn" class="btn small" style="padding: 5px 14px; font-size: 13px; font-weight: 600;">
-        Kirish / Akkaunt
+        Sign In / Account
       </button>
     `;
     const loginBtn = $('#auth-login-open-btn', container);
@@ -228,49 +228,49 @@ export function openAuthModal() {
           <div style="text-align: center; margin-bottom: 20px;">
             <h2 style="margin: 0 0 6px 0; color: #1a202c; font-size: 22px;">SAT Crack</h2>
             <p style="margin: 0; color: #64748b; font-size: 14px;">
-              ${isSignup ? 'Yangi o\'quvchi akkauntini yarating' : 'Akkauntingizga kiring va natijalarni saqlang'}
+              ${isSignup ? 'Create your student account to save scores' : 'Sign in to sync your mock test progress'}
             </p>
           </div>
 
           <button id="btn-google-auth" class="btn-lite" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 14px; margin-bottom: 16px; border: 1.5px solid #cbd5e1;">
             <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/><path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.347 2.825.957 4.039l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/></svg>
-            Google orqali kirish
+            Continue with Google
           </button>
 
           <div style="display: flex; align-items: center; text-align: center; margin: 16px 0; color: #94a3b8; font-size: 13px;">
             <div style="flex: 1; border-bottom: 1px solid #e2e8f0;"></div>
-            <span style="padding: 0 10px;">yoki email orqali</span>
+            <span style="padding: 0 10px;">or with email</span>
             <div style="flex: 1; border-bottom: 1px solid #e2e8f0;"></div>
           </div>
 
           <form id="auth-email-form" style="display: flex; flex-direction: column; gap: 12px;">
             ${isSignup ? `
               <div>
-                <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155;">Ismingiz</label>
-                <input type="text" id="auth-name" placeholder="Masalan: Ali Valiyev" required style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px;">
+                <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155;">Full Name</label>
+                <input type="text" id="auth-name" placeholder="John Doe" required style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px;">
               </div>
             ` : ''}
             <div>
-              <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155;">Email</label>
-              <input type="email" id="auth-email" placeholder="example@mail.com" required style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px;">
+              <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155;">Email address</label>
+              <input type="email" id="auth-email" placeholder="student@example.com" required style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px;">
             </div>
             <div>
-              <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155;">Parol</label>
-              <input type="password" id="auth-password" placeholder="Kamida 6 ta belgi" required style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px;">
+              <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155;">Password</label>
+              <input type="password" id="auth-password" placeholder="At least 6 characters" required style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px;">
             </div>
 
             <div id="auth-error-msg" style="color: #dc2626; font-size: 13px; display: none;"></div>
 
             <button type="submit" id="auth-submit-btn" class="btn" style="width: 100%; padding: 10px; margin-top: 6px; font-weight: 600; font-size: 14px;">
-              ${isSignup ? 'Ro\'yxatdan o\'tish' : 'Kirish'}
+              ${isSignup ? 'Create Account' : 'Sign In'}
             </button>
           </form>
 
           <div style="text-align: center; margin-top: 16px; font-size: 13px; color: #64748b;">
             ${isSignup ? `
-              Hisobingiz bormi? <button type="button" id="switch-auth-mode" class="linkbtn" style="font-weight: 700;">Kirish</button>
+              Already have an account? <button type="button" id="switch-auth-mode" class="linkbtn" style="font-weight: 700;">Sign In</button>
             ` : `
-              Akkauntingiz yo'qmi? <button type="button" id="switch-auth-mode" class="linkbtn" style="font-weight: 700;">Ro'yxatdan o'tish</button>
+              Don't have an account? <button type="button" id="switch-auth-mode" class="linkbtn" style="font-weight: 700;">Create Account</button>
             `}
           </div>
         </div>
@@ -281,7 +281,7 @@ export function openAuthModal() {
         try {
           await loginWithGoogle();
           closeModal();
-          toast('Google orqali muvaffaqiyatli kirdingiz!');
+          toast('Signed in with Google successfully!');
         } catch (e) {
           showError(e.message);
         }
@@ -300,22 +300,22 @@ export function openAuthModal() {
 
         const submitBtn = $('#auth-submit-btn', card);
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Yuklanmoqda...';
+        submitBtn.textContent = 'Please wait...';
 
         try {
           if (isSignup) {
             await registerWithEmail(email, pass, name);
-            toast('Akkaunt yaratildi va tizimga kirdingiz!');
+            toast('Account created and signed in successfully!');
           } else {
             await loginWithEmail(email, pass);
-            toast('Xush kelibsiz! Tizimga kirdingiz.');
+            toast('Welcome back! Signed in successfully.');
           }
           closeModal();
         } catch (err) {
           showError(friendlyError(err.code || err.message));
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = isSignup ? 'Ro\'yxatdan o\'tish' : 'Kirish';
+          submitBtn.textContent = isSignup ? 'Create Account' : 'Sign In';
         }
       };
     };
@@ -330,18 +330,18 @@ export function openAuthModal() {
 
     const friendlyError = code => {
       if (code.includes('user-not-found') || code.includes('wrong-password') || code.includes('invalid-credential')) {
-        return 'Email yoki parol noto\'g\'ri.';
+        return 'Incorrect email or password.';
       }
       if (code.includes('email-already-in-use')) {
-        return 'Bu email allaqachon ro\'yxatdan o\'tgan. Kirish tugmasini bosing.';
+        return 'This email is already registered. Please sign in instead.';
       }
       if (code.includes('weak-password')) {
-        return 'Parol juda oddiy. Kamida 6 ta belgi kiriting.';
+        return 'Password is too weak. Please use at least 6 characters.';
       }
       if (code.includes('invalid-email')) {
-        return 'Email manzili noto\'g\'ri formatda.';
+        return 'Please enter a valid email address.';
       }
-      return 'Xatolik yuz berdi: ' + code;
+      return 'Authentication error: ' + code;
     };
 
     render();
