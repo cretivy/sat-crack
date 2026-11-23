@@ -75,14 +75,9 @@ export async function renderPredictions(v) {
 
   const rwM1 = predData?.modules?.find(m => m.sec === 'rw' && m.kind === 'm1');
   const rwM2 = predData?.modules?.find(m => m.sec === 'rw' && m.kind === 'm2');
-  const mathM1 = predData?.modules?.find(m => m.sec === 'math' && m.kind === 'm1');
-  const mathM2 = predData?.modules?.find(m => m.sec === 'math' && m.kind === 'm2');
 
-  const fullTime = timing === 0 ? 'untimed' : `${Math.round(134 * timing)} min + 10-min break`;
   const rwTime = timing === 0 ? 'untimed' : `${Math.round(64 * timing)} min`;
-  const mathTime = timing === 0 ? 'untimed' : `${Math.round(70 * timing)} min`;
   const mRwTime = timing === 0 ? 'untimed' : `${Math.round(32 * timing)} min`;
-  const mMathTime = timing === 0 ? 'untimed' : `${Math.round(35 * timing)} min`;
 
   view.innerHTML = `
     ${inProgress.map(t => `
@@ -104,38 +99,34 @@ export async function renderPredictions(v) {
           <span class="chip" style="background: #e8f0fe; color: #1a73e8; font-weight: bold; margin-bottom: 8px; display: inline-block;">NEW · EXAM PREDICTIONS</span>
           <h2 style="margin: 4px 0 8px 0; color: #1a202c;">December 5 Predictions</h2>
           <p style="margin: 0 0 12px 0; color: #4a5568; max-width: 680px; line-height: 1.5;">
-            Exclusive Digital SAT prediction test prepared for the upcoming December exam. 
-            Includes 98 newly compiled questions adhering strictly to College Board specifications, with authentic Bluebook pacing, built-in Desmos graphing calculator, formula sheets, and full IRT scoring.
+            Exclusive Digital SAT prediction exam for December 5. 
+            Includes 54 Reading & Writing questions strictly adhering to official College Board specifications, with authentic Bluebook pacing, passage highlighter, and 200–800 scaled IRT scoring.
           </p>
         </div>
         <div style="text-align: right;">
-          <button class="btn-lite small" id="pred-view-all-qs" style="margin-top: 4px;">Browse 98 Questions</button>
+          <button class="btn-lite small" id="pred-view-all-qs" style="margin-top: 4px;">Browse 54 Questions</button>
         </div>
       </div>
-      <div style="display: flex; gap: 20px; flex-wrap: wrap; border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 8px;">
-        <span class="small"><b>Format:</b> 98 Questions (54 RW + 44 Math)</span>
+      <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 8px;">
+        <span class="small"><b>Format:</b> 54 Questions (Reading & Writing Modules 1 & 2)</span>
         <span class="small"><b>Interface:</b> Bluebook Mock</span>
-        <span class="small"><b>Scoring:</b> 400–1600 Scaled IRT</span>
+        <span class="small"><b>Scoring:</b> 200–800 Scaled IRT</span>
+        <span class="chip small" style="background: #fef3c7; color: #92400e; font-weight: 600;">Math bo'limi vaqtincha yopildi</span>
       </div>
     </div>
 
     <h3>Take the Prediction Exam</h3>
     <div class="panel">
       <div class="test-cards">
-        <button class="test-card primary" data-launch="full">
-          <b>December 5 Predictions (Full Test)</b>
-          <span class="len">98 questions · ${fullTime}</span>
-          <span class="about">Reading & Writing (Modules 1 & 2), 10-minute break, then Math (Modules 1 & 2). Full 400–1600 scaled score report.</span>
-        </button>
-        <button class="test-card" data-launch="rw">
-          <b>Reading & Writing Section</b>
+        <button class="test-card primary" data-launch="rw">
+          <b>December 5 Predictions (Reading & Writing)</b>
           <span class="len">54 questions · ${rwTime}</span>
-          <span class="about">Both Reading and Writing prediction modules back-to-back. 200–800 score report.</span>
+          <span class="about">Both Reading and Writing prediction modules back-to-back. Official Bluebook timer, tools, and 200–800 scaled score report.</span>
         </button>
-        <button class="test-card" data-launch="math">
-          <b>Math Section</b>
-          <span class="len">44 questions · ${mathTime}</span>
-          <span class="about">Both Math prediction modules back-to-back with full Desmos calculator. 200–800 score report.</span>
+        <button class="test-card" disabled style="opacity: 0.6; cursor: not-allowed; background: #fafafa;">
+          <b style="color: #64748b;">Math Section <span class="chip small" style="background: #fee2e2; color: #991b1b; vertical-align: middle;">Yopiq / Closed</span></b>
+          <span class="len" style="color: #94a3b8;">44 questions · Qayta ishlanmoqda</span>
+          <span class="about">Math savollari qayta ko'rib chiqilmoqda va yangilangandan so'ng qayta ochiladi.</span>
         </button>
       </div>
 
@@ -144,8 +135,6 @@ export async function renderPredictions(v) {
       <div class="single" style="margin-bottom: 20px;">
         <button class="chip" data-launch="rwm1">RW Module 1 (27 Qs · ${mRwTime})</button>
         <button class="chip" data-launch="rwm2">RW Module 2 (27 Qs · ${mRwTime})</button>
-        <button class="chip" data-launch="mathm1">Math Module 1 (22 Qs · ${mMathTime})</button>
-        <button class="chip" data-launch="mathm2">Math Module 2 (22 Qs · ${mMathTime})</button>
       </div>
 
       <div class="test-opts" style="border-top: 1px solid #e2e8f0; padding-top: 16px;">
@@ -255,35 +244,22 @@ function launchPrediction(mode, timing) {
     toast('Prediction questions are loading. Please try again in a moment.');
     return;
   }
+  if (mode === 'math' || mode === 'mathm1' || mode === 'mathm2') {
+    toast("Math bo'limi savollari qayta ko'rib chiqilmoqda. Hozirda Reading & Writing testi mavjud.");
+    return;
+  }
   const rwM1 = predData.modules.find(m => m.sec === 'rw' && m.kind === 'm1');
   const rwM2 = predData.modules.find(m => m.sec === 'rw' && m.kind === 'm2');
-  const mathM1 = predData.modules.find(m => m.sec === 'math' && m.kind === 'm1');
-  const mathM2 = predData.modules.find(m => m.sec === 'math' && m.kind === 'm2');
 
-  let fixedModules = [];
-  let testName = 'December 5 Predictions';
+  let fixedModules = [rwM1, rwM2];
+  let testName = 'December 5 Predictions (Reading & Writing)';
 
-  if (mode === 'full') {
-    testName = 'December 5 Predictions (Full Test)';
-    fixedModules = [rwM1, rwM2, mathM1, mathM2];
-  } else if (mode === 'rw') {
-    testName = 'December 5 Predictions (Reading & Writing)';
-    fixedModules = [rwM1, rwM2];
-  } else if (mode === 'math') {
-    testName = 'December 5 Predictions (Math)';
-    fixedModules = [mathM1, mathM2];
-  } else if (mode === 'rwm1') {
+  if (mode === 'rwm1') {
     testName = 'December 5 Predictions (RW Module 1)';
     fixedModules = [rwM1];
   } else if (mode === 'rwm2') {
     testName = 'December 5 Predictions (RW Module 2)';
     fixedModules = [rwM2];
-  } else if (mode === 'mathm1') {
-    testName = 'December 5 Predictions (Math Module 1)';
-    fixedModules = [mathM1];
-  } else if (mode === 'mathm2') {
-    testName = 'December 5 Predictions (Math Module 2)';
-    fixedModules = [mathM2];
   }
 
   const t = startCustomFixedTest(testName, fixedModules, timing);
@@ -292,19 +268,17 @@ function launchPrediction(mode, timing) {
 
 function showPredictionQuestionsModal() {
   if (!predData || !predData.questions) return;
-  const qs = predData.questions;
+  const qs = predData.questions.filter(q => q.section === 'Reading & Writing');
 
   openModal(card => {
     card.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 12px;">
-        <h3 style="margin: 0;">December 5 Predictions · 98 Questions</h3>
+        <h3 style="margin: 0;">December 5 Predictions · 54 Reading & Writing Questions</h3>
       </div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
-        <button class="chip pred-filter on" data-f="all">All (98)</button>
+        <button class="chip pred-filter on" data-f="all">All (54)</button>
         <button class="chip pred-filter" data-f="rw1">RW Module 1 (27)</button>
         <button class="chip pred-filter" data-f="rw2">RW Module 2 (27)</button>
-        <button class="chip pred-filter" data-f="m1">Math Module 1 (22)</button>
-        <button class="chip pred-filter" data-f="m2">Math Module 2 (22)</button>
       </div>
       <div class="table-wrap" style="max-height: 60vh; overflow-y: auto;">
         <table class="data" style="width: 100%;">
@@ -327,8 +301,6 @@ function showPredictionQuestionsModal() {
       const filtered = qs.filter(q => {
         if (f === 'rw1') return q.id.startsWith('dec5-rw1');
         if (f === 'rw2') return q.id.startsWith('dec5-rw2');
-        if (f === 'm1') return q.id.startsWith('dec5-m1');
-        if (f === 'm2') return q.id.startsWith('dec5-m2');
         return true;
       });
 
