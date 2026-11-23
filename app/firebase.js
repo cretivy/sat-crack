@@ -1,6 +1,7 @@
 // Firebase authentication and cloud sync for SAT Crack.
 import { state, save } from './store.js';
 import { $, openModal, closeModal, toast } from './util.js';
+import { fetchProgressFromSupabase, saveProgressToSupabase } from './supabase.js';
 
 export const firebaseConfig = {
   apiKey: "AIzaSyBOZU6F-W3nfLZqVywYOZDt8QyWtSwW-_w",
@@ -102,9 +103,41 @@ export async function logoutUser() {
 
 // ---------- Cloud Sync with Firestore ----------
 export async function syncFromCloud(uid) {
-  if (!db || !uid) return;
+  if (!uid) return;
+
+  // 1. First sync from Supabase (PostgreSQL)
   try {
-    const { doc, getDoc, setDoc } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+    const sData = await fetchProgressFromSupabase(uid);
+    if (sData) {
+      let merged = false;
+      if (Array.isArray(sData.tests)) {
+        const localUids = new Set(state.tests.map(t => t.uid));
+        for (const t of sData.tests) {
+          if (!localUids.has(t.uid)) {
+            state.tests.push(t);
+            merged = true;
+          }
+        }
+      }
+      if (Array.isArray(sData.history)) {
+        const localKeys = new Set(state.history.map(h => `${h.id}_${h.t}`));
+        for (const h of sData.history) {
+          if (!localKeys.has(`${h.id}_${h.t}`)) {
+            state.history.push(h);
+            merged = true;
+          }
+        }
+      }
+      if (merged) save();
+    }
+  } catch (err) {
+    console.warn('Supabase sync warning:', err);
+  }
+
+  // 2. Also sync from Firebase Firestore
+  if (!db) return;
+  try {
+    const { doc, getDoc } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
     const userRef = doc(db, 'users', uid);
     const snap = await getDoc(userRef);
 
@@ -138,17 +171,14 @@ export async function syncFromCloud(uid) {
         save();
       }
     }
-
-    // Also push local progress to cloud
-    await pushToCloud(uid);
   } catch (err) {
-    console.error('Cloud sync error:', err);
+    console.warn('Firestore sync warning:', err);
   }
 }
 
 let syncTimeout = null;
 export function scheduleCloudSync() {
-  if (!currentUser || !db) return;
+  if (!currentUser) return;
   clearTimeout(syncTimeout);
   syncTimeout = setTimeout(() => {
     pushToCloud(currentUser.uid).catch(() => {});
@@ -156,36 +186,47 @@ export function scheduleCloudSync() {
 }
 
 export async function pushToCloud(uid) {
-  if (!db || !uid) return;
+  if (!uid) return;
+
+  // Filter tests to store essential finished & in-progress data
+  const cleanTests = (state.tests || []).slice(-50).map(t => ({
+    uid: t.uid,
+    name: t.name,
+    plan: t.plan,
+    started: t.started,
+    finished: t.finished || null,
+    score: t.score || null,
+    kind: t.kind || 'digital',
+    timing: t.timing || 1
+  }));
+
+  // History: keep last 1000 answers
+  const cleanHistory = (state.history || []).slice(-1000).map(h => ({
+    id: h.id,
+    answer: h.answer,
+    correct: h.correct,
+    t: h.t,
+    sec: h.sec || 0,
+    mode: h.mode || 'practice'
+  }));
+
+  // 1. Push to Supabase
+  saveProgressToSupabase(uid, {
+    email: currentUser?.email || '',
+    displayName: currentUser?.displayName || '',
+    tests: cleanTests,
+    history: cleanHistory
+  }).catch(() => {});
+
+  // 2. Push to Firestore
+  if (!db) return;
   try {
     const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
     const userRef = doc(db, 'users', uid);
 
-    // Filter tests to store essential finished & in-progress data
-    const cleanTests = (state.tests || []).slice(-50).map(t => ({
-      uid: t.uid,
-      name: t.name,
-      plan: t.plan,
-      started: t.started,
-      finished: t.finished || null,
-      score: t.score || null,
-      kind: t.kind || 'digital',
-      timing: t.timing || 1
-    }));
-
-    // History: keep last 1000 answers
-    const cleanHistory = (state.history || []).slice(-1000).map(h => ({
-      id: h.id,
-      answer: h.answer,
-      correct: h.correct,
-      t: h.t,
-      sec: h.sec || 0,
-      mode: h.mode || 'practice'
-    }));
-
     await setDoc(userRef, {
-      displayName: currentUser.displayName || '',
-      email: currentUser.email || '',
+      displayName: currentUser?.displayName || '',
+      email: currentUser?.email || '',
       updatedAt: Date.now(),
       testsCount: cleanTests.length,
       tests: cleanTests,
@@ -193,7 +234,7 @@ export async function pushToCloud(uid) {
     }, { merge: true });
 
   } catch (err) {
-    console.warn('Failed to push progress to cloud:', err);
+    console.warn('Failed to push progress to Firestore:', err);
   }
 }
 
