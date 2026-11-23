@@ -14,7 +14,7 @@ function rows(t) {
   return t.modules.flatMap((m, mi) => m.ids.map((id, i) => {
     const q = bank.byId.get(id), answer = m.ans[id] ?? null;
     return { q, m, mi, n: i + 1, answer, ok: isCorrect(q, answer), pre: m.pretest.includes(id), marked: !!m.marks[id],
-      secs: m.secs[id] || 0, extreme: m.extreme.includes(id) };
+      secs: m.secs[id] || 0, extreme: (m.extreme || []).includes(id) };
   }));
 }
 

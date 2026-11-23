@@ -431,7 +431,7 @@ mark.hl { background: #fef08a; color: #0f172a; border-radius: 2px; padding: 0 2p
 .pace-chart { width: 100%; height: auto; display: block; margin-top: 8px; }
 .pace-chart rect.right { fill: var(--ok); } .pace-chart rect.wrong { fill: var(--bad); } .pace-chart rect.pre { fill: var(--muted); opacity: .6; }
 .pace-chart line.avg { stroke: var(--text); stroke-dasharray: 4 3; opacity: .45; }
-.qfilter .chip.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.chip.on, .qfilter .chip.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .qrows tbody tr { cursor: pointer; } .qrows tbody tr:hover { background: var(--soft); } .qrows td.num, .qrows th.num { text-align: right; }
 .qtable h4 { margin: 16px 0 8px; }
 .rev-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }

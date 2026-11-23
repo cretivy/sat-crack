@@ -200,12 +200,43 @@ export function startTest(plan, skipLive, timing = 1) {
   state.tests.push(t); save();
   return t;
 }
+export function startCustomFixedTest(name, fixedModules, timing = 1) {
+  const steps = fixedModules.map(m => ({ sec: m.sec, kind: m.kind }));
+  const plan = {};
+  for (const s of steps) {
+    plan[s.sec] ||= {};
+    if (s.kind === 'm1') plan[s.sec].m1 = true;
+    else plan[s.sec].m2 = s.kind;
+  }
+  const t = {
+    uid: uid(), kind: 'digital', name, plan, fixedModules, timing, steps,
+    started: Date.now(), u: Date.now(), modules: [], stage: { i: 0, phase: 'module' }
+  };
+  t.modules.push(nextModule(t, 0));
+  state.tests.push(t); save();
+  return t;
+}
 const responses = m => scoredIds(m).map(id => {
   const q = bank.byId.get(id);
   return { ...itemParams(q, bank.Q), u: isCorrect(q, m.ans[id]) ? 1 : 0 };
 });
 function nextModule(t, i) {
-  const step = t.steps[i], used = new Set(t.modules.flatMap(m => m.ids));
+  const step = t.steps[i];
+  if (t.fixedModules && t.fixedModules[i]) {
+    const fm = t.fixedModules[i];
+    return {
+      sec: fm.sec,
+      kind: fm.kind,
+      ids: [...fm.ids],
+      pretest: fm.pretest ? [...fm.pretest] : fm.ids.slice(-2),
+      extreme: fm.extreme || [],
+      ans: {}, marks: {}, struck: {}, secs: {}, idx: 0,
+      submitted: false,
+      routed: false,
+      remaining: t.timing === 0 ? 0 : SPEC[fm.sec].minutes * 60 * (t.timing || 1)
+    };
+  }
+  const used = new Set(t.modules.flatMap(m => m.ids));
   let kind = step.kind;
   if (kind === 'adaptive') kind = routesHard(step.sec, responses(t.modules.find(m => m.sec === step.sec && m.kind === 'm1'))) ? 'hard' : 'easy';
   const m = buildModule(step.sec, kind, used, t.skipLive);

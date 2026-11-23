@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+progress.json
+progress.json.tmp
+backups/

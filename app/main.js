@@ -3,28 +3,30 @@ import { bank, addQuestions } from './data.js';
 import { syncBank } from './bank.js';
 import { renderPractice, refreshPractice, nextQuestion, settings, wanted } from './practice.js';
 import { renderTests, testRunning, refreshTests } from './tests.js';
+import { renderPredictions, predictionRunning } from './predictions.js';
 import { renderStats } from './stats.js';
 import { renderBrowse, bf } from './browse.js';
 import { renderPlan } from './plan.js';
 import { renderData } from './dataview.js';
 import { $, $$, keys, toast, n, nav, closeModal, textScale, install, reportProblemURL } from './util.js';
 
-const VIEWS = ['practice', 'tests', 'stats', 'browse', 'plan', 'data'];
+const VIEWS = ['practice', 'tests', 'predictions', 'stats', 'browse', 'plan', 'data'];
 let current = null;
 
 function show(v) {
-  if (testRunning() && v !== 'tests') return toast('Use "Save & exit" to leave the test first.');
+  if ((testRunning() || predictionRunning()) && v !== current) return toast('Use "Save & exit" to leave the test first.');
   current = v;
   for (const name of VIEWS) $('#v-' + name).hidden = name !== v;
   $$('nav button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   const view = $('#v-' + v);
   if (v === 'practice') renderPractice(view);
   if (v === 'tests') renderTests(view);
+  if (v === 'predictions') renderPredictions(view);
   if (v === 'stats') renderStats(view, { browseSkill });
   if (v === 'browse') renderBrowse(view);
   if (v === 'plan') renderPlan(view, { applied: () => { show('practice'); nextQuestion(); } });
   if (v === 'data') renderData(view, { resync, reload: () => { nextQuestion(); show('data'); } });
-  if (v !== 'tests') keys.ctl = null;
+  if (v !== 'tests' && v !== 'predictions') keys.ctl = null;
   history.replaceState(null, '', '#' + v);
   scrollTo(0, 0);
 }
@@ -120,10 +122,10 @@ async function loadSeed() {
 
 // ---------- keyboard ----------
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if ($('.modal')) closeModal(); else if (current === 'tests') keys.ctl?.escape?.(); return; }
+  if (e.key === 'Escape') { if ($('.modal')) closeModal(); else if (current === 'tests' || current === 'predictions') keys.ctl?.escape?.(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey || ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
   const modalCard = $('.modal .card');
-  const ctl = modalCard ? modalCard._ctl : current === 'practice' ? $('#pcard')?._ctl : current === 'tests' ? keys.ctl : null;
+  const ctl = modalCard ? modalCard._ctl : current === 'practice' ? $('#pcard')?._ctl : (current === 'tests' || current === 'predictions') ? keys.ctl : null;
   if (!ctl) return;
   if (e.target.tagName === 'BUTTON' && !e.target.closest('.card, .runner')) return;
   if (e.key === 'Enter' && ctl.enter) { e.preventDefault(); ctl.enter(); }
@@ -157,6 +159,13 @@ installBtn.onclick = async () => { await install.prompt(); paintInstall(); };
   if (!bank.Q.length) {
     await loadSeed();
   }
+  // Ensure December 5 predictions questions are always populated
+  fetch('data/predictions_dec5.json', { cache: 'no-store' }).then(r => r.json()).then(data => {
+    if (data?.questions?.length) {
+      addQuestions(data.questions);
+      idbPutMany('questions', data.questions).catch(() => {});
+    }
+  }).catch(() => {});
   const start = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tests';
   show(start);
   const info = await metaGet('bankSynced');

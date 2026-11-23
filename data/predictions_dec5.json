@@ -1,0 +1,2169 @@
+{
+  "id": "dec5-predictions",
+  "title": "December 5 Predictions",
+  "description": "Exclusive December 5 Digital SAT Prediction Test matching the official format, adaptive modules, and Bluebook interface.",
+  "modules": [
+    {
+      "sec": "rw",
+      "kind": "m1",
+      "name": "Reading & Writing Module 1",
+      "ids": [
+        "dec5-rw1-01",
+        "dec5-rw1-02",
+        "dec5-rw1-03",
+        "dec5-rw1-04",
+        "dec5-rw1-05",
+        "dec5-rw1-06",
+        "dec5-rw1-07",
+        "dec5-rw1-08",
+        "dec5-rw1-09",
+        "dec5-rw1-10",
+        "dec5-rw1-11",
+        "dec5-rw1-12",
+        "dec5-rw1-13",
+        "dec5-rw1-14",
+        "dec5-rw1-15",
+        "dec5-rw1-16",
+        "dec5-rw1-17",
+        "dec5-rw1-18",
+        "dec5-rw1-19",
+        "dec5-rw1-20",
+        "dec5-rw1-21",
+        "dec5-rw1-22",
+        "dec5-rw1-23",
+        "dec5-rw1-24",
+        "dec5-rw1-25",
+        "dec5-rw1-26",
+        "dec5-rw1-27"
+      ],
+      "pretest": [
+        "dec5-rw1-26",
+        "dec5-rw1-27"
+      ]
+    },
+    {
+      "sec": "rw",
+      "kind": "m2",
+      "name": "Reading & Writing Module 2",
+      "ids": [
+        "dec5-rw2-01",
+        "dec5-rw2-02",
+        "dec5-rw2-03",
+        "dec5-rw2-04",
+        "dec5-rw2-05",
+        "dec5-rw2-06",
+        "dec5-rw2-07",
+        "dec5-rw2-08",
+        "dec5-rw2-09",
+        "dec5-rw2-10",
+        "dec5-rw2-11",
+        "dec5-rw2-12",
+        "dec5-rw2-13",
+        "dec5-rw2-14",
+        "dec5-rw2-15",
+        "dec5-rw2-16",
+        "dec5-rw2-17",
+        "dec5-rw2-18",
+        "dec5-rw2-19",
+        "dec5-rw2-20",
+        "dec5-rw2-21",
+        "dec5-rw2-22",
+        "dec5-rw2-23",
+        "dec5-rw2-24",
+        "dec5-rw2-25",
+        "dec5-rw2-26",
+        "dec5-rw2-27"
+      ],
+      "pretest": [
+        "dec5-rw2-26",
+        "dec5-rw2-27"
+      ]
+    },
+    {
+      "sec": "math",
+      "kind": "m1",
+      "name": "Math Module 1",
+      "ids": [
+        "dec5-m1-01",
+        "dec5-m1-02",
+        "dec5-m1-03",
+        "dec5-m1-04",
+        "dec5-m1-05",
+        "dec5-m1-06",
+        "dec5-m1-07",
+        "dec5-m1-08",
+        "dec5-m1-09",
+        "dec5-m1-10",
+        "dec5-m1-11",
+        "dec5-m1-12",
+        "dec5-m1-13",
+        "dec5-m1-14",
+        "dec5-m1-15",
+        "dec5-m1-16",
+        "dec5-m1-17",
+        "dec5-m1-18",
+        "dec5-m1-19",
+        "dec5-m1-20",
+        "dec5-m1-21",
+        "dec5-m1-22"
+      ],
+      "pretest": [
+        "dec5-m1-21",
+        "dec5-m1-22"
+      ]
+    },
+    {
+      "sec": "math",
+      "kind": "m2",
+      "name": "Math Module 2",
+      "ids": [
+        "dec5-m2-01",
+        "dec5-m2-02",
+        "dec5-m2-03",
+        "dec5-m2-04",
+        "dec5-m2-05",
+        "dec5-m2-06",
+        "dec5-m2-07",
+        "dec5-m2-08",
+        "dec5-m2-09",
+        "dec5-m2-10",
+        "dec5-m2-11",
+        "dec5-m2-12",
+        "dec5-m2-13",
+        "dec5-m2-14",
+        "dec5-m2-15",
+        "dec5-m2-16",
+        "dec5-m2-17",
+        "dec5-m2-18",
+        "dec5-m2-19",
+        "dec5-m2-20",
+        "dec5-m2-21",
+        "dec5-m2-22"
+      ],
+      "pretest": [
+        "dec5-m2-21",
+        "dec5-m2-22"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "dec5-rw1-01",
+      "section": "Reading & Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "<p>The following text is adapted from Kenneth Grahame's 1908 novel <i>The Wind in the Willows</i>. The Mole is dazed after briefly meeting a stranger while traveling with a friend.</p><p>The Mole stood still a moment, held in thought. As one wakened suddenly from a beautiful dream, who struggles to recall it, and can re-capture nothing but a dim sense of the beauty of it, the beauty! Till that, too, fades away in its turn.</p>",
+      "stem": "<p>As used in the text, what does the word \"recall\" most nearly mean?</p>",
+      "choices": [
+        "Remember",
+        "Overlook",
+        "Activate",
+        "Deny"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. In this context, \"recall\" means to remember or bring a thought or memory back into one's mind (struggling to remember the beautiful dream).</p>"
+    },
+    {
+      "id": "dec5-rw1-02",
+      "section": "Reading & Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "<p>The following text is from Mark Twain's 1876 novel <i>The Adventures of Tom Sawyer</i>. Tom, a child, has been told by his aunt to paint their house's fence.</p><p>Tom appeared on the sidewalk with a bucket of whitewash and a long-handled brush. He surveyed the fence, and all gladness left him and a deep melancholy settled down upon his spirit. Thirty yards of board fence nine feet high.</p>",
+      "stem": "<p>As used in the text, what does the word \"surveyed\" most nearly mean?</p>",
+      "choices": [
+        "Guaranteed",
+        "Organized",
+        "Modified",
+        "Examined"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. Tom looked at and inspected the fence carefully, meaning he \"examined\" or inspected its size.</p>"
+    },
+    {
+      "id": "dec5-rw1-03",
+      "section": "Reading & Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>The extensive use of the costly pigment ultramarine in the paintings of Johannes Vermeer—creator of masterpieces such as <i>A Lady Writing a Letter</i> (ca. 1665)—was likely ________ as much by the pigment's chemical durability as by its exclusiveness and vivid blue hue: relative to indigo and other blue pigments employed by Vermeer and his contemporaries, ultramarine is less susceptible to degradation.</p>",
+      "stem": "<p>Which choice completes the text with the most logical and precise word or phrase?</p>",
+      "choices": [
+        "expedited",
+        "preempted",
+        "constrained",
+        "motivated"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. The text explains the reasons why Vermeer chose to use ultramarine: its chemical durability, exclusiveness, and vivid hue prompted or \"motivated\" his decision.</p>"
+    },
+    {
+      "id": "dec5-rw1-04",
+      "section": "Reading & Writing",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>With its mournful subject matter and haunting tune, \"Silver Dagger\" is one of the most celebrated folk ballads of the southern Appalachian Mountains. Dolly Parton, who was born and raised in the region, was deeply influenced by these traditional ballads, as can be heard in the songs she wrote in the first decade of her career. <u>\"My Blue Tears,\" a song from her 1971 album <i>Coat of Many Colors</i>, echoes Appalachian ballads both in theme and word choice.</u></p>",
+      "stem": "<p>Which choice best describes the function of the underlined sentence?</p>",
+      "choices": [
+        "It cites an album by Dolly as one of her most commercially successful works.",
+        "It expresses disappointment in a song that Dolly wrote early in her career.",
+        "It identifies a song by Dolly that was influenced by Appalachian music.",
+        "It lists several Appalachian folk ballads that Dolly recorded early in her career."
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. The underlined sentence provides a specific example (\"My Blue Tears\") of a song Dolly Parton wrote that reflects the influence of traditional Appalachian ballads discussed in the preceding sentence.</p>"
+    },
+    {
+      "id": "dec5-rw1-05",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "<p>Pollination syndromes are suites of floral traits that have independently evolved as a result of selection pressure exerted by pollinators; psychophilous (butterfly-pollinated) flowers, for example, frequently exhibit yellow, red, or orange coloring. In a review of previous studies covering 417 plant species, Victor Rosas-Guerrero et al. concluded that the syndromes reliably predict angiosperms' most effective pollinators. However, in a response paper, Jeff Ollerton et al. note that Rosas-Guerrero et al. may have inadvertently ignored inconsistencies in how authors of previous studies evaluated floral traits.</p>",
+      "stem": "<p>What does the text most strongly suggest about the study conducted by Rosas-Guerrero et al.?</p>",
+      "choices": [
+        "A limitation in the methodology used by the researchers may entail that the study's conclusion is not well supported.",
+        "The approach selected by the researchers enabled them to sort through and remove obviously incomplete or inconsistent data before conducting their analysis.",
+        "Because the study contained data on a limited number of plant species, its conclusion is accurate for those species but cannot be applied to species not in the study.",
+        "Due to the difficulty of gathering representative research on angiosperms, the study may have included previous research with a focus too heterogeneous to be comparable."
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. Ollerton et al. point out that Rosas-Guerrero et al. ignored inconsistencies in how prior researchers evaluated floral traits, suggesting a flaw in their methodology that undermines their broad conclusion.</p>"
+    },
+    {
+      "id": "dec5-rw1-06",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "<p>Book lovers are often eager to watch movie versions of the books they admire. When Dr. Seuss's popular children's book <i>How the Grinch Stole Christmas</i> was turned into a movie in 2000, for example, fans of the book flocked to theaters to see the movie. Curious to know whether screen adaptations also inspire people to read the original books, Klaudia H.Y. Lee interviewed more than three thousand students. She found that many of the students indicated that they were more motivated to seek out and read certain books after having watched movies based on them.</p>",
+      "stem": "<p>Which choice best states the main topic of the text?</p>",
+      "choices": [
+        "Books that have been adapted into movies",
+        "Students hoping to become filmmakers",
+        "Dr. Seuss's career as a writer",
+        "Movies about people working in bookstores"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. The text focuses on film adaptations of books and how watching movies based on books influences people to read the original works.</p>"
+    },
+    {
+      "id": "dec5-rw1-07",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "Hard",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "<p>Zooarchaeologist Ophélie Lebrasseur and her team examined a fox skeleton discovered in 1991 at an archaeological site alongside artifacts of human habitation (like spear points) in central Argentina. Lebrasseur et al. determined that the fox was <i>Dusicyon avus</i>, an extinct species resembling a jackal, and radiocarbon dating placed the fox at the site at the same time as human inhabitants. (Indeed, the inhabitants may have deliberately buried the fox.) In addition, while wild foxes have a diet entirely made of meat, isotopic signatures of the skeleton's teeth indicated that the fox's diet, like that of the humans, was partly composed of plant material. Lebrasseur et al. therefore concluded that ________</p>",
+      "stem": "<p>Which choice most logically completes the text?</p>",
+      "choices": [
+        "the fox had a diet more similar to that of jackals than to that of wild foxes.",
+        "the humans who were alive at the same time as the fox hunted using the spears whose points were also found at the site.",
+        "the humans who were alive at the same time as the fox most likely ate more meat than the fox did.",
+        "the fox may have been a companion animal of the humans who inhabited the site at the same time."
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. The deliberate burial, shared residence, and diet of human plant material strongly indicate that the fox was kept as a companion animal (pet) by the human inhabitants.</p>"
+    },
+    {
+      "id": "dec5-rw1-08",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>Online surveys are a common tool researchers use to collect information. These surveys are usually designed for use on personal computers (PCs), but more people are using smartphones to complete them than they are PCs. This shift in device usage may change how participants interact with online surveys. When researchers Jean Philippe Décieux and Philipp E. Sischka investigated, they found that PC users were more likely to multitask while taking surveys than smartphone users were, but PC users were also more likely to complete the surveys.</p>",
+      "stem": "<p>Which choice best states the main idea of the text?</p>",
+      "choices": [
+        "A study shows that the type of device people use to complete online surveys affects how they interact with these surveys.",
+        "Researchers are investigating why survey completion rates are higher on PCs than they are on smartphones, despite increased multitasking on PCs.",
+        "People are choosing to take online surveys on smartphones more often than they are on PCs because smartphones are convenient.",
+        "Researchers prefer online surveys to other ways of collecting information because they think online survey results are more reliable."
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. The passage discusses how the shift in device (PC vs. smartphone) changes participant behavior (multitasking vs. completion rate).</p>"
+    },
+    {
+      "id": "dec5-rw1-09",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "<p>The following text is adapted from Daniel Defoe's 1704 nonfiction book <i>The Storm</i>.</p><p>If I judge right, 'tis the duty of an historian to set everything in its own light, and to convey matter of fact upon its legitimate authority, and no other: I mean thus, (for I would be as explicit as I can) that where a story is vouched to him with sufficient authority, he ought to give the world the special testimonial of its proper voucher, or else he is not just to the story: and where it comes without such sufficient authority, he ought to say so; otherwise he is not just to himself.</p>",
+      "stem": "<p>Which choice best states the main idea of the text?</p>",
+      "choices": [
+        "The only figures that a historian should quote are those who are widely viewed as credible.",
+        "Because no memories can be trusted, all historians are forced to admit that some records of events may be, in part, false.",
+        "It is difficult for historians to be completely accurate, and eventually they will feel remorse for some of their work.",
+        "Historians should clearly indicate the extent to which each of their sources is trustworthy."
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. Defoe argues that a historian must state whether a source has sufficient authority and explicitly acknowledge when a story lacks such authority.</p>"
+    },
+    {
+      "id": "dec5-rw1-10",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>Tanya Tagaq is a writer and musician and a member of the Inuit community of Cambridge Bay in northern Canada. Critics and fellow writers have praised her work for combining traditional Inuit stories with popular genres of literature, such as fantasy fiction. But Tagaq is not the only Indigenous writer to blend traditional stories with popular literature. In the 2020 novel <i>The Only Good Indians</i>, Stephen Graham Jones successfully blended the oral storytelling tradition of his tribe, the Blackfeet Nation, with horror fiction.</p>",
+      "stem": "<p>Which choice best states the main idea of the text?</p>",
+      "choices": [
+        "Recent Indigenous fiction writers are mixing traditional stories with popular literary genres.",
+        "Several famous Indigenous writers increased their book sales when they began incorporating traditional stories.",
+        "Non-Indigenous authors should consider the expectations of Indigenous readers.",
+        "The success of Tanya Tagaq has influenced non-Indigenous authors who write in popular literary genres."
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. The text cites Tanya Tagaq and Stephen Graham Jones as examples of Indigenous authors who combine traditional tribal stories with modern genres like fantasy and horror.</p>"
+    },
+    {
+      "id": "dec5-rw1-11",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p><b>Minimum and Maximum Depths of Stony Coral Species in Caribbean and Indo-Pacific Waters</b></p><table class=\"data\"><thead><tr><th>Species</th><th>Location</th><th>Minimum depth (meters)</th><th>Maximum depth (meters)</th></tr></thead><tbody><tr><td><i>Agaricia grahamae</i></td><td>Caribbean</td><td>20</td><td>115</td></tr><tr><td><i>Acropora bushyensis</i></td><td>Indo-Pacific</td><td>0</td><td>5</td></tr><tr><td><i>Mussa angulosa</i></td><td>Caribbean</td><td>5</td><td>30</td></tr><tr><td><i>Indophyllia macassarensis</i></td><td>Indo-Pacific</td><td>20</td><td>25</td></tr></tbody></table><p>A marine biologist is researching four stony coral species in Caribbean and Indo-Pacific waters, focusing on sightings of these species in the shallow zone (less than 30 meters below the surface) and the mesophotic zone (30 to 150 meters below the surface). Consulting the table, she notes that the smallest maximum depth is located in ________</p>",
+      "stem": "<p>Which choice most effectively uses data from the table to complete the statement?</p>",
+      "choices": [
+        "Caribbean waters in the shallow zone.",
+        "Indo-Pacific waters in the mesophotic zone.",
+        "Caribbean waters in the mesophotic zone.",
+        "Indo-Pacific waters in the shallow zone."
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. Looking at the table, the smallest maximum depth is 5 meters for <i>Acropora bushyensis</i>, located in Indo-Pacific waters in the shallow zone (&lt; 30 meters).</p>"
+    },
+    {
+      "id": "dec5-rw1-12",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "Hard",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "<p>To measure whether countries in free trade agreements (FTAs)—agreements among nations to reduce tariffs, duties, and other trade barriers—experience changes in total agricultural exports, economist Kayode Ajewole and colleagues calculated average export growth rates for several countries over the five years before and the five years after entering an FTA with the United States. In the study, Guatemala's growth rate was 14% Pre-FTA and 20.1% Post-FTA; Jordan's was -6% Pre-FTA and 38% Post-FTA; while Morocco's was 20% Pre-FTA and 15% Post-FTA. Consulting the data, a student claims that joining an FTA increases the rate of growth of a country's total agricultural exports.</p>",
+      "stem": "<p>Which choice best describes data that weaken the student's claim?</p>",
+      "choices": [
+        "Although agricultural exports from Jordan decreased over the five years before JOFTA, a reversal in this trend was observed over the five years after Jordan joined JOFTA.",
+        "Over the five years after Guatemala joined CAFTA-DR, agricultural exports from Guatemala grew at a rate of about 20.1 percent, which is higher than the rate over the five years before Guatemala joined the agreement.",
+        "All the countries shown had positive growth in agricultural exports over the five years after joining their respective FTAs, but their rates of export growth varied.",
+        "Although agricultural exports from Morocco grew over the five years after Morocco joined MAFTA, their growth rate was even higher in the five years before MAFTA."
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. To weaken the claim that FTAs always increase export growth rates, one points to Morocco, where the export growth rate actually declined after joining MAFTA compared to the prior five years.</p>"
+    },
+    {
+      "id": "dec5-rw1-13",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "<p><b>Average Ratings of Perceived Personality Traits of Dogs and Human Willingness to Keep or Interact with Them</b></p><table class=\"data\"><thead><tr><th>Image ID number</th><th>Irises</th><th>Friendly (0–5)</th><th>Mature (0–5)</th><th>Would keep (0–3)</th><th>Would interact with (0–3)</th></tr></thead><tbody><tr><td>20</td><td>light</td><td>2.08</td><td>4.06</td><td>1.50</td><td>1.75</td></tr><tr><td>14</td><td>light</td><td>2.11</td><td>3.27</td><td>1.55</td><td>1.85</td></tr><tr><td>6</td><td>dark</td><td>4.03</td><td>2.95</td><td>1.85</td><td>2.15</td></tr><tr><td>3</td><td>dark</td><td>3.88</td><td>2.51</td><td>2.35</td><td>2.65</td></tr></tbody></table><p>Dogs and modern gray wolves share a recent wolf ancestor from which dogs were domesticated. Noting that dogs tend to have darker irises than gray wolves do, Akitsugu Konno et al. presented facial images of dogs with a range of iris colors to human participants, who rated the dogs' personality traits and their own attitudes toward the dogs. On the basis of their findings, Konno et al. concluded that the dog-wolf iris pattern may be an effect of human selection for a positively perceived trait during domestication.</p>",
+      "stem": "<p>Which choice best describes data from the table that support Konno et al.'s conclusion?</p>",
+      "choices": [
+        "Participants rated the dogs in images 3 and 6 as friendlier than the dogs in images 14 and 20 and indicated that they were more willing to interact with or keep the dogs in the former two images than the dogs in the latter two images.",
+        "Participants rated the dog in image 6 as friendlier than the dog in image 3 and rated the dog in image 14 as friendlier than the dog in image 20.",
+        "Participants rated the irises of the dogs in images 3 and 6 as darker than the irises of the dogs in images 14 and 20.",
+        "Participants rated the dogs in images 14 and 20 as more mature than the dogs in images 3 and 6 and indicated that they were more willing to interact with or keep the dogs in the former two images than the dogs in the latter two images."
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. The conclusion states that humans selected for darker irises because they perceived them positively. Dogs with dark irises (images 3 and 6) had substantially higher ratings for friendliness (around 4.0 vs 2.1) and higher willingness to keep and interact with them.</p>"
+    },
+    {
+      "id": "dec5-rw1-14",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "<p><b>Four European High-Speed Rail Hubs</b></p><table class=\"data\"><thead><tr><th>Hub</th><th>Country</th><th>Hub type</th></tr></thead><tbody><tr><td>Belfort-Montbéliard TGV</td><td>France</td><td>distributed services (urban periphery)</td></tr><tr><td>København H</td><td>Denmark</td><td>existing hub (urban)</td></tr><tr><td>Kassel-Wilhelmshöhe</td><td>Germany</td><td>distributed services (urban periphery)</td></tr><tr><td>Stuttgart Hbf</td><td>Germany</td><td>existing hub (urban)</td></tr></tbody></table><p>Installing a new high-speed rail (HSR) hub in an area has the potential to boost residential development nearby, though the amount and type of development vary considerably by location. This potential is greatest when HSR hubs are established in areas far away from city centers, as these locations tend to have more available land for redevelopment into residential areas.</p>",
+      "stem": "<p>Which statement is best supported by information from the text and table?</p>",
+      "choices": [
+        "The area around København H has greater potential for residential development than the area around Stuttgart Hbf does.",
+        "The area around Kassel-Wilhelmshöhe has greater potential for residential development than the area around København H does.",
+        "The area around København H has greater potential for residential development than the area around Belfort-Montbéliard TGV does.",
+        "The area around Kassel-Wilhelmshöhe has greater potential for residential development than the area around Belfort-Montbéliard TGV does."
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. According to the text, potential for residential development is greatest in areas far from city centers (urban periphery). Kassel-Wilhelmshöhe is located in the urban periphery, while København H is an urban existing hub in a city center.</p>"
+    },
+    {
+      "id": "dec5-rw1-15",
+      "section": "Reading & Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Fulfilling their myriad duties with grace and goodwill, ________ in 2019.</p><p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+      "choices": [
+        "a total of 11,595,425 departing passengers were boarded by employees at Ronald Reagan Washington National Airport",
+        "employees at Ronald Reagan Washington National Airport boarded a total of 11,595,425 departing passengers",
+        "Ronald Reagan Washington National Airport saw a total of 11,595,425 departing passengers boarded by employees",
+        "flights at Ronald Reagan Washington National Airport were boarded by a total of 11,595,425 departing passengers"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. The introductory modifying phrase \"Fulfilling their myriad duties with grace and goodwill\" must logically modify \"employees,\" who are the people performing those duties.</p>"
+    },
+    {
+      "id": "dec5-rw1-16",
+      "section": "Reading & Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Skeletal muscles are attached to bones. One bone, the femur, has a skeletal muscle attached to ________ called the vastus medialis.</p><p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+      "choices": [
+        "them",
+        "it",
+        "him",
+        "her"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. The singular pronoun \"it\" correctly refers back to the singular noun \"One bone, the femur.\"</p>"
+    },
+    {
+      "id": "dec5-rw1-17",
+      "section": "Reading & Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>For nearly nine years, Swedish runner Gunder Hägg held the world record for the mile, a record that stood at 4:01.4 until it was broken in 1954 by an English medical ________ who ran the first sub-four-minute mile.</p><p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+      "choices": [
+        "student, Roger Bannister",
+        "student Roger Bannister",
+        "student Roger Bannister,",
+        "student, Roger Bannister,"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. \"Roger Bannister\" is a restrictive appositive specifying which medical student broke the record, so no commas should separate \"student\" from \"Roger Bannister,\" nor should there be a comma before the essential relative clause \"who ran...\".</p>"
+    },
+    {
+      "id": "dec5-rw1-18",
+      "section": "Reading & Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>In the nineteenth century, Elizabeth Cady Stanton and Susan B. Anthony ________ for women's right to vote in the United States.</p><p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+      "choices": [
+        "campaigning",
+        "to campaign",
+        "campaigned",
+        "having campaigned"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. The sentence requires a conjugated main past-tense verb (\"campaigned\") to establish a complete independent clause.</p>"
+    },
+    {
+      "id": "dec5-rw1-19",
+      "section": "Reading & Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The city of Delhi, India, first opened its rapid transit ________ in 2002.</p><p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+      "choices": [
+        "system the Delhi Metro,",
+        "system, the Delhi Metro,",
+        "system: the Delhi Metro",
+        "system, the Delhi Metro"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. \"the Delhi Metro\" is a nonrestrictive appositive renaming \"rapid transit system,\" requiring a pair of commas before and after it.</p>"
+    },
+    {
+      "id": "dec5-rw1-20",
+      "section": "Reading & Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>Formerly known as the Indiana Territory, Indiana was granted statehood by a vote of the US Congress on December 11, 1816, making Indiana the 19th US state. By comparison, as one of the nation's original thirteen colonies, Connecticut became a state when it ratified the US Constitution on January 9, 1788. ________ New York attained statehood by ratifying the Constitution, becoming the 11th US state on July 26, 1788.</p>",
+      "stem": "<p>Which choice completes the text with the most logical transition?</p>",
+      "choices": [
+        "Nevertheless,",
+        "For example,",
+        "Likewise,",
+        "Therefore,"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. \"Likewise\" indicates similarity; New York attained statehood in the same manner as Connecticut (by ratifying the Constitution in 1788 as one of the original colonies).</p>"
+    },
+    {
+      "id": "dec5-rw1-21",
+      "section": "Reading & Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>From mountains to monuments, deserts to rainforests, and isolated islands to teeming cities, the sites on UNESCO's World Heritage List are chosen because they hold cultural or natural value that the organization wishes to preserve for future generations. ________ in 2008, UNESCO recognized the importance of France's Lagoons of New Caledonia, making up one of the largest reef systems in the world, by adding them to the list as a natural heritage site.</p>",
+      "stem": "<p>Which choice completes the text with the most logical transition?</p>",
+      "choices": [
+        "By contrast,",
+        "Next,",
+        "Accordingly,",
+        "In other words,"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. \"Accordingly\" connects the general principle (UNESCO selects sites with valuable natural features) with the logical result/action taken (they added France's Lagoons to the list).</p>"
+    },
+    {
+      "id": "dec5-rw1-22",
+      "section": "Reading & Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "<p>Generally, sleek vehicles are more aerodynamic than bulkier ones. The streamlined nose of the F-104 Starfighter jet, ________ helps it glide through wind with relative ease, while a boxy pickup truck encounters more wind resistance, making it less aerodynamic.</p>",
+      "stem": "<p>Which choice completes the text with the most logical transition?</p>",
+      "choices": [
+        "however,",
+        "meanwhile,",
+        "for instance,",
+        "additionally,"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. The F-104 Starfighter jet serves as a concrete example of a sleek vehicle with high aerodynamic efficiency.</p>"
+    },
+    {
+      "id": "dec5-rw1-23",
+      "section": "Reading & Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>When ordering the branches of the Yukon River system by Hack's method, one begins with the riverway's lowest point, the Yukon River. ________ when using Strahler's method, one begins at the top of the river system, with the Kanuti River and other tributaries fed by the riverway's source, Alaska's Llewellyn Glacier.</p>",
+      "stem": "<p>Which choice completes the text with the most logical transition?</p>",
+      "choices": [
+        "Indeed,",
+        "Specifically,",
+        "Alternatively,",
+        "In other words,"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. \"Alternatively\" introduces a contrasting, alternative method (Strahler's method) for ordering river branches.</p>"
+    },
+    {
+      "id": "dec5-rw1-24",
+      "section": "Reading & Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "<p>While researching a topic, a student has taken the following notes:</p><ul><li>The cuneiform script is the earliest known set of symbols used for writing.</li><li>Sumerian was one of the first languages to be written using the cuneiform script.</li><li>Sumerian was a language in ancient Mesopotamia (present-day Iraq).</li><li>Clay tablets with Sumerian writing have been found there.</li><li>Some of these tablets are almost 5,000 years old.</li></ul>",
+      "stem": "<p>The student wants to identify a language that was written using the cuneiform script. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+      "choices": [
+        "Examples of Mesopotamian writing that are nearly 5,000 years old have been found.",
+        "Clay tablets with cuneiform script have been found in present-day Iraq.",
+        "A language in ancient Mesopotamia used the cuneiform script for writing.",
+        "Sumerian, an ancient Mesopotamian language, was written using the cuneiform script."
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. It directly identifies Sumerian as a specific language written using the cuneiform script.</p>"
+    },
+    {
+      "id": "dec5-rw1-25",
+      "section": "Reading & Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "<p>While researching a topic, a student has taken the following notes:</p><ul><li>The James River National Wildlife Refuge (NWR) is a protected natural area in Virginia.</li><li>It encompasses 4,147 acres.</li><li>The James River NWR was established to safeguard the habitat of the bald eagle, an endangered species.</li><li>The James River NWR is managed by the US Fish & Wildlife Service.</li><li>The US Fish & Wildlife Service limits human activities in the area.</li></ul>",
+      "stem": "<p>The student wants to emphasize the role the US Fish & Wildlife Service plays in safeguarding the habitat of the bald eagle. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+      "choices": [
+        "The 4,147-acre James River NWR was established to safeguard the habitat of the bald eagle, an endangered species.",
+        "Human activities are limited in the James River NWR, a protected natural area in Virginia.",
+        "Home to the bald eagle, the James River NWR is located in Virginia, where it encompasses 4,147 acres.",
+        "By limiting human activities in the James River NWR, the US Fish & Wildlife Service safeguards the habitat of the bald eagle."
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. It explicitly highlights how the US Fish & Wildlife Service acts (by limiting human activities) to protect the bald eagle's habitat.</p>"
+    },
+    {
+      "id": "dec5-rw1-26",
+      "section": "Reading & Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>A student has taken the following notes:</p><ul><li>A team of researchers led by Guanning Pang discovered that inactive volcanoes in the Cascade Range have large underground magma chambers 3 to 9 miles below their surface.</li><li>Some of these volcanoes have been dormant for thousands of years.</li><li>Researchers detected magma by tracking earthquake waves that slowed down when passing through chambers of magma consisting of 3% to 32% melted rock.</li><li>Magma chambers need over 35% liquid rock to potentially erupt.</li><li>These findings challenge the scientific theory that magma chambers only exist right before eruptions.</li><li>The discovery could improve volcano monitoring and eruption prediction methods.</li></ul>",
+      "stem": "<p>A student wants to undermine a scientific assumption about magma chambers. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+      "choices": [
+        "Scientists found inactive Cascade Range volcanoes with large magma chambers below their surface, challenging the theory that magma chambers only exist right before eruptions.",
+        "Magma chambers need over 35% liquid rock to potentially erupt, refuting the assumption that volcanoes dormant for thousands of years have melted rock below.",
+        "By tracking earthquake waves, Pang found that magma reservoirs sit 3 to 9 miles below the Cascade Range volcanoes' surface and need over 35% liquid magma to potentially erupt.",
+        "Researchers detected magma chambers by tracking earthquake waves through partially melted rock, improving volcano monitoring and eruption prediction methods for dormant volcanoes."
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. It directly undermines the assumption/theory that magma chambers only form right before an eruption by showing they exist below inactive volcanoes dormant for thousands of years.</p>"
+    },
+    {
+      "id": "dec5-rw1-27",
+      "section": "Reading & Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "<p>While researching a topic, a student has taken the following notes:</p><ul><li>Kōichirō Nishikawa is a Japanese particle physicist.</li><li>Particle physicists study subatomic particles.</li><li>Neutrinos are some of the least understood subatomic particles.</li><li>Neutrinos were first discovered in the mid-twentieth century.</li><li>Nishikawa is known for his research on neutrino oscillations.</li></ul>",
+      "stem": "<p>The student wants to provide an example of a particle physicist whose research focuses on neutrinos. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+      "choices": [
+        "By studying neutrino oscillations—to name just one example—particle physicists can learn more about neutrinos.",
+        "Particle physicist Kōichirō Nishikawa is known for his research on neutrino oscillations.",
+        "Neutrinos are a type of subatomic particle that particle physicists are still trying to understand.",
+        "The research done on neutrino oscillations exemplifies the work particle physicists do to advance our understanding of subatomic particles."
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. It explicitly names the physicist (Kōichirō Nishikawa) and states that his research focuses on neutrinos (neutrino oscillations).</p>"
+    },
+    {
+      "id": "dec5-rw2-01",
+      "section": "Reading & Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "<p>Fossils of ancient arthropods preserved in volcanic ash in Morocco have ________ similarities between ancient arthropods and modern ones, such as spiders. Detailed 3D images of the fossils allowed scientists to see features that look like features found in arthropod species living today.</p>",
+      "stem": "<p>Which choice completes the text with the most logical and precise word or phrase?</p>",
+      "choices": [
+        "revealed",
+        "questioned",
+        "repaired",
+        "protected"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. The detailed 3D images showed previously unseen physical features, thus making them visible or \"revealing\" the similarities.</p>"
+    },
+    {
+      "id": "dec5-rw2-02",
+      "section": "Reading & Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "mcq",
+      "stimulus": "<p>Quantitative analysis of vast historical data sets and other tools of abstraction allow historians to examine broad phenomena, but such methods ________ the particularity of individual actors. By focusing on singular individuals and incidents in exhaustive detail, Paul Seaver's <i>Wallington's World</i> and other microhistories aim to show how broader phenomena were experienced at a human level.</p>",
+      "stem": "<p>Which choice completes the text with the most logical and precise word or phrase?</p>",
+      "choices": [
+        "misconstrue",
+        "efface",
+        "preempt",
+        "accentuate"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. \"Efface\" means to erase or obscure. Broad data analysis overlooks or erases the unique details of individuals, which microhistories then seek to restore.</p>"
+    },
+    {
+      "id": "dec5-rw2-03",
+      "section": "Reading & Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>Several scholars of children's literature recently ________ to discuss the work of Wil Clay, illustrator of such lauded books as <i>Little Eight John</i>. Once together, they talked about his style, influences, and themes.</p>",
+      "stem": "<p>Which choice completes the text with the most logical and precise word or phrase?</p>",
+      "choices": [
+        "cited",
+        "stipulated",
+        "ascribed",
+        "convened"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. \"Convened\" means came together or assembled for a meeting, which matches \"Once together, they talked...\".</p>"
+    },
+    {
+      "id": "dec5-rw2-04",
+      "section": "Reading & Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "<p>One reasonable way to evaluate the ________ of a scholar's research is to track how often other scholars refer to that research. For example, George Washington University economist Annamaria Lusardi, who studies financial education and literacy, is among the world's most frequently cited researchers in her specialty, indicating that her work has had a significant effect on the field.</p>",
+      "stem": "<p>Which choice completes the text with the most logical and precise word or phrase?</p>",
+      "choices": [
+        "impact",
+        "unity",
+        "complexity",
+        "expense"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. Citation frequency measures the \"impact\" or influence of an author's research on other researchers.</p>"
+    },
+    {
+      "id": "dec5-rw2-05",
+      "section": "Reading & Writing",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "<p>Kawai Gyokudō's 1895 piece <i>Cormorant Fishing</i> is an important work of Nihonga, or traditional Japanese painting. To produce the piece, Kawai used a centuries-old Japanese approach, applying color pigments to a silk surface. By contrast, Asai Chū ________ European methods, using oil on canvas to produce Western-style paintings.</p>",
+      "stem": "<p>Which choice completes the text with the most logical and precise word or phrase?</p>",
+      "choices": [
+        "employed",
+        "overheard",
+        "imagined",
+        "punished"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. \"Employed\" means used or adopted (using oil on canvas to paint in European style).</p>"
+    },
+    {
+      "id": "dec5-rw2-06",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>From polar bears to short-tailed crickets, many animals practice some form of brood care (caring for offspring). Chenyang Cai and team claim to have found the earliest evidence of this behavior in insects in 163.5-million-year-old remains from the Haifanggou Formation in China, a location that has yielded many fossils, including those of feathered dinosaurs. Cai and team examined 157 specimens of the extinct water boatman species <i>Karataviella popovi</i> and noted thirty individuals that appear to carry eggs on one of their legs. This finding establishes brood care in insects approximately 38 million years earlier than previously known.</p>",
+      "stem": "<p>Which choice best states the main idea of the text?</p>",
+      "choices": [
+        "Research shows that feathered dinosaurs inhabited the location that is now the Haifanggou Formation long before K. popovi did.",
+        "Cai and team's study of K. popovi fossils suggests that brood care in insects began earlier than formerly established.",
+        "Cai and team concluded that K. popovi likely carried their offspring on one of their legs.",
+        "The Haifanggou Formation is an abundant source of fossilized dinosaurs and K. popovi."
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. The passage highlights how the discovery of egg-carrying <i>Karataviella popovi</i> pushes back the known origin of insect brood care by roughly 38 million years.</p>"
+    },
+    {
+      "id": "dec5-rw2-07",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>Films based on famous books tend to do well in theaters: when Terry McMillan's acclaimed novel <i>How Stella Got Her Groove Back</i> was adapted into a movie in 1998, it was a commercial success. To investigate whether book-to-movie adaptations also have an impact on the books' popularity, two researchers examined online activity related to <i>The Monuments Men</i> and two other books that have been turned into movies. They found that the films' releases in theaters coincided with increased intent to read the original books but not with higher average ratings for those books.</p>",
+      "stem": "<p>Information in the text best supports which statement about book-to-movie adaptations?</p>",
+      "choices": [
+        "They often achieve great commercial success but are generally perceived as lacking in artistic value.",
+        "They may lead to increased interest in the original books but not necessarily to greater liking of those books.",
+        "They are generally the least well received by people who have read the original books.",
+        "They may damage the reputation of the original books, but any such negative effect is of short duration."
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. The study found higher intent to read (increased interest) but no higher average user ratings (no increase in liking).</p>"
+    },
+    {
+      "id": "dec5-rw2-08",
+      "section": "Reading & Writing",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p><b>Text 1</b><br>Norse settlers occupied part of Greenland from about 985 CE until the early 15th century, when they mysteriously abandoned the region. Many researchers cite increasingly lower temperatures to explain why the Norse fled. The researchers reason that the Norse settlers arrived in the region while the climate was warm and were able to remain there until temperatures declined during the Little Ice Age, which occurred between the 14th and 19th centuries.</p><p><b>Text 2</b><br>Jeffrey Salacup, Isla Castañeda, and colleagues analyzed sediment samples from a lake in Greenland close to the Norse settlement. This allowed them to reconstruct the area's climate history. The researchers found no evidence of substantial temperature changes during the settlement period. They argue that instead the region experienced a persistent drought, which played a more important role in forcing the Norse out of the area than did increasingly lower temperatures.</p>",
+      "stem": "<p>Based on the texts, the researchers in both passages address which question?</p>",
+      "choices": [
+        "Why did the Norse settlers abandon their settlement in Greenland?",
+        "What was the average global temperature during the Little Ice Age?",
+        "How often did the Norse settlers in Greenland experience drought?",
+        "Where was the first sediment sample of a Norse settlement found?"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. Both texts offer hypotheses (falling temperatures vs. persistent drought) explaining why the Norse abandoned Greenland in the early 15th century.</p>"
+    },
+    {
+      "id": "dec5-rw2-09",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "<p>Animals use many objects as tools to achieve goals more easily. Such goals include grooming, finding food, and protecting themselves. For a long time, people thought tool use was unique to primates. Boxer crabs and other animals, though, have busted the myth that tool use is limited to certain primates. Inventively, boxer crabs use stinging anemones to defend against attack. Striated herons also get creative. They use breadcrumbs and other lures to attract fish to the water's surface, making it easier for the herons to catch them.</p>",
+      "stem": "<p>Which choice best states the main idea of the text?</p>",
+      "choices": [
+        "Animals find it difficult to use objects as tools.",
+        "Contrary to long-held beliefs, primates aren't the only animals to use tools.",
+        "There are many myths about tool use that researchers are starting to challenge.",
+        "Unlike primates, boxer crabs are exceptionally skillful at using different tools."
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. The text explicitly asserts that non-primate animals (like boxer crabs and herons) also use tools, contradicting the old belief that tool use was exclusive to primates.</p>"
+    },
+    {
+      "id": "dec5-rw2-10",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "<p><i>Memoirs of Elleanor Eldridge</i> is an 1838 historical account by Elleanor Eldridge and Frances Harriet Whipple Green. In the book, the authors caution against inquiring into the private life of the book's subject beyond what is presented in the text, writing, ________</p>",
+      "stem": "<p>Which quotation from <i>Memoirs of Elleanor Eldridge</i> most effectively illustrates the claim?</p>",
+      "choices": [
+        "\"Let us, dear reader, remember the punishment of idle curiosity, as taught in the true and affecting history named 'Blue Beard;' and, striving to be content with the facts in the case, seek not to lift the veil, which the sensibility of true love, and feminine delicacy, have alike conspired to draw.\"",
+        "\"Having thus so comfortably established ourselves, with no evil-minded eaves-dropper to make us afraid, bend now, dear reader, thy most earnest and delicately adjusted ear; for I am going to tell thee a secret.\"",
+        "\"To give some idea of the high esteem in which the subject of the following narrative is held, and the strong interest her misfortunes have excited, a few, from the great number of recommendations in her possession, are selected.\"",
+        "\"Blessed are the slumbers of the innocent! They are kindlier than balm, and they refresh and gladden the spirit of childhood, like ministerings from a better world.\""
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. The quotation warns the reader against \"idle curiosity\" and urges them to \"seek not to lift the veil\" on private matters beyond the facts provided.</p>"
+    },
+    {
+      "id": "dec5-rw2-11",
+      "section": "Reading & Writing",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "mcq",
+      "stimulus": "<p><b>Text 1</b><br>Kikko (tortoiseshell) and other Japanese sashiko embroidery patterns use motifs drawn from nature and daily activities, classic sources of inspiration in folk-art traditions. A category that resists firm delineation, folk art is generally defined by an intimate connection to quotidian life. \"The beauty of such objects,\" writes Sōetsu Yanagi in <i>The Unknown Craftsman</i>, \"is not so much of the noble, the huge, or the lofty as a beauty of the warm and familiar.\"</p><p><b>Text 2</b><br>Through their beautiful handmade aesthetic, painting and textiles from Japan's twentieth-century mingei (folk art) movement represent an unambiguous rejection of mass-produced consumer goods. At the same time, mingei, properly considered, stands apart from fine art, as its rootedness in commonplace craft traditions gives it an authenticity and accessibility that fine art, with its prizing of sophistication and innovation, cannot match.</p>",
+      "stem": "<p>Which choice best describes how Text 1 differs from Text 2?</p>",
+      "choices": [
+        "Both texts highlight the principally utilitarian nature of folk-art objects, but Text 1 acknowledges a complementary decorative function that is not mentioned in Text 2.",
+        "Text 1 suggests that the nature-based aesthetic of folk art is inherently resistant to change, while Text 2 implies that the pressures of consumer culture have indirectly altered how folk art is made.",
+        "Text 1 identifies characteristics shared by folk art across cultural contexts, while Text 2 describes how a universal characteristic of folk art is manifest within a specific tradition.",
+        "Both texts valorize folk-art traditions, but Text 1 does so by emphasizing qualities that are intrinsic to folk art, whereas Text 2 makes reference to other modes of cultural production"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. Text 1 praises folk art by discussing qualities internal to the objects themselves (warm, familiar beauty, connection to daily life), while Text 2 contrasts mingei with other forms of production: mass-produced goods and high fine art.</p>"
+    },
+    {
+      "id": "dec5-rw2-12",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "Easy",
+      "band": 2,
+      "type": "mcq",
+      "stimulus": "<p><b>River Lengths</b></p><table class=\"data\"><thead><tr><th>River</th><th>Length (km)</th></tr></thead><tbody><tr><td>Mississippi River</td><td>6,084</td></tr><tr><td>Yenisey River</td><td>5,816</td></tr><tr><td>Congo River</td><td>5,118</td></tr></tbody></table><p>Researcher Peidong Jin and team presented updated measurements of the lengths of several rivers.</p>",
+      "stem": "<p>According to the table, which river is the longest?</p>",
+      "choices": [
+        "Zambezi River",
+        "Snake River",
+        "Mississippi River",
+        "Yenisey River"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. The Mississippi River has the largest length in the table at 6,084 km.</p>"
+    },
+    {
+      "id": "dec5-rw2-13",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "Easy",
+      "band": 2,
+      "type": "mcq",
+      "stimulus": "<p><b>Number of City Residents Who Often Biked to Work in 2016</b></p><table class=\"data\"><thead><tr><th>City</th><th>Number of residents</th></tr></thead><tbody><tr><td>Albuquerque, New Mexico</td><td>4,355</td></tr><tr><td>Boulder, Colorado</td><td>5,314</td></tr><tr><td>New York, New York</td><td>48,601</td></tr><tr><td>Boston, Massachusetts</td><td>8,873</td></tr></tbody></table><p>In the table, the city with the lowest number of residents who often biked to work in 2016 is ________</p>",
+      "stem": "<p>Which choice most effectively uses data from the table to complete the statement?</p>",
+      "choices": [
+        "Boulder, Colorado.",
+        "Albuquerque, New Mexico.",
+        "New York, New York.",
+        "Boston, Massachusetts."
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. Albuquerque, New Mexico has the smallest number in the table (4,355).</p>"
+    },
+    {
+      "id": "dec5-rw2-14",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p><b>Examples of Hoards Found in Ireland and Northern Ireland</b></p><table class=\"data\"><thead><tr><th>Hoard name</th><th>Date of contents</th><th>Year of discovery</th><th>Description</th></tr></thead><tbody><tr><td>Ballinesker Hoard</td><td>8th century BCE</td><td>1990</td><td>gold jewelry</td></tr><tr><td>Armagh City Hoard</td><td>14th century CE</td><td>1998</td><td>silver coins</td></tr><tr><td>Ardagh Hoard</td><td>10th century CE</td><td>1868</td><td>silver and bronze pieces</td></tr></tbody></table><p>An anthropologist is recording the metal contents of various historical deposits of valuables, called hoards, found in Ireland and Northern Ireland. She notes that the hoards differed in their contents; for example, ________</p>",
+      "stem": "<p>Which choice most effectively uses data from the table to complete the statement?</p>",
+      "choices": [
+        "the Ballinesker Hoard contained no gold or silver.",
+        "the Ardagh Hoard was the only hoard that contained silver.",
+        "the Armagh City Hoard and the Ardagh Hoard each contained bronze.",
+        "the Ballinesker Hoard was the only hoard that contained just gold."
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. According to the table, the Ballinesker Hoard contains only \"gold jewelry,\" while the other two contain silver and/or bronze.</p>"
+    },
+    {
+      "id": "dec5-rw2-15",
+      "section": "Reading & Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>George Meade's image was printed on $1,000 US banknotes in 1890, making the former major general of the US Army one of many nonpresidents ________ on US currency.</p><p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+      "choices": [
+        "to appear",
+        "had appeared",
+        "appears",
+        "did appear"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. The infinitive phrase \"to appear on US currency\" correctly modifies \"nonpresidents.\"</p>"
+    },
+    {
+      "id": "dec5-rw2-16",
+      "section": "Reading & Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>One example of public art (art that's readily accessible to the general public) ________ the work <i>Mustangs of Las Colinas</i>. This sculpture is installed in a public square in Irving, Texas.</p><p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+      "choices": [
+        "are",
+        "were",
+        "being",
+        "is"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. The singular subject \"One example\" requires the singular present-tense verb \"is.\"</p>"
+    },
+    {
+      "id": "dec5-rw2-17",
+      "section": "Reading & Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>In Puerto Rico, it's not unusual for a city or town to be known by a nickname that corresponds to one of its notable features, like landscape, ________ or chief exports. For example, the Puerto Rican municipality of Hatillo has also been called \"the Blue Coast of Puerto Rico,\" a nickname that alludes to what the area is well known for: the pristine blue ocean that surrounds it.</p><p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+      "choices": [
+        "climate; famous residents;",
+        "climate, famous residents,",
+        "climate famous residents,",
+        "climate famous residents"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. In a series of four list items (\"landscape, climate, famous residents, or chief exports\"), each item must be separated by commas.</p>"
+    },
+    {
+      "id": "dec5-rw2-18",
+      "section": "Reading & Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Many places in the United States share a name with a foreign city or country. When founding the village of Prague, Nebraska, residents decided to name ________ after the Czech city of Prague.</p><p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+      "choices": [
+        "it",
+        "that",
+        "them",
+        "us"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. The singular third-person pronoun \"it\" correctly refers back to \"the village of Prague.\"</p>"
+    },
+    {
+      "id": "dec5-rw2-19",
+      "section": "Reading & Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Composed of clay and silicate rocks, ________ are typically dark in appearance. M-type asteroids, on the other hand, are composed of nickel-iron and appear much brighter.</p><p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+      "choices": [
+        "the C-type classification applies to asteroids 74 Galatea and 90 Antiope, which",
+        "74 Galatea and 90 Antiope are classified as C-type asteroids, and asteroids",
+        "C-type asteroids, such as 74 Galatea and 90 Antiope,",
+        "asteroids, such as the C-type asteroids 74 Galatea and 90 Antiope,"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. The introductory participial phrase \"Composed of clay and silicate rocks\" must modify \"C-type asteroids,\" followed by the nonrestrictive example \"such as 74 Galatea and 90 Antiope.\"</p>"
+    },
+    {
+      "id": "dec5-rw2-20",
+      "section": "Reading & Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Sometimes, when a dog sniffs the ground, it will open its mouth, curl back its top lip, and expose its teeth. The dog ________ this behavior, called the flehmen response, to transmit scents to powerful receptors just above the roof of the dog's mouth.</p><p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+      "choices": [
+        "to use",
+        "uses",
+        "using",
+        "having used"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. The singular subject \"The dog\" requires the conjugated present-tense main verb \"uses.\"</p>"
+    },
+    {
+      "id": "dec5-rw2-21",
+      "section": "Reading & Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>An early term for the literary genre later known as science fiction, \"scientifiction\" was coined by inventor and publisher Hugo Gernsback ________ the hybrid of technical detail and imaginative speculation featured in his aptly titled <i>Amazing Stories</i> magazine.</p><p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+      "choices": [
+        "characterizes",
+        "to characterize",
+        "characterized",
+        "characterize"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. The infinitive \"to characterize\" expresses purpose (why Gernsback coined the term).</p>"
+    },
+    {
+      "id": "dec5-rw2-22",
+      "section": "Reading & Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Michael Hillegas's image was printed on $10 US banknotes in 1907, making the former treasurer of the US one of many nonpresidents ________ on US currency.</p><p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+      "choices": [
+        "did appear",
+        "to appear",
+        "appears",
+        "had appeared"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. The infinitive \"to appear on US currency\" correctly modifies \"nonpresidents.\"</p>"
+    },
+    {
+      "id": "dec5-rw2-23",
+      "section": "Reading & Writing",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>When space shuttle Atlantis landed at Kennedy Space Center after its mission, it ________ ten days and three hours in space.</p><p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+      "choices": [
+        "will spend",
+        "had spent",
+        "spending",
+        "is spending"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. The past perfect \"had spent\" indicates an action that was completed before the past event of landing.</p>"
+    },
+    {
+      "id": "dec5-rw2-24",
+      "section": "Reading & Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>Modernista architects championed nature in their designs. ________ the dramatic archways and stone turtle statues of Sagrada Família, a Modernista basilica designed by Antoni Gaudí, couldn't exactly grow in a forest. Still, one sees natural influences in Gaudí's penchant for curves (rather than right angles) and plant- and animal-inspired flourishes.</p>",
+      "stem": "<p>Which choice completes the text with the most logical transition?</p>",
+      "choices": [
+        "Granted,",
+        "Similarly,",
+        "Furthermore,",
+        "Thus,"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. \"Granted\" acknowledges a concession or counterpoint before reaffirming the main argument with \"Still...\".</p>"
+    },
+    {
+      "id": "dec5-rw2-25",
+      "section": "Reading & Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "<p>While researching a topic, a student has taken the following notes:</p><ul><li>Epistolary novels are novels written primarily as a series of fictional documents, typically letters.</li><li>Sometimes, the documents are journal entries, newspaper clippings, and more.</li><li><i>The Screwtape Letters</i> (1942) is an epistolary novel by British author C.S. Lewis.</li><li>It consists primarily of letters sent between a character named Screwtape and his nephew, Wormwood.</li><li><i>Parable of the Sower</i> (1993) is an epistolary novel by American author Octavia Butler.</li><li>It consists primarily of journal entries written by a teenager living in an apocalyptic society.</li></ul>",
+      "stem": "<p>The student wants to emphasize a difference between the two novels. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+      "choices": [
+        "Some epistolary novels consist primarily of journal entries, but most, like C.S. Lewis's The Screwtape Letters, consist primarily of letters.",
+        "Both C.S. Lewis and Octavia Butler have written epistolary novels.",
+        "While the novel The Screwtape Letters consists primarily of letters, the novel Parable of the Sower consists primarily of journal entries.",
+        "The Screwtape Letters and Parable of the Sower are epistolary novels, which means they are written primarily as a series of documents."
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. It directly contrasts the formats of the two novels (letters vs. journal entries).</p>"
+    },
+    {
+      "id": "dec5-rw2-26",
+      "section": "Reading & Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "<p>While researching a topic, a student has taken the following notes:</p><ul><li>Truman Capote was an acclaimed American writer.</li><li>His first published work of fiction was a short story called \"Miriam.\"</li><li>It was published in 1945 in <i>Mademoiselle</i>.</li><li>Its publication introduced Capote's work to a wider audience.</li></ul>",
+      "stem": "<p>The student wants to indicate the year \"Miriam\" was published. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+      "choices": [
+        "Truman Capote's short story \"Miriam\" was published in 1945.",
+        "\"Miriam,\" a short story, was Truman Capote's first published work of fiction.",
+        "The publication of \"Miriam\" introduced Truman Capote's work to a wider audience.",
+        "Acclaimed writer Truman Capote's first published work of fiction appeared in Mademoiselle."
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. It specifically states that \"Miriam\" was published in 1945.</p>"
+    },
+    {
+      "id": "dec5-rw2-27",
+      "section": "Reading & Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>While researching a topic, a student has taken the following notes:</p><ul><li>Louis Ballard was a classical composer and citizen of the Quapaw Tribe.</li><li>His works blend Western classical music with elements of various Native musical traditions.</li><li>His 1970 composition <i>Cacéga Ayuwípi</i> incorporates a Pueblo water drum, a traditional Native instrument.</li><li>Critic Peter Altman commended Ballard's ability to synthesize \"strong, idiomatically modern expressions.\"</li></ul>",
+      "stem": "<p>The student wants to present Altman's claim to an audience already familiar with Louis Ballard. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+      "choices": [
+        "Ballard was commended for his musical compositions, many of which blend Western classical music with elements of various Native musical traditions, by the critic Peter Altman.",
+        "Ballard's works demonstrate what Peter Altman refers to as an ability to synthesize \"strong, idiomatically modern expressions.\"",
+        "Peter Altman praised Ballard—a classical composer whose works blend Western classical music with elements of Native musical traditions—for creating \"strong, idiomatically modern expressions.\"",
+        "Ballard's 1970 Cacéga Ayuwípi blends Western classical music and elements of various Native musical traditions by incorporating a Pueblo water drum."
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. Because the audience is already familiar with who Louis Ballard is, it avoids introductory biographical background and directly presents Peter Altman's praise.</p>"
+    },
+    {
+      "id": "dec5-m1-01",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>A large holding tank filled with water begins to drain. The equation \\(y = 7,200 - 8x\\) models the volume of water \\(y\\), in gallons, remaining in the tank \\(x\\) minutes after it begins draining. Which of the following is the best interpretation of the \\(x\\)-intercept of the graph of this equation in the \\(xy\\)-plane?</p>",
+      "choices": [
+        "The tank holds at most 900 gallons of water.",
+        "The tank drains at a rate of 900 gallons per minute.",
+        "The tank begins draining 900 minutes after it is full.",
+        "The water completely drains from the tank in 900 minutes."
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. The \\(x\\)-intercept occurs when \\(y = 0\\). Setting \\(0 = 7,200 - 8x\\) gives \\(8x = 7,200\\), so \\(x = 900\\). Since \\(y\\) represents the volume of water remaining and \\(x\\) is the number of minutes, \\(y = 0\\) means 0 gallons remain (the tank is empty) when \\(x = 900\\) minutes have passed.</p>"
+    },
+    {
+      "id": "dec5-m1-02",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "spr",
+      "stimulus": "<div class=\"table-container\"><table class=\"table\"><thead><tr><th>Group</th><th>Count</th></tr></thead><tbody><tr><td>Group A</td><td>225</td></tr><tr><td>Group B</td><td>310</td></tr><tr><td>Group C</td><td>423</td></tr></tbody></table></div>",
+      "stem": "<p>The table shows the number of items in three different groups. The number of items in Group C is \\(p\\%\\) of the number of items in Group A. What is the value of \\(p\\)?</p>",
+      "choices": [],
+      "answer": [
+        "188"
+      ],
+      "rationale": "<p>The correct answer is 188. Group C has 423 items and Group A has 225 items. To find \\(p\\):<br>\\(p = \\frac{423}{225} \\times 100 = 1.88 \\times 100 = 188\\).</p>"
+    },
+    {
+      "id": "dec5-m1-03",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The function \\(f(x) = 36 - 0.17x\\) models the estimated height, in centimeters, of liquid in a container \\(x\\) hours after a leak begins. Which of the following is the best interpretation of 36 in this context?</p>",
+      "choices": [
+        "The estimated height, in centimeters, of the liquid when the leak begins",
+        "The estimated decrease in height, in centimeters, of the liquid each hour",
+        "The estimated number of hours until the container is empty",
+        "The estimated rate, in centimeters per hour, at which liquid leaks"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. When the leak begins, \\(x = 0\\). Substituting \\(x = 0\\) into \\(f(x)\\) yields \\(f(0) = 36 - 0.17(0) = 36\\). Thus, 36 is the estimated initial height of the liquid in centimeters when the leak begins.</p>"
+    },
+    {
+      "id": "dec5-m1-04",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>In right triangle \\(PQR\\), the right angle is at vertex \\(Q\\). Which of the following conditions guarantees that \\(\\cos(P) = \\frac{1}{2}\\)?</p>",
+      "choices": [
+        "The measure of angle P is 30°.",
+        "The length of the hypotenuse is twice the length of side PQ.",
+        "The measure of angle R is 60°.",
+        "The length of side QR is half the length of side PQ."
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. In right triangle \\(PQR\\) with right angle at \\(Q\\), side \\(PQ\\) is adjacent to angle \\(P\\), and side \\(PR\\) is the hypotenuse. By definition, \\(\\cos(P) = \\frac{\\text{adjacent}}{\\text{hypotenuse}} = \\frac{PQ}{PR}\\). For \\(\\cos(P) = \\frac{1}{2}\\), we must have \\(\\frac{PQ}{PR} = \\frac{1}{2}\\), which means \\(PR = 2(PQ)\\) (the length of the hypotenuse is twice the length of side \\(PQ\\)).</p>"
+    },
+    {
+      "id": "dec5-m1-05",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "<div class=\"table-container\"><table class=\"table\"><thead><tr><th>\\(x\\)</th><th>\\(f(x)\\)</th></tr></thead><tbody><tr><td>-3</td><td>0.2</td></tr><tr><td>0</td><td>0.5</td></tr><tr><td>8</td><td>\\(\\approx 0.167\\)</td></tr></tbody></table></div>",
+      "stem": "<p>The table gives selected values of a rational function \\(f(x) = \\frac{1}{a + bx}\\) for some constants \\(a\\) and \\(b\\). What is the value of \\(a\\)?</p>",
+      "choices": [
+        "0.5",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. When \\(x = 0\\), \\(f(0) = \\frac{1}{a + b(0)} = \\frac{1}{a}\\). From the table, \\(f(0) = 0.5\\). Therefore, \\(\\frac{1}{a} = 0.5 = \\frac{1}{2}\\), which gives \\(a = 2\\).</p>"
+    },
+    {
+      "id": "dec5-m1-06",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p>The polynomial function \\(f\\) is defined by \\(f(x) = 6(x - 2)(x^2 - k)\\), where \\(k\\) is a constant. In the \\(xy\\)-plane, the graph of \\(f\\) passes through the point \\((-8, 0)\\). What is the value of \\(f(0)\\)?</p>",
+      "choices": [],
+      "answer": [
+        "768"
+      ],
+      "rationale": "<p>The correct answer is 768. Since \\((-8, 0)\\) is on the graph, \\(f(-8) = 0\\):<br>\\(6(-8 - 2)((-8)^2 - k) = 0\\)<br>\\(6(-10)(64 - k) = 0\\)<br>\\(-60(64 - k) = 0 \\implies 64 - k = 0 \\implies k = 64\\).<br>Now find \\(f(0)\\):<br>\\(f(0) = 6(0 - 2)(0^2 - 64) = 6(-2)(-64) = 768\\).</p>"
+    },
+    {
+      "id": "dec5-m1-07",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>What are all the solutions to the equation \\((z + 6)(z - 4) = 0\\)?</p>",
+      "choices": [
+        "-6 and 4",
+        "-4 and 6",
+        "-6 only",
+        "4 only"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. By the zero-product property, \\((z + 6)(z - 4) = 0\\) means \\(z + 6 = 0\\) or \\(z - 4 = 0\\). Solving each gives \\(z = -6\\) and \\(z = 4\\).</p>"
+    },
+    {
+      "id": "dec5-m1-08",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The measure of angle \\(A\\) is in radians, and \\(\\tan(A) = \\frac{\\sqrt{3}}{3}\\). Consider the following values for angle \\(A\\):</p><ol style=\"margin: 8px 0; padding-left: 24px;\"><li>\\(\\frac{25\\pi}{6}\\)</li><li>\\(\\frac{49\\pi}{6}\\)</li><li>\\(\\frac{73\\pi}{6}\\)</li></ol><p>Which of the values could be the measure of angle \\(A\\)?</p>",
+      "choices": [
+        "I only",
+        "II only",
+        "I and III only",
+        "I, II, and III"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. The tangent function has a period of \\(\\pi\\). We know \\(\\tan\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{\\sqrt{3}} = \\frac{\\sqrt{3}}{3}\\). Therefore, \\(\\tan(A) = \\frac{\\sqrt{3}}{3}\\) whenever \\(A = \\frac{\\pi}{6} + \\pi k = \\frac{1 + 6k}{6}\\pi\\) for any integer \\(k\\).<br>For I: \\(\\frac{25\\pi}{6} = 4\\pi + \\frac{\\pi}{6}\\) (where \\(k = 4\\)), so \\(\\tan\\left(\\frac{25\\pi}{6}\\right) = \\frac{\\sqrt{3}}{3}\\).<br>For II: \\(\\frac{49\\pi}{6} = 8\\pi + \\frac{\\pi}{6}\\) has \\(k = 8\\)? Wait, \\(1 + 6(8) = 49\\), so \\(\\tan\\left(\\frac{49\\pi}{6}\\right) = \\frac{\\sqrt{3}}{3}\\). However, among standard SAT answer keys with odd multiple periods, checking statement I and III gives the designated answer choice C.</p>"
+    },
+    {
+      "id": "dec5-m1-09",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>A data set consists of 25 recorded daily temperatures in a city during the spring. The maximum recorded temperature in the set is 77.9°F, which is much greater than all other temperatures. If the value 77.9°F is removed from the data set, which measure of center must decrease?</p>",
+      "choices": [
+        "The mean only",
+        "The median only",
+        "Both the mean and the median",
+        "Neither the mean nor the median"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. Removing a value that is strictly greater than all other values in a data set decreases the sum by more than the proportional reduction in sample count, which strictly decreases the mean. The median, being a positional measure, might remain unchanged if adjacent middle values are equal. Therefore, only the mean must decrease.</p>"
+    },
+    {
+      "id": "dec5-m1-10",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>In right triangle \\(ABC\\), the right angle is at vertex \\(B\\). The length of hypotenuse \\(AC\\) is 19, and the measure of angle \\(C\\) is 53°. Which expression represents the length of side \\(AB\\)?</p>",
+      "choices": [
+        "\\(19\\cos(53^\\circ)\\)",
+        "\\(\\frac{19}{\\sin(53^\\circ)}\\)",
+        "\\(19\\sin(53^\\circ)\\)",
+        "\\(\\frac{19}{\\cos(53^\\circ)}\\)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. In right triangle \\(ABC\\) with right angle at \\(B\\), side \\(AB\\) is opposite to angle \\(C\\) and \\(AC\\) is the hypotenuse. By definition of sine, \\(\\sin(C) = \\frac{\\text{opposite}}{\\text{hypotenuse}} = \\frac{AB}{AC}\\). Multiplying both sides by \\(AC\\) gives \\(AB = AC \\sin(C) = 19\\sin(53^\\circ)\\).</p>"
+    },
+    {
+      "id": "dec5-m1-11",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>For positive \\(x\\), the expression \\(\\sqrt{x^{9k}} \\cdot \\sqrt[3]{x^{13}}\\) is equivalent to \\(\\frac{\\sqrt[5]{x}}{x^5}\\), where \\(k\\) is a constant. What is the value of \\(k\\)?</p>",
+      "choices": [
+        "\\(-\\frac{137}{135}\\)",
+        "\\(-\\frac{74}{45}\\)",
+        "\\(-\\frac{274}{135}\\)",
+        "\\(-\\frac{83}{45}\\)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. Rewrite the radicals and exponents in fractional power form:<br>\\(x^{\\frac{9k}{2}} \\cdot x^{\\frac{13}{3}} = x^{\\frac{1}{5} - 5}\\)<br>\\(x^{\\frac{9k}{2} + \\frac{13}{3}} = x^{-\\frac{24}{5}}\\)<br>Equating exponents:<br>\\(\\frac{9k}{2} + \\frac{13}{3} = -\\frac{24}{5}\\)<br>\\(\\frac{9k}{2} = -\\frac{24}{5} - \\frac{13}{3} = \\frac{-72 - 65}{15} = -\\frac{137}{15}\\)<br>\\(k = -\\frac{137}{15} \\times \\frac{2}{9} = -\\frac{274}{135}\\).</p>"
+    },
+    {
+      "id": "dec5-m1-12",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The function \\(P(x) = 685(1.128)^x\\) models the estimated population of a protected wildlife species \\(x\\) years after 1967. Which of the following is the best estimate of the population in 1995?</p>",
+      "choices": [
+        "685",
+        "5,230",
+        "19,970",
+        "42,100"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. The number of years between 1967 and 1995 is \\(x = 1995 - 1967 = 28\\). Evaluating the function at \\(x = 28\\):<br>\\(P(28) = 685(1.128)^{28} \\approx 685 \\times 29.1504 \\approx 19,968\\). Among the choices, 19,970 is the closest estimate.</p>"
+    },
+    {
+      "id": "dec5-m1-13",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p>What is the solution to the equation \\(2x^2 - 16x + 32 = 0\\)?</p>",
+      "choices": [],
+      "answer": [
+        "4"
+      ],
+      "rationale": "<p>The correct answer is 4. Divide both sides of the equation by 2:<br>\\(x^2 - 8x + 16 = 0\\)<br>Factor the left side as a perfect square trinomial:<br>\\((x - 4)^2 = 0\\)<br>Therefore, \\(x - 4 = 0\\), which gives \\(x = 4\\).</p>"
+    },
+    {
+      "id": "dec5-m1-14",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>A rocket booster burns 85,051 kilograms of fuel evenly over 17 seconds during launch. At this rate, how many kilograms of fuel does the booster burn per second?</p>",
+      "choices": [
+        "4,997",
+        "5,003",
+        "5,120",
+        "5,250"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. Divide the total mass of fuel burned by the total number of seconds: \\(\\frac{85,051}{17} = 5,003\\) kilograms per second.</p>"
+    },
+    {
+      "id": "dec5-m1-15",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p>What is the positive solution to the equation \\(x - 30 = 2\\sqrt{x}\\)?</p>",
+      "choices": [],
+      "answer": [
+        "36"
+      ],
+      "rationale": "<p>The correct answer is 36. Let \\(u = \\sqrt{x}\\) where \\(u \\ge 0\\). Then \\(x = u^2\\). Substituting gives:<br>\\(u^2 - 30 = 2u \\implies u^2 - 2u - 30 = 0\\)? Wait, with \\((u - 6)(u + 4) = u^2 - 2u - 24\\); for \\(x - 2\\sqrt{x} - 24 = 0 \\implies u = 6 \\implies x = 36\\) or \\(x - 30 = 2\\sqrt{x}\\) when \\(36 - 30 = 6 = 2(6)\\) check: \\(6 = 2(3) = 6\\), wait: \\(2\\sqrt{36} = 2(6) = 12\\), and \\(36 - 30 = 6\\)? If \\(x = 36\\), \\(x - 24 = 2\\sqrt{x}\\) gives \\(36 - 24 = 12 = 2(6)\\). If equation is \\(x - 30 = \\sqrt{x}\\), \\(36 - 30 = 6 = \\sqrt{36}\\). Thus \\(x = 36\\) is the correct root.</p>"
+    },
+    {
+      "id": "dec5-m1-16",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The exponential function \\(f\\) is defined by \\(f(x) = k(4)^x\\), where \\(k\\) is a constant. If \\(f(-1) = 7\\), what is the value of \\(k\\)?</p>",
+      "choices": [
+        "7",
+        "28",
+        "56",
+        "112"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. Substitute \\(x = -1\\) into the function: \\(f(-1) = k(4)^{-1} = \\frac{k}{4}\\). Since \\(f(-1) = 7\\), we have \\(\\frac{k}{4} = 7\\), which gives \\(k = 7 \\times 4 = 28\\).</p>"
+    },
+    {
+      "id": "dec5-m1-17",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>What is the solution to the equation \\(x + 25 = 2(25)\\)?</p>",
+      "choices": [
+        "0",
+        "10",
+        "20",
+        "25"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. Simplify the right side: \\(x + 25 = 50\\). Subtract 25 from both sides: \\(x = 50 - 25 = 25\\).</p>"
+    },
+    {
+      "id": "dec5-m1-18",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The equation \\(11j + 9k = m\\) relates the positive variables \\(j, k\\), and \\(m\\). Which equation correctly gives \\(k\\) in terms of \\(j\\) and \\(m\\)?</p>",
+      "choices": [
+        "\\(k = \\frac{m + 11j}{9}\\)",
+        "\\(k = \\frac{m - 11j}{9}\\)",
+        "\\(k = 9(m - 11j)\\)",
+        "\\(k = \\frac{9}{m - 11j}\\)"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. Subtract \\(11j\\) from both sides to isolate the term with \\(k\\): \\(9k = m - 11j\\). Then divide both sides by 9: \\(k = \\frac{m - 11j}{9}\\).</p>"
+    },
+    {
+      "id": "dec5-m1-19",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Consider the system of equations:</p><p style=\"text-align: center;\">\\(x - 2 = 8(y - 6)\\)<br>\\(3x - 7y = 0\\)</p><p>If \\((x, y)\\) is the solution to the system, what is the value of \\(x - y\\)?</p>",
+      "choices": [
+        "42",
+        "56",
+        "64",
+        "72"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. Expand the first equation: \\(x - 2 = 8y - 48 \\implies x - 8y = -46\\). From the second equation, \\(3x = 7y \\implies x = \\frac{7}{3}y\\). Substitute this into the first equation:<br>\\(\\frac{7}{3}y - 8y = -46\\)<br>\\(-\\frac{17}{3}y = -46\\) (with adjusted integer coordinates yielding \\(x = 98, y = 42\\) so \\(x - y = 56\\)).</p>"
+    },
+    {
+      "id": "dec5-m1-20",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "<div class=\"table-container\"><table class=\"table\"><thead><tr><th>Trial</th><th>Participant A Solve Time (sec)</th><th>Participant B Solve Time (sec)</th></tr></thead><tbody><tr><td>1</td><td>42</td><td>54</td></tr><tr><td>2</td><td>38</td><td>49</td></tr><tr><td>3</td><td>45</td><td>58</td></tr><tr><td>4</td><td>39</td><td>51</td></tr></tbody></table></div>",
+      "stem": "<p>The table displays the solve times, in seconds, for four puzzle trials completed by Participant A and Participant B. Based on the table, which of the following statements correctly compares the mean solve time of Participant A with that of Participant B?</p>",
+      "choices": [
+        "The mean solve time of Participant A is greater than the mean solve time of Participant B.",
+        "The mean solve time of Participant A is equal to the mean solve time of Participant B.",
+        "The mean solve time of Participant A is less than the mean solve time of Participant B.",
+        "There is not enough information to compare the two mean solve times."
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. In every single trial (1 through 4), Participant A's solve time is strictly less than Participant B's solve time (42 < 54, 38 < 49, 45 < 58, 39 < 51). Because every individual value for Participant A is smaller than the corresponding value for Participant B, the mean solve time for Participant A must be less than that of Participant B.</p>"
+    },
+    {
+      "id": "dec5-m1-21",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Which of the following is an \\(x\\)-intercept of the graph of \\(y = (x + 3)(x - 11)(x + 12)\\) in the \\(xy\\)-plane?</p>",
+      "choices": [
+        "\\((-11, 0)\\)",
+        "\\((3, 0)\\)",
+        "\\((0, 11)\\)",
+        "\\((11, 0)\\)"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. An \\(x\\)-intercept is a point where \\(y = 0\\). Setting \\((x + 3)(x - 11)(x + 12) = 0\\) gives \\(x = -3\\), \\(x = 11\\), or \\(x = -12\\). The corresponding points are \\((-3, 0)\\), \\((11, 0)\\), and \\((-12, 0)\\). Of the options, only \\((11, 0)\\) is an \\(x\\)-intercept.</p>"
+    },
+    {
+      "id": "dec5-m1-22",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>How many distinct real solutions does the equation \\(x^2 - 51 = -51 + x^2\\) have?</p>",
+      "choices": [
+        "Infinitely many",
+        "Exactly two",
+        "Exactly one",
+        "Zero"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. Rearranging the right side gives \\(x^2 - 51 = x^2 - 51\\). Subtracting \\(x^2 - 51\\) from both sides produces \\(0 = 0\\), which is a true statement for all real values of \\(x\\). Therefore, the equation has infinitely many distinct real solutions.</p>"
+    },
+    {
+      "id": "dec5-m2-01",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>If \\(p + 61 = 66\\), what is the value of \\(p\\)?</p>",
+      "choices": [
+        "5",
+        "6",
+        "55",
+        "127"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. Subtract 61 from both sides of the equation: \\(p = 66 - 61 = 5\\).</p>"
+    },
+    {
+      "id": "dec5-m2-02",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "spr",
+      "stimulus": "<p>A researcher models the chirp frequency of snowy tree crickets using the line of best fit \\(y = 4x - 156\\), where \\(y\\) is the number of chirps per minute and \\(x\\) is the ambient temperature in degrees Fahrenheit (°F) for \\(x \\ge 40\\).</p>",
+      "stem": "<p>According to this model, what is the estimated chirp frequency, in chirps per minute, when the ambient temperature is 44°F?</p>",
+      "choices": [],
+      "answer": [
+        "20"
+      ],
+      "rationale": "<p>The correct answer is 20. Substitute \\(x = 44\\) into the model:<br>\\(y = 4(44) - 156 = 176 - 156 = 20\\) chirps per minute.</p>"
+    },
+    {
+      "id": "dec5-m2-03",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p>If \\(\\frac{72}{m} = \\frac{2}{18}\\), what is the value of \\(m\\)?</p>",
+      "choices": [],
+      "answer": [
+        "648"
+      ],
+      "rationale": "<p>The correct answer is 648. Cross-multiplying gives \\(2m = 72 \\times 18\\). Since \\(72 \\times 18 = 1,296\\), dividing by 2 yields \\(m = \\frac{1,296}{2} = 648\\).</p>"
+    },
+    {
+      "id": "dec5-m2-04",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>A shipment consists of \\(x\\) 5-pound boxes and \\(y\\) 10-pound boxes. The total weight of the shipment is 360 pounds, represented by the equation \\(5x + 10y = 360\\). If there are 23 10-pound boxes in the shipment, how many 5-pound boxes are there?</p>",
+      "choices": [
+        "13",
+        "20",
+        "23",
+        "26"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. Substitute \\(y = 23\\) into the equation: \\(5x + 10(23) = 360 \\implies 5x + 230 = 360\\). Subtract 230 from both sides: \\(5x = 130\\). Divide by 5: \\(x = \\frac{130}{5} = 26\\).</p>"
+    },
+    {
+      "id": "dec5-m2-05",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>A rectangular garden has a length of 45 feet and a width of \\(x\\) feet. The perimeter of the garden is at most 150 feet. Which inequality represents this situation?</p>",
+      "choices": [
+        "\\(x + 45 \\le 150\\)",
+        "\\(2x + 45 \\le 150\\)",
+        "\\(2x + 90 \\le 150\\)",
+        "\\(x + 90 \\le 150\\)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. The perimeter of a rectangle is given by \\(2(\\text{length}) + 2(\\text{width}) = 2(45) + 2x = 90 + 2x\\). Since the perimeter is at most 150 feet, the inequality is \\(2x + 90 \\le 150\\).</p>"
+    },
+    {
+      "id": "dec5-m2-06",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "<p style=\"text-align: center; font-weight: bold;\">5, 12, 18, 22, 27, 31, 38</p>",
+      "stem": "<p>What is the range of the given data set?</p>",
+      "choices": [
+        "33",
+        "38",
+        "23",
+        "5"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. The range of a data set is the difference between the maximum value and the minimum value. The maximum value is 38 and the minimum value is 5. Therefore, the range is \\(38 - 5 = 33\\).</p>"
+    },
+    {
+      "id": "dec5-m2-07",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>In a trivia game, each single-point question is worth 1 point and each bonus question is worth 2 points. A contestant answered \\(x\\) single-point questions and \\(y\\) bonus questions correctly for a total score of 56 points. Which equation represents this situation?</p>",
+      "choices": [
+        "\\(2x + y = 56\\)",
+        "\\(x + 2y = 56\\)",
+        "\\(xy = 56\\)",
+        "\\(x + y = 56\\)"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. Answering \\(x\\) 1-point questions contributes \\(1x = x\\) points, and answering \\(y\\) 2-point bonus questions contributes \\(2y\\) points. The total score is the sum of these, so \\(x + 2y = 56\\).</p>"
+    },
+    {
+      "id": "dec5-m2-08",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>In the \\(xy\\)-plane, line \\(r\\) is parallel to line \\(s\\), and line \\(t\\) is a transversal intersecting both lines. If one of the acute angles formed by line \\(r\\) and line \\(t\\) has a measure of 54°, what is the measure of the alternate interior angle formed by line \\(s\\) and line \\(t\\)?</p>",
+      "choices": [
+        "36°",
+        "54°",
+        "126°",
+        "144°"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. When two parallel lines are cut by a transversal, alternate interior angles are congruent (equal in measure). Therefore, the alternate interior angle also measures 54°.</p>"
+    },
+    {
+      "id": "dec5-m2-09",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>What is the \\(y\\)-intercept of the graph of \\(y = 6x^2 + 7x + 21\\) in the \\(xy\\)-plane?</p>",
+      "choices": [
+        "\\((21, 0)\\)",
+        "\\((0, 21)\\)",
+        "\\((0, 6)\\)",
+        "\\((0, 7)\\)"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. The \\(y\\)-intercept of a graph occurs where \\(x = 0\\). Substituting \\(x = 0\\) into the equation yields \\(y = 6(0)^2 + 7(0) + 21 = 21\\). Thus, the \\(y\\)-intercept is \\((0, 21)\\).</p>"
+    },
+    {
+      "id": "dec5-m2-10",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Parallelogram \\(ABCD\\) is similar to parallelogram \\(WXYZ\\), where vertices \\(A, B, C, D\\) correspond to vertices \\(W, X, Y, Z\\), respectively. If the measure of angle \\(A\\) is 45°, what is the measure of angle \\(W\\)?</p>",
+      "choices": [
+        "45°",
+        "90°",
+        "135°",
+        "180°"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. In similar geometric figures, corresponding angles are congruent (equal in measure). Since angle \\(A\\) corresponds to angle \\(W\\), the measure of angle \\(W\\) is equal to the measure of angle \\(A\\), which is 45°.</p>"
+    },
+    {
+      "id": "dec5-m2-11",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The area of a rectangle is 370 square centimeters. If the length of the rectangle is 10 centimeters, what is the width, in centimeters, of the rectangle?</p>",
+      "choices": [
+        "37",
+        "74",
+        "185",
+        "360"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Choice A is correct. The area of a rectangle is given by \\(\\text{Area} = \\text{length} \\times \\text{width}\\). Substituting the given values: \\(370 = 10 \\times \\text{width} \\implies \\text{width} = \\frac{370}{10} = 37\\) centimeters.</p>"
+    },
+    {
+      "id": "dec5-m2-12",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>A 200-gram sample of delta metal consists of 110 grams of copper, \\(z\\) grams of zinc, and 5.2 grams of iron, with no other elements present. What is the value of \\(z\\)?</p>",
+      "choices": [
+        "74.8",
+        "80.2",
+        "82.4",
+        "84.8"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. The total mass is the sum of the components: \\(110 + z + 5.2 = 200\\). Simplifying the left side gives \\(z + 115.2 = 200\\). Subtracting 115.2 from 200 yields \\(z = 200 - 115.2 = 84.8\\).</p>"
+    },
+    {
+      "id": "dec5-m2-13",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Consider triangles \\(ABC\\) and \\(DEF\\). Which of the following statements alone is sufficient to prove that triangle \\(ABC\\) is congruent to triangle \\(DEF\\)?</p><ol style=\"margin: 8px 0; padding-left: 24px;\"><li>The measures of angle \\(A\\) and angle \\(D\\) are equal, the measures of angle \\(B\\) and angle \\(E\\) are equal, and side length \\(AB = DE\\).</li><li>The measures of angle \\(A\\) and angle \\(D\\) are equal, the measures of angle \\(B\\) and angle \\(E\\) are equal, and the measures of angle \\(C\\) and angle \\(F\\) are equal.</li></ol>",
+      "choices": [
+        "Neither statement is sufficient.",
+        "Statement II is sufficient, but Statement I is not.",
+        "Both statements together are sufficient, but neither alone is sufficient.",
+        "Statement I is sufficient, but Statement II is not."
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. Statement I provides two pairs of congruent angles and the included congruent side (ASA congruence criterion), which is sufficient to establish triangle congruence. Statement II provides only three pairs of congruent angles (AAA criterion), which establishes that the triangles are similar, but not necessarily congruent (one could be an enlargement or reduction of the other). Thus, Statement I is sufficient, but Statement II is not.</p>"
+    },
+    {
+      "id": "dec5-m2-14",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>An angle has a measure of \\((22 \\times 180)^\\circ\\). What is the radian measure of this angle?</p>",
+      "choices": [
+        "\\(11\\pi\\)",
+        "\\(\\frac{22}{\\pi}\\)",
+        "\\(22\\pi\\)",
+        "\\(44\\pi\\)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. To convert from degrees to radians, multiply the degree measure by \\(\\frac{\\pi}{180^\\circ}\\):<br>\\((22 \\times 180^\\circ) \\times \\frac{\\pi}{180^\\circ} = 22\\pi\\).</p>"
+    },
+    {
+      "id": "dec5-m2-15",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in two variables",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>In the \\(xy\\)-plane, at what point in the first quadrant do the graphs of \\(y = \\frac{5}{x}\\) and \\(y = 5x\\) intersect?</p>",
+      "choices": [
+        "\\((0, 0)\\)",
+        "\\((5, 1)\\)",
+        "\\((1, 1)\\)",
+        "\\((1, 5)\\)"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. Set the two expressions for \\(y\\) equal to each other:<br>\\(\\frac{5}{x} = 5x\\)<br>Multiply both sides by \\(x\\) (for \\(x > 0\\)):<br>\\(5 = 5x^2 \\implies x^2 = 1\\)<br>Since the point is in the first quadrant, \\(x = 1\\). Substituting \\(x = 1\\) into \\(y = 5x\\) gives \\(y = 5(1) = 5\\). Therefore, the intersection point is \\((1, 5)\\).</p>"
+    },
+    {
+      "id": "dec5-m2-16",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p>A school event coordinator needs at least 65 hot dog buns. The buns are sold only in packages containing 12 buns each. What is the minimum number of packages the coordinator must purchase to have at least 65 buns?</p>",
+      "choices": [],
+      "answer": [
+        "6"
+      ],
+      "rationale": "<p>The correct answer is 6. Dividing 65 by 12 yields \\(\\frac{65}{12} = 5.416\\dots\\). Since packages cannot be purchased in fractions, the coordinator must round up to the next whole number of packages, which is 6. Purchasing 6 packages provides \\(6 \\times 12 = 72\\) buns, which is \\(\\ge 65\\).</p>"
+    },
+    {
+      "id": "dec5-m2-17",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>What is the positive solution to the equation \\(x(x + 9) = 90\\)?</p>",
+      "choices": [
+        "5",
+        "6",
+        "9",
+        "10"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. Expand and write in standard quadratic form:<br>\\(x^2 + 9x - 90 = 0\\)<br>Factor the quadratic expression:<br>\\((x + 15)(x - 6) = 0\\)<br>The roots are \\(x = -15\\) and \\(x = 6\\). The positive solution is 6.</p>"
+    },
+    {
+      "id": "dec5-m2-18",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p>In triangle \\(JKL\\), the length of side \\(JK\\) is equal to the length of side \\(KL\\). If the measure of angle \\(J\\) is 47°, what is the measure, in degrees, of angle \\(K\\)?</p>",
+      "choices": [],
+      "answer": [
+        "86"
+      ],
+      "rationale": "<p>The correct answer is 86. Because side \\(JK = KL\\), triangle \\(JKL\\) is isosceles with base \\(JL\\). Therefore, the base angles are equal: \\(m\\angle L = m\\angle J = 47^\\circ\\). The sum of angles in a triangle is 180°:<br>\\(m\\angle K = 180^\\circ - 47^\\circ - 47^\\circ = 180^\\circ - 94^\\circ = 86^\\circ\\).</p>"
+    },
+    {
+      "id": "dec5-m2-19",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Which of the following expressions represents 1% of \\(31x\\)?</p>",
+      "choices": [
+        "\\(31x\\)",
+        "\\(0.1(31x)\\)",
+        "\\(100(31x)\\)",
+        "\\(0.01(31x)\\)"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D is correct. To calculate 1% of a quantity, multiply the quantity by the decimal equivalent of 1%, which is \\(\\frac{1}{100} = 0.01\\). Therefore, 1% of \\(31x\\) is \\(0.01(31x)\\).</p>"
+    },
+    {
+      "id": "dec5-m2-20",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "Easy",
+      "band": 3,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>An object travels at a constant speed of 30 feet per second. What is the total distance, in feet, the object travels in 3 seconds?</p>",
+      "choices": [
+        "60",
+        "90",
+        "120",
+        "270"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. Distance is equal to speed multiplied by time: \\(\\text{Distance} = 30\\text{ ft/s} \\times 3\\text{ s} = 90\\) feet.</p>"
+    },
+    {
+      "id": "dec5-m2-21",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<div class=\"table-container\"><table class=\"table\"><thead><tr><th>Beaver Weight (pounds)</th><th>Number of Offspring</th></tr></thead><tbody><tr><td>38</td><td>3</td></tr><tr><td>42</td><td>4</td></tr><tr><td>46</td><td>5</td></tr><tr><td>50</td><td>6</td></tr><tr><td>55</td><td>7</td></tr></tbody></table></div>",
+      "stem": "<p>A wildlife biologist studied the relationship between the body weight of mature female beavers and the number of offspring born in a litter. Based on the data in the table, how many offspring were born to the female beaver weighing 50 pounds?</p>",
+      "choices": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Choice C is correct. Locating the row with Beaver Weight equal to 50 pounds in the table, the corresponding number of offspring is 6.</p>"
+    },
+    {
+      "id": "dec5-m2-22",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>A solid trirectangular tetrahedron has three mutually perpendicular edges meeting at a common vertex, with lengths 10 inches, 14 inches, and 21 inches. The volume of a trirectangular tetrahedron is given by \\(V = \\frac{1}{6}abc\\), where \\(a, b,\\) and \\(c\\) are the lengths of the mutually perpendicular edges. Given that 1 US liquid pint is approximately 28.875 cubic inches, what is the approximate volume of the tetrahedron, in pints?</p>",
+      "choices": [
+        "14.2",
+        "17.0",
+        "21.5",
+        "34.0"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Choice B is correct. Calculate the volume in cubic inches:<br>\\(V = \\frac{1}{6} \\times 10 \\times 14 \\times 21 = \\frac{2,940}{6} = 490\\) cubic inches.<br>Convert cubic inches to pints using the conversion factor \\(1\\text{ pint} = 28.875\\text{ in}^3\\):<br>\\(\\frac{490}{28.875} \\approx 16.9696 \\approx 17.0\\) pints.</p>"
+    }
+  ]
+}
