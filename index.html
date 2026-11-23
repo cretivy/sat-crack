@@ -15,17 +15,108 @@
 <meta name="twitter:title" content="SAT Crack | Digital SAT Mock Platform">
 <meta name="twitter:description" content="SAT Crack - Digital SAT Mock Test platform replicating the official Bluebook environment: adaptive modules, Desmos, timers, and official scoring.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/sat-logo.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="icons/sat-logo.jpg">
 <meta name="apple-mobile-web-app-title" content="SAT Crack">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="app/style.css">
 </head>
 <body>
+<!-- Split-Screen Mandatory Auth Gate -->
+<div id="auth-gate" class="auth-gate" hidden>
+  <div class="auth-gate-modal">
+    <div class="auth-gate-brand">
+      <div>
+        <span class="brand-badge">Official Digital SAT Prep</span>
+        <div class="brand-hero-logo">
+          <img src="icons/sat-logo.jpg" alt="SAT Crack Logo">
+        </div>
+        <h2>SAT Crack</h2>
+        <p class="brand-tagline">The most authentic digital SAT practice platform. Full-length adaptive mock tests, College Board question bank, and real-time score tracking.</p>
+      </div>
+
+      <div class="brand-perks">
+        <div class="perk-item">
+          <span class="perk-icon">🎯</span>
+          <div>
+            <b>100% Bluebook Replica</b>
+            <span>Identical layout, timers, tools, and College Board scoring scale.</span>
+          </div>
+        </div>
+        <div class="perk-item">
+          <span class="perk-icon">🔮</span>
+          <div>
+            <b>December 5 Predictions</b>
+            <span>Curated high-yield Reading & Writing questions for upcoming test dates.</span>
+          </div>
+        </div>
+        <div class="perk-item">
+          <span class="perk-icon">📊</span>
+          <div>
+            <b>Cloud Progress & Score Analytics</b>
+            <span>Persistent score tracking and skill breakdown saved directly to your account.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-gate-form-panel">
+      <div class="form-header">
+        <h3>Get Started</h3>
+        <p>Sign in or create a student account to unlock full access and track your progress.</p>
+      </div>
+
+      <button type="button" id="gate-google-btn" class="btn-google-auth">
+        <svg width="18" height="18" viewBox="0 0 18 18">
+          <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/>
+          <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
+          <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.347 2.825.957 4.039l3.007-2.332z"/>
+          <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="auth-divider">
+        <span>or use email</span>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" id="gate-tab-signin" class="tab-btn on">Sign In</button>
+        <button type="button" id="gate-tab-signup" class="tab-btn">Create Account</button>
+      </div>
+
+      <form id="gate-auth-form">
+        <div id="gate-name-field" style="display: none;">
+          <label for="gate-name">Full Name</label>
+          <input type="text" id="gate-name" placeholder="John Doe" autocomplete="name">
+        </div>
+
+        <div>
+          <label for="gate-email">Email Address</label>
+          <input type="email" id="gate-email" placeholder="student@example.com" required autocomplete="email">
+        </div>
+
+        <div>
+          <label for="gate-password">Password</label>
+          <input type="password" id="gate-password" placeholder="At least 6 characters" required autocomplete="current-password">
+        </div>
+
+        <div id="gate-error-box" class="auth-error-box" style="display: none;"></div>
+
+        <button type="submit" id="gate-submit-btn" class="btn primary-submit-btn">Sign In</button>
+      </form>
+
+      <div class="auth-footer-note">
+        Your progress and test results are automatically synced to your account.
+      </div>
+    </div>
+  </div>
+</div>
+
 <header class="top">
   <div class="wrap top-inner">
-    <h1>SAT Crack</h1>
+    <h1><img src="icons/sat-logo.jpg" alt="Logo" class="brand-logo"> SAT Crack</h1>
     <nav>
       <button data-v="practice">Practice</button>
       <button data-v="tests">Tests</button>
@@ -51,20 +142,20 @@
   <section id="v-data" hidden></section>
 </main>
 <section class="wrap about" aria-labelledby="about-h">
-  <h2 id="about-h">Free digital SAT practice</h2>
-  <p>SAT Practice is a free website for the digital SAT. Practice every question in the College Board's SAT Suite Question
-    Bank, about 3,800 Reading and Writing and Math questions sorted into seven difficulty bands, by section, domain, skill
-    and difficulty, with the official explanations. Take full practice tests in the Bluebook format: two Reading and
-    Writing modules and two Math modules, with a harder or easier second module depending on the first, Desmos, the
-    reference sheet and a timer, then get a score report with your results by skill and the time you spent on every
-    question. It runs in any browser, on phones too, with no account, and your progress stays on your device.</p>
+  <h2 id="about-h">Free Digital SAT Practice & Mock Tests</h2>
+  <p>SAT Crack is a free platform for the digital SAT. Practice every question in the College Board's SAT Suite Question
+    Bank, sorted into seven difficulty bands, by section, domain, skill
+    and difficulty, with official explanations. Take full practice tests in the Bluebook format: Reading and
+    Writing modules and Math modules, with adaptive routing depending on the first module, Desmos, the
+    reference sheet and a timer, then get a comprehensive score report with your results by skill and time spent on every
+    question. All your progress is securely saved to your account.</p>
   <p>Guides: <a href="guides/digital-sat-practice-test.html">free digital SAT practice test</a> ·
     <a href="guides/harder-math-module-2.html">harder Math module 2 practice</a> ·
     <a href="guides/sat-question-bank-practice.html">question bank practice by difficulty</a> ·
     <a href="guides/how-digital-sat-scoring-works.html">how digital SAT scoring works</a></p>
 </section>
 <footer class="wrap foot">SAT Crack. Not affiliated with or endorsed by College Board. SAT is a registered trademark of College Board.</footer>
-<noscript><p class="wrap">SAT Practice needs JavaScript. Turn it on to practice and take tests.</p></noscript>
+<noscript><p class="wrap">SAT Crack needs JavaScript. Turn it on to practice and take tests.</p></noscript>
 <script type="module" src="app/main.js"></script>
 </body>
 </html>

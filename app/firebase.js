@@ -43,6 +43,7 @@ export async function initFirebase() {
       }
       authListeners.forEach(fn => fn(currentUser));
       updateAuthUI();
+      syncGateVisibility();
     });
 
     return true;
@@ -64,13 +65,13 @@ export function getUser() {
 
 // ---------- Authentication actions ----------
 export async function loginWithEmail(email, password) {
-  if (!auth) throw new Error('Firebase tizimi ulanmagan');
+  if (!auth) throw new Error('Firebase service is not initialized');
   const { signInWithEmailAndPassword } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
   return await signInWithEmailAndPassword(auth, email, password);
 }
 
 export async function registerWithEmail(email, password, displayName) {
-  if (!auth) throw new Error('Firebase tizimi ulanmagan');
+  if (!auth) throw new Error('Firebase service is not initialized');
   const { createUserWithEmailAndPassword, updateProfile } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
   const cred = await createUserWithEmailAndPassword(auth, email, password);
   if (displayName && cred.user) {
@@ -80,7 +81,7 @@ export async function registerWithEmail(email, password, displayName) {
 }
 
 export async function loginWithGoogle() {
-  if (!auth || !googleProvider) throw new Error('Firebase tizimi ulanmagan');
+  if (!auth || !googleProvider) throw new Error('Firebase service is not initialized');
   const { signInWithPopup } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
   return await signInWithPopup(auth, googleProvider);
 }
@@ -90,6 +91,7 @@ export async function logoutUser() {
   const { signOut } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
   await signOut(auth);
   toast('Signed out successfully');
+  syncGateVisibility();
 }
 
 // ---------- Cloud Sync with Firestore ----------
@@ -312,7 +314,7 @@ export function openAuthModal() {
           }
           closeModal();
         } catch (err) {
-          showError(friendlyError(err.code || err.message));
+          showError(friendlyAuthError(err.code || err.message));
         } finally {
           submitBtn.disabled = false;
           submitBtn.textContent = isSignup ? 'Create Account' : 'Sign In';
@@ -328,22 +330,129 @@ export function openAuthModal() {
       }
     };
 
-    const friendlyError = code => {
-      if (code.includes('user-not-found') || code.includes('wrong-password') || code.includes('invalid-credential')) {
-        return 'Incorrect email or password.';
-      }
-      if (code.includes('email-already-in-use')) {
-        return 'This email is already registered. Please sign in instead.';
-      }
-      if (code.includes('weak-password')) {
-        return 'Password is too weak. Please use at least 6 characters.';
-      }
-      if (code.includes('invalid-email')) {
-        return 'Please enter a valid email address.';
-      }
-      return 'Authentication error: ' + code;
-    };
-
     render();
   });
+}
+
+export function friendlyAuthError(code = '') {
+  const str = String(code);
+  if (str.includes('user-not-found') || str.includes('wrong-password') || str.includes('invalid-credential')) {
+    return 'Incorrect email or password.';
+  }
+  if (str.includes('email-already-in-use')) {
+    return 'This email is already registered. Please sign in instead.';
+  }
+  if (str.includes('weak-password')) {
+    return 'Password is too weak. Please use at least 6 characters.';
+  }
+  if (str.includes('invalid-email')) {
+    return 'Please enter a valid email address.';
+  }
+  if (str.includes('popup-closed-by-user')) {
+    return 'Sign in cancelled by user.';
+  }
+  return 'Authentication error: ' + str;
+}
+
+export function syncGateVisibility() {
+  const gate = $('#auth-gate');
+  if (!gate) return;
+  if (currentUser) {
+    gate.hidden = true;
+    document.body.classList.remove('gate-locked');
+  } else {
+    gate.hidden = false;
+    document.body.classList.add('gate-locked');
+  }
+}
+
+export function setupAuthGate() {
+  const gate = $('#auth-gate');
+  if (!gate) return;
+
+  const googleBtn = $('#gate-google-btn');
+  const form = $('#gate-auth-form');
+  const tabSignIn = $('#gate-tab-signin');
+  const tabSignUp = $('#gate-tab-signup');
+  const nameField = $('#gate-name-field');
+  const submitBtn = $('#gate-submit-btn');
+  const errorBox = $('#gate-error-box');
+
+  let mode = 'signin'; // 'signin' | 'signup'
+
+  const setMode = newMode => {
+    mode = newMode;
+    if (tabSignIn && tabSignUp) {
+      tabSignIn.classList.toggle('on', mode === 'signin');
+      tabSignUp.classList.toggle('on', mode === 'signup');
+    }
+    if (nameField) {
+      nameField.style.display = mode === 'signup' ? 'block' : 'none';
+      const nameInput = $('#gate-name');
+      if (nameInput) nameInput.required = mode === 'signup';
+    }
+    if (submitBtn) {
+      submitBtn.textContent = mode === 'signup' ? 'Create Free Account' : 'Sign In';
+    }
+    if (errorBox) {
+      errorBox.style.display = 'none';
+      errorBox.textContent = '';
+    }
+  };
+
+  if (tabSignIn) tabSignIn.onclick = () => setMode('signin');
+  if (tabSignUp) tabSignUp.onclick = () => setMode('signup');
+
+  if (googleBtn) {
+    googleBtn.onclick = async () => {
+      try {
+        if (errorBox) errorBox.style.display = 'none';
+        googleBtn.disabled = true;
+        await loginWithGoogle();
+        toast('Signed in with Google successfully!');
+      } catch (err) {
+        if (errorBox) {
+          errorBox.textContent = friendlyAuthError(err.code || err.message);
+          errorBox.style.display = 'block';
+        }
+      } finally {
+        googleBtn.disabled = false;
+      }
+    };
+  }
+
+  if (form) {
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const email = $('#gate-email')?.value.trim();
+      const pass = $('#gate-password')?.value;
+      const name = $('#gate-name')?.value.trim();
+
+      if (!email || !pass) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Please wait...';
+      if (errorBox) errorBox.style.display = 'none';
+
+      try {
+        if (mode === 'signup') {
+          await registerWithEmail(email, pass, name);
+          toast('Account created and signed in successfully!');
+        } else {
+          await loginWithEmail(email, pass);
+          toast('Welcome back! Signed in successfully.');
+        }
+      } catch (err) {
+        if (errorBox) {
+          errorBox.textContent = friendlyAuthError(err.code || err.message);
+          errorBox.style.display = 'block';
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = mode === 'signup' ? 'Create Free Account' : 'Sign In';
+      }
+    };
+  }
+
+  syncGateVisibility();
 }

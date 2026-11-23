@@ -8,7 +8,7 @@ import { renderStats } from './stats.js';
 import { renderBrowse, bf } from './browse.js';
 import { renderPlan } from './plan.js';
 import { renderData } from './dataview.js';
-import { initFirebase, updateAuthUI, scheduleCloudSync } from './firebase.js';
+import { initFirebase, updateAuthUI, scheduleCloudSync, setupAuthGate } from './firebase.js';
 import { $, $$, keys, toast, n, nav, closeModal, textScale, install, reportProblemURL } from './util.js';
 
 onSave(scheduleCloudSync);
@@ -190,6 +190,7 @@ installBtn.onclick = async () => { await install.prompt(); paintInstall(); };
   }).catch(() => {});
   const start = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tests';
   show(start);
+  setupAuthGate();
   initFirebase().then(() => updateAuthUI()).catch(() => {});
   const info = await metaGet('bankSynced');
   if (!info && !bank.Q.length) resync();
