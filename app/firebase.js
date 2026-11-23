@@ -507,6 +507,13 @@ export function friendlyAuthError(code = '') {
 export function syncGateVisibility() {
   const gate = $('#auth-gate');
   if (!gate) return;
+  const verifyPanel = $('#gate-verify-panel');
+  const authForm = $('#gate-auth-form');
+  const googleBtn = $('#gate-google-btn');
+  const divider = $('.auth-divider', gate);
+  const authTabs = $('.auth-tabs', gate);
+  const formHeader = $('.auth-gate-form-panel .form-header', gate);
+
   if (currentUser) {
     if (currentUser.email && !currentUser.emailVerified && !currentUser.providerData?.some(p => p.providerId === 'google.com')) {
       gate.hidden = false;
@@ -516,11 +523,14 @@ export function syncGateVisibility() {
     }
     gate.hidden = true;
     document.body.classList.remove('gate-locked');
-    $('#gate-verify-panel')?.remove();
+    if (verifyPanel) verifyPanel.style.display = 'none';
   } else {
-    $('#gate-verify-panel')?.remove();
-    const mainFormPanel = $('.auth-gate-form-panel', gate);
-    if (mainFormPanel) mainFormPanel.style.display = '';
+    if (verifyPanel) verifyPanel.style.display = 'none';
+    if (authForm) authForm.style.display = 'flex';
+    if (googleBtn) googleBtn.style.display = 'flex';
+    if (divider) divider.style.display = 'flex';
+    if (authTabs) authTabs.style.display = 'flex';
+    if (formHeader) formHeader.style.display = 'block';
     gate.hidden = false;
     document.body.classList.add('gate-locked');
   }
@@ -530,58 +540,33 @@ function showVerificationGate() {
   const gate = $('#auth-gate');
   if (!gate || !currentUser) return;
 
-  const modalInner = $('.auth-gate-modal', gate);
-  if (!modalInner) return;
+  const verifyPanel = $('#gate-verify-panel');
+  const authForm = $('#gate-auth-form');
+  const googleBtn = $('#gate-google-btn');
+  const divider = $('.auth-divider', gate);
+  const authTabs = $('.auth-tabs', gate);
+  const formHeader = $('.auth-gate-form-panel .form-header', gate);
 
-  const mainFormPanel = $('.auth-gate-form-panel', gate);
-  if (mainFormPanel) mainFormPanel.style.display = 'none';
+  // Hide the standard login/signup elements
+  if (authForm) authForm.style.display = 'none';
+  if (googleBtn) googleBtn.style.display = 'none';
+  if (divider) divider.style.display = 'none';
+  if (authTabs) authTabs.style.display = 'none';
+  if (formHeader) formHeader.style.display = 'none';
 
-  let verifyPanel = $('#gate-verify-panel');
-  if (!verifyPanel) {
-    verifyPanel = document.createElement('div');
-    verifyPanel.id = 'gate-verify-panel';
-    verifyPanel.className = 'auth-gate-form-panel';
-    modalInner.appendChild(verifyPanel);
-  }
+  if (!verifyPanel) return;
+  verifyPanel.style.display = 'block';
 
   const email = currentUser.email || '';
-  verifyPanel.innerHTML = `
-    <div class="form-header">
-      <div style="width: 44px; height: 44px; border-radius: 50%; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: #60a5fa;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-          <polyline points="22,6 12,13 2,6"></polyline>
-        </svg>
-      </div>
-      <h3>Verify Your Email</h3>
-      <p>We've sent a confirmation link to <b style="color: #f4f4f5;">${esc(email)}</b>. Please check your inbox (and spam folder) and click the link to activate your account.</p>
-    </div>
-
-    <div id="verify-status-msg" style="display: none; padding: 10px 14px; border-radius: 6px; font-size: 13px; margin-bottom: 16px;"></div>
-
-    <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
-      <button type="button" id="verify-check-btn" class="btn primary-submit-btn" style="background: #2563eb; color: #fff; font-weight: 600;">
-        I've Verified My Email
-      </button>
-      <button type="button" id="verify-resend-btn" class="btn-lite" style="border: 1px solid #3f3f46; color: #e4e4e7; font-weight: 500;">
-        Resend Verification Email
-      </button>
-      <button type="button" id="verify-signout-btn" class="btn-lite" style="border: none; color: #a1a1aa; font-size: 12.5px; text-decoration: underline; background: transparent;">
-        Sign Out / Use Another Account
-      </button>
-    </div>
-
-    <div class="auth-footer-note" style="margin-top: 24px;">
-      After clicking the link in your email, click <b>"I've Verified My Email"</b> to proceed.
-    </div>
-  `;
+  const emailDisplay = $('#verify-email-display', verifyPanel);
+  if (emailDisplay) emailDisplay.textContent = email;
 
   const statusMsg = $('#verify-status-msg', verifyPanel);
   const showMsg = (txt, isErr = false) => {
     if (!statusMsg) return;
     statusMsg.style.display = 'block';
-    statusMsg.style.background = isErr ? 'rgba(239, 68, 68, 0.1)' : 'rgba(34, 197, 94, 0.1)';
-    statusMsg.style.border = isErr ? '1px solid rgba(239, 68, 68, 0.3)' : '1px solid rgba(34, 197, 94, 0.3)';
+    statusMsg.style.background = isErr ? 'rgba(239, 68, 68, 0.12)' : 'rgba(34, 197, 94, 0.12)';
+    statusMsg.style.border = isErr ? '1px solid rgba(239, 68, 68, 0.35)' : '1px solid rgba(34, 197, 94, 0.35)';
     statusMsg.style.color = isErr ? '#fca5a5' : '#86efac';
     statusMsg.textContent = txt;
   };
@@ -597,10 +582,10 @@ function showVerificationGate() {
           toast('Email verified successfully! Welcome to SAT Crack.');
           syncGateVisibility();
         } else {
-          showMsg('Your email is not verified yet. Please check your inbox and click the verification link.', true);
+          showMsg('Your email is not verified yet. Please check your inbox (or spam) and click the confirmation link, then click here.', true);
         }
       } catch (err) {
-        showMsg('Error checking verification: ' + err.message, true);
+        showMsg('Error checking verification: ' + (err.message || 'Please retry'), true);
       } finally {
         checkBtn.disabled = false;
         checkBtn.textContent = "I've Verified My Email";
@@ -615,13 +600,13 @@ function showVerificationGate() {
       resendBtn.textContent = 'Sending...';
       try {
         await resendVerificationEmail();
-        showMsg('A fresh verification link has been sent to ' + email + '!');
+        showMsg('A fresh verification link has been sent to ' + email + '! Check your inbox and spam folder.');
         toast('Verification email resent!');
       } catch (err) {
         showMsg(friendlyAuthError(err.code || err.message), true);
       } finally {
         resendBtn.disabled = false;
-        resendBtn.textContent = 'Resend Verification Email';
+        resendBtn.textContent = 'Resend Verification Link';
       }
     };
   }

@@ -102,6 +102,33 @@
         <button type="button" id="gate-tab-signup" class="tab-btn">Create Account</button>
       </div>
 
+      <div id="gate-verify-panel" style="display: none;">
+        <div class="form-header" style="text-align: left;">
+          <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.25); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; color: #60a5fa;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </div>
+          <h3 style="margin-bottom: 8px;">Check Your Email</h3>
+          <p style="margin-bottom: 16px; line-height: 1.5;">We sent a verification link to <b id="verify-email-display" style="color: #60a5fa;">your email</b>. Please open your Gmail or inbox, click the confirmation link, then return here.</p>
+        </div>
+
+        <div id="verify-status-msg" style="display: none; padding: 12px 14px; border-radius: 8px; font-size: 13px; line-height: 1.45; margin-bottom: 18px;"></div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+          <button type="button" id="verify-check-btn" class="btn primary-submit-btn" style="background: #2563eb; color: #ffffff; font-weight: 600; padding: 11px 16px;">
+            I've Verified My Email
+          </button>
+          <button type="button" id="verify-resend-btn" class="btn-lite" style="border: 1px solid rgba(255, 255, 255, 0.15); color: #e4e4e7; font-weight: 500; padding: 9px 16px;">
+            Resend Verification Link
+          </button>
+          <button type="button" id="verify-signout-btn" class="btn-lite" style="border: none; color: #a1a1aa; font-size: 12.5px; text-decoration: underline; background: transparent; padding: 6px;">
+            Sign Out / Use Another Email
+          </button>
+        </div>
+      </div>
+
       <form id="gate-auth-form">
         <div id="gate-name-field" style="display: none;">
           <label for="gate-name">Full Name</label>
