@@ -16,6 +16,7 @@ let current = null;
 function show(v) {
   if (!VIEWS.includes(v)) return;
   if ((testRunning() || predictionRunning()) && v !== current) return toast('Use "Save & exit" to leave the test first.');
+  if (!testRunning() && !predictionRunning()) document.body.classList.remove('testing');
   current = v;
   for (const name of VIEWS) {
     const el = $('#v-' + name);

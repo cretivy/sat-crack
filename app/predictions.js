@@ -41,12 +41,21 @@ async function loadPredictionData() {
 }
 
 export function run(t) {
-  runTest(
-    view,
-    t,
-    () => renderPredictions(view),
-    () => renderReport(view, t, { onBack: () => renderPredictions(view) })
-  );
+  const exit = () => {
+    keys.ctl = null;
+    document.body.classList.remove('testing');
+    renderPredictions(view);
+    scrollTo(0, 0);
+  };
+  const report = () => {
+    document.body.classList.remove('testing');
+    renderReport(view, t, { onBack: exit });
+    scrollTo(0, 0);
+  };
+  scrollTo(0, 0);
+  if (t.finished) return report();
+  document.body.classList.add('testing');
+  runTest(view, t, exit, report);
 }
 
 const isPredTest = t => t.kind === 'digital' && !t.deleted && (
