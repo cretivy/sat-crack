@@ -8,7 +8,7 @@ import { renderStats } from './stats.js';
 import { renderBrowse, bf } from './browse.js';
 import { renderPlan } from './plan.js';
 import { renderData } from './dataview.js';
-import { initFirebase, updateAuthUI, scheduleCloudSync, setupAuthGate } from './firebase.js';
+import { initFirebase, updateAuthUI, scheduleCloudSync, setupAuthGate, onAuth } from './firebase.js';
 import { $, $$, keys, toast, n, nav, closeModal, textScale, install, reportProblemURL } from './util.js';
 
 onSave(scheduleCloudSync);
@@ -62,8 +62,13 @@ let syncing = false;
 const channel = 'BroadcastChannel' in window ? new BroadcastChannel('sat-practice-bank') : null;
 const repaint = () => {
   if (current === 'practice') { refreshPractice(); if (!$('#pcard')?._ctl) nextQuestion(); }
-  if (current === 'tests') refreshTests();
+  else if (current === 'tests') refreshTests();
+  else if (current === 'predictions') { const v = $('#v-predictions'); if (v && !v.hidden) renderPredictions(v); }
+  else if (current === 'stats') { const v = $('#v-stats'); if (v && !v.hidden) renderStats(v, { browseSkill }); }
 };
+onAuth(() => {
+  repaint();
+});
 channel?.addEventListener('message', ({ data }) => {
   if (data.questions) addQuestions(data.questions);
   if (data.expected) bank.expected = data.expected;

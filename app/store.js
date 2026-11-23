@@ -42,6 +42,34 @@ const LS = 'sat-practice-state';
 export const emptyState = () => ({ version: 3, history: [], flags: {}, tests: [], settings: null, profile: null, resetAt: 0 });
 export let state = emptyState();
 
+let activeUserId = null;
+export function setActiveUser(uid) {
+  activeUserId = uid || null;
+}
+export function getActiveUser() {
+  return activeUserId;
+}
+export function getStorageKey() {
+  return activeUserId ? `sat-practice-state_${activeUserId}` : LS;
+}
+
+export function switchUserState(uid) {
+  activeUserId = uid || null;
+  let local = null;
+  try {
+    local = JSON.parse(localStorage.getItem(getStorageKey()));
+  } catch {}
+  state = local ? upgrade(local) : emptyState();
+  emit();
+  return state;
+}
+
+export function clearUserState() {
+  activeUserId = null;
+  state = emptyState();
+  emit();
+}
+
 export function mergeStates(a, b) {
   const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
   const out = { ...emptyState(), resetAt };
@@ -110,8 +138,8 @@ const emit = () => listeners.forEach(fn => fn({ serverOk, pending }));
 
 export async function loadState() {
   let local = null, server = null;
-  try { local = JSON.parse(localStorage.getItem(LS)); } catch {}
-  if (onServer) {
+  try { local = JSON.parse(localStorage.getItem(getStorageKey())); } catch {}
+  if (onServer && !activeUserId) {
     try {
       const r = await fetch(api('api/state'), { cache: 'no-store' });
       if (r.ok) { server = await r.json(); serverOk = true; }
@@ -128,8 +156,8 @@ const saveHooks = new Set();
 export const onSave = fn => saveHooks.add(fn);
 
 export function save() {
-  try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) { console.warn('localStorage full?', e); }
-  if (onServer) { pending = true; flush(); }
+  try { localStorage.setItem(getStorageKey(), JSON.stringify(state)); } catch (e) { console.warn('localStorage full?', e); }
+  if (onServer && !activeUserId) { pending = true; flush(); }
   saveHooks.forEach(fn => { try { fn(); } catch {} });
 }
 async function flush() {

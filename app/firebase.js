@@ -1,5 +1,5 @@
 // Firebase authentication and cloud sync for SAT Crack.
-import { state, save } from './store.js';
+import { state, save, switchUserState, clearUserState } from './store.js';
 import { $, openModal, closeModal, toast } from './util.js';
 import { fetchProgressFromSupabase, saveProgressToSupabase } from './supabase.js';
 
@@ -40,7 +40,10 @@ export async function initFirebase() {
     onAuthStateChanged(auth, async user => {
       currentUser = user;
       if (user) {
+        switchUserState(user.uid);
         await syncFromCloud(user.uid);
+      } else {
+        clearUserState();
       }
       authListeners.forEach(fn => fn(currentUser));
       updateAuthUI();
@@ -97,6 +100,7 @@ export async function logoutUser() {
   if (!auth) return;
   const { signOut } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
   await signOut(auth);
+  clearUserState();
   toast('Signed out successfully');
   syncGateVisibility();
 }
