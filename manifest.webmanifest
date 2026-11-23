@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "SAT Practice",
-  "short_name": "SAT Practice",
-  "description": "Free digital SAT practice: the SAT question bank by difficulty, Bluebook-format practice tests and score reports.",
+  "name": "SAT Crack",
+  "short_name": "SAT Crack",
+  "description": "SAT Crack - Free digital SAT mock tests, Bluebook practice questions and detailed analytics.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

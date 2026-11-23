@@ -124,9 +124,13 @@ export async function loadState() {
 }
 export function replaceState(s) { state = s; save(); }
 
+const saveHooks = new Set();
+export const onSave = fn => saveHooks.add(fn);
+
 export function save() {
   try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) { console.warn('localStorage full?', e); }
   if (onServer) { pending = true; flush(); }
+  saveHooks.forEach(fn => { try { fn(); } catch {} });
 }
 async function flush() {
   if (inflight || !pending || !onServer) return;

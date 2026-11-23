@@ -1,4 +1,4 @@
-import { state, loadState, onSync, onServer, onWebsite, linked, api, detectServer, findLocalApp, setWantsLink, idbGetAll, idbPutMany, metaGet, metaSet } from './store.js';
+import { state, loadState, onSync, onServer, onWebsite, linked, api, detectServer, findLocalApp, setWantsLink, idbGetAll, idbPutMany, metaGet, metaSet, onSave } from './store.js';
 import { bank, addQuestions } from './data.js';
 import { syncBank } from './bank.js';
 import { renderPractice, refreshPractice, nextQuestion, settings, wanted } from './practice.js';
@@ -8,7 +8,10 @@ import { renderStats } from './stats.js';
 import { renderBrowse, bf } from './browse.js';
 import { renderPlan } from './plan.js';
 import { renderData } from './dataview.js';
+import { initFirebase, updateAuthUI, scheduleCloudSync } from './firebase.js';
 import { $, $$, keys, toast, n, nav, closeModal, textScale, install, reportProblemURL } from './util.js';
+
+onSave(scheduleCloudSync);
 
 const VIEWS = ['practice', 'tests', 'predictions', 'stats', 'browse', 'plan', 'data'];
 let current = null;
@@ -187,6 +190,7 @@ installBtn.onclick = async () => { await install.prompt(); paintInstall(); };
   }).catch(() => {});
   const start = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tests';
   show(start);
+  initFirebase().then(() => updateAuthUI()).catch(() => {});
   const info = await metaGet('bankSynced');
   if (!info && !bank.Q.length) resync();
   else if (linked) fetch(api('api/seed-info')).then(r => r.json()).then(i => { if (!i.exists) saveSeed(); }).catch(() => {});
