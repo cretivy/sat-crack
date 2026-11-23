@@ -129,7 +129,7 @@ function pacing(t, m, rs) {
       <span class="muted">${fmtSec(used)} used${t.timing === 0 ? '' : ` of ${fmtSec(allowed)}`} · ${fmtSec(avg)} per question on average</span></div>
     <svg viewBox="0 0 ${W} ${H}" class="pace-chart" role="img" aria-label="Time per question">${bars}
       <line class="avg" x1="${pad}" x2="${W}" y1="${ya}" y2="${ya}"/><text class="axis" x="${pad}" y="${ya - 4}">average</text></svg>
-    ${slow.length ? `<p class="small muted">Longest: ${slow.map(r => `question ${r.n} (${fmtSec(r.secs)}, band ${r.q.band}${r.extreme ? '+' : ''}${r.ok ? '' : ', missed'})`).join(', ')}.</p>` : ''}</div>`;
+    ${slow.length ? `<p class="small muted">Longest: ${slow.map(r => `question ${r.n} (${fmtSec(r.secs)}, band ${r.q?.band ?? 4}${r.extreme ? '+' : ''}${r.ok ? '' : ', missed'})`).join(', ')}.</p>` : ''}</div>`;
 }
 
 // Review one question at a time, stepping through the current filter.
@@ -140,7 +140,7 @@ function openReview(t, all, list, start) {
     card.innerHTML = `<div class="rev-nav"><span class="muted small">${moduleTitle(r.m)}, question ${r.n} · ${pos + 1} of ${list.length}</span>
       <span><button class="btn-lite small prev"${pos ? '' : ' disabled'}>← Previous</button>
       <button class="btn-lite small nextq"${pos < list.length - 1 ? '' : ' disabled'}>Next →</button></span></div><div class="rev"></div>`;
-    mountReview($('.rev', card), r.q, { answer: r.answer, struck: r.m.struck[r.q.id] || [], pretest: r.pre });
+    mountReview($('.rev', card), r.q, { answer: r.answer, struck: (r.m?.struck && r.m.struck[r.q?.id]) || [], pretest: r.pre });
     $('.prev', card).onclick = () => { pos--; paint(card); card.scrollTop = 0; };
     $('.nextq', card).onclick = () => { pos++; paint(card); card.scrollTop = 0; };
     card._ctl = { arrow: d => { const j = pos + d; if (j >= 0 && j < list.length) { pos = j; paint(card); } } };

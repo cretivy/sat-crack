@@ -225,12 +225,15 @@ export async function renderPredictions(v) {
     };
   });
 
-  // Score report opener
+  // Score report opener & review mistakes
   view.querySelectorAll('[data-open]').forEach(row => {
-    row.onclick = e => {
+    row.onclick = async e => {
       if (e.target.dataset.del) return;
       const t = allTests.find(x => x.uid === row.dataset.open);
-      if (t) renderReport(view, t, { onBack: () => renderPredictions(view) });
+      if (t) {
+        await loadPredictionData();
+        renderReport(view, t, { onBack: () => renderPredictions(view) });
+      }
     };
   });
 
