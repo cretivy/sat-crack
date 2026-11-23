@@ -37,10 +37,10 @@ export function renderReport(view, t, { onBack }) {
     <div class="bar-top"><button class="btn-lite back">← Tests</button>
       <span>${esc(t.name)} · Finished ${fmtDate(t.finished || t.started)}${timingLabel(t) ? ` · ${timingLabel(t)}` : ''}</span></div>
     <div class="score-row">
-      ${sc.total ? `<div class="score-card hero"><div class="k">Total score</div><div class="v">${sc.total}</div>
-        <div class="k">likely ${sc.rw.range[0] + sc.math.range[0]}–${sc.rw.range[1] + sc.math.range[1]}</div></div>` : ''}
-      ${secs.map(s => `<div class="score-card"><div class="k">${SPEC[s]?.name || s}</div><div class="v">${sc[s].scaled}</div>
-        <div class="k">likely ${sc[s].range[0]}–${sc[s].range[1]}</div>
+      ${sc?.total ? `<div class="score-card hero"><div class="k">Total score</div><div class="v">${sc.total}</div>
+        <div class="k">likely ${sc.rw && sc.math && sc.rw.range && sc.math.range ? `${sc.rw.range[0] + sc.math.range[0]}–${sc.rw.range[1] + sc.math.range[1]}` : (sc.rw?.range ? `${sc.rw.range[0]}–${sc.rw.range[1]}` : (sc.math?.range ? `${sc.math.range[0]}–${sc.math.range[1]}` : sc.total))}</div></div>` : ''}
+      ${secs.map(s => `<div class="score-card"><div class="k">${SPEC[s]?.name || s}</div><div class="v">${sc[s]?.scaled ?? '—'}</div>
+        <div class="k">likely ${sc[s]?.range ? `${sc[s].range[0]}–${sc[s].range[1]}` : (sc[s]?.scaled ?? '—')}</div>
         <ul class="mods">${t.modules.filter(m => m.sec === s).map(m => `<li>${MODULE_NAME[m.kind] || (m.kind === 'm2' ? 'Module 2' : 'Module 1')}${m.routed ? ' <span class="muted">(routed)</span>' : ''}:
           <b>${m.right ?? 0}/${scoredIds(m).length}</b></li>`).join('')}</ul></div>`).join('')}
     </div>
