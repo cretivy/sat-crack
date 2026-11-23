@@ -201,17 +201,18 @@ export function updateAuthUI() {
     const email = currentUser.email || '';
     container.innerHTML = `
       <div style="display: flex; align-items: center; gap: 8px;">
-        <span class="chip" style="background: #e8f0fe; color: #1a73e8; border-color: #d2e3fc; font-weight: 600; padding: 4px 10px;" title="${email}">
-          👤 ${name}
+        <span class="chip" style="background: #18181b; color: #f4f4f5; border: 1px solid #27272a; font-weight: 500; padding: 4px 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px;" title="${email}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          ${name}
         </span>
-        <button id="auth-logout-btn" class="btn-lite small" style="padding: 4px 10px; font-size: 12px;">Sign out</button>
+        <button id="auth-logout-btn" class="btn-lite small" style="padding: 4px 10px; font-size: 12px; border: 1px solid #27272a;">Sign out</button>
       </div>
     `;
     const logoutBtn = $('#auth-logout-btn', container);
     if (logoutBtn) logoutBtn.onclick = logoutUser;
   } else {
     container.innerHTML = `
-      <button id="auth-login-open-btn" class="btn small" style="padding: 5px 14px; font-size: 13px; font-weight: 600;">
+      <button id="auth-login-open-btn" class="btn small" style="padding: 5px 14px; font-size: 13px; font-weight: 600; background: #09090b; color: #ffffff; border: 1px solid #27272a;">
         Sign In / Account
       </button>
     `;
@@ -226,53 +227,54 @@ export function openAuthModal() {
   openModal(card => {
     const render = () => {
       card.innerHTML = `
-        <div style="max-width: 400px; width: 100%; margin: 0 auto; padding: 8px 4px;">
+        <div style="max-width: 380px; width: 100%; margin: 0 auto; padding: 12px 4px; background: #09090b; color: #ffffff; border-radius: 12px;">
           <div style="text-align: center; margin-bottom: 20px;">
-            <h2 style="margin: 0 0 6px 0; color: #1a202c; font-size: 22px;">SAT Crack</h2>
-            <p style="margin: 0; color: #64748b; font-size: 14px;">
+            <img src="icons/sat-logo.jpg" alt="Logo" style="width: 44px; height: 44px; border-radius: 10px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.15);">
+            <h2 style="margin: 0 0 6px 0; color: #ffffff; font-size: 20px; font-weight: 700;">SAT Crack</h2>
+            <p style="margin: 0; color: #a1a1aa; font-size: 13px;">
               ${isSignup ? 'Create your student account to save scores' : 'Sign in to sync your mock test progress'}
             </p>
           </div>
 
-          <button id="btn-google-auth" class="btn-lite" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 14px; margin-bottom: 16px; border: 1.5px solid #cbd5e1;">
+          <button id="btn-google-auth" class="btn-google-auth" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; border-radius: 8px; font-weight: 500; font-size: 13.5px; margin-bottom: 16px; background: #141417; border: 1px solid rgba(255, 255, 255, 0.12); color: #f4f4f5; cursor: pointer;">
             <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/><path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.347 2.825.957 4.039l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/></svg>
             Continue with Google
           </button>
 
-          <div style="display: flex; align-items: center; text-align: center; margin: 16px 0; color: #94a3b8; font-size: 13px;">
-            <div style="flex: 1; border-bottom: 1px solid #e2e8f0;"></div>
+          <div class="auth-divider" style="display: flex; align-items: center; text-align: center; margin: 16px 0; color: #71717a; font-size: 12px;">
+            <div style="flex: 1; border-bottom: 1px solid rgba(255, 255, 255, 0.08);"></div>
             <span style="padding: 0 10px;">or with email</span>
-            <div style="flex: 1; border-bottom: 1px solid #e2e8f0;"></div>
+            <div style="flex: 1; border-bottom: 1px solid rgba(255, 255, 255, 0.08);"></div>
           </div>
 
           <form id="auth-email-form" style="display: flex; flex-direction: column; gap: 12px;">
             ${isSignup ? `
               <div>
-                <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155;">Full Name</label>
-                <input type="text" id="auth-name" placeholder="John Doe" required style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px;">
+                <label style="display: block; font-size: 12px; font-weight: 500; margin-bottom: 4px; color: #d4d4d8;">Full Name</label>
+                <input type="text" id="auth-name" placeholder="John Doe" required style="width: 100%; padding: 9px 12px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; font-size: 13.5px; background: #141417; color: #ffffff;">
               </div>
             ` : ''}
             <div>
-              <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155;">Email address</label>
-              <input type="email" id="auth-email" placeholder="student@example.com" required style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px;">
+              <label style="display: block; font-size: 12px; font-weight: 500; margin-bottom: 4px; color: #d4d4d8;">Email address</label>
+              <input type="email" id="auth-email" placeholder="student@example.com" required style="width: 100%; padding: 9px 12px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; font-size: 13.5px; background: #141417; color: #ffffff;">
             </div>
             <div>
-              <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155;">Password</label>
-              <input type="password" id="auth-password" placeholder="At least 6 characters" required style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px;">
+              <label style="display: block; font-size: 12px; font-weight: 500; margin-bottom: 4px; color: #d4d4d8;">Password</label>
+              <input type="password" id="auth-password" placeholder="At least 6 characters" required style="width: 100%; padding: 9px 12px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; font-size: 13.5px; background: #141417; color: #ffffff;">
             </div>
 
-            <div id="auth-error-msg" style="color: #dc2626; font-size: 13px; display: none;"></div>
+            <div id="auth-error-msg" class="auth-error-box" style="display: none; padding: 9px 12px; border-radius: 8px; font-size: 12.5px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5;"></div>
 
-            <button type="submit" id="auth-submit-btn" class="btn" style="width: 100%; padding: 10px; margin-top: 6px; font-weight: 600; font-size: 14px;">
+            <button type="submit" id="auth-submit-btn" class="primary-submit-btn" style="width: 100%; padding: 10px; margin-top: 6px; font-weight: 600; font-size: 13.5px; background: #ffffff; color: #000000; border: none; border-radius: 8px; cursor: pointer;">
               ${isSignup ? 'Create Account' : 'Sign In'}
             </button>
           </form>
 
-          <div style="text-align: center; margin-top: 16px; font-size: 13px; color: #64748b;">
+          <div style="text-align: center; margin-top: 16px; font-size: 12.5px; color: #a1a1aa;">
             ${isSignup ? `
-              Already have an account? <button type="button" id="switch-auth-mode" class="linkbtn" style="font-weight: 700;">Sign In</button>
+              Already have an account? <button type="button" id="switch-auth-mode" class="linkbtn" style="font-weight: 600; color: #ffffff;">Sign In</button>
             ` : `
-              Don't have an account? <button type="button" id="switch-auth-mode" class="linkbtn" style="font-weight: 700;">Create Account</button>
+              Don't have an account? <button type="button" id="switch-auth-mode" class="linkbtn" style="font-weight: 600; color: #ffffff;">Create Account</button>
             `}
           </div>
         </div>
