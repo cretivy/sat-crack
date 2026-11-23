@@ -338,6 +338,9 @@ export function openAuthModal() {
 
 export function friendlyAuthError(code = '') {
   const str = String(code);
+  if (str.includes('unauthorized-domain')) {
+    return 'This domain is not authorized. Please open the site via http://localhost:8617 or add this domain (or 127.0.0.1) in Firebase Console > Authentication > Settings > Authorized domains.';
+  }
   if (str.includes('user-not-found') || str.includes('wrong-password') || str.includes('invalid-credential')) {
     return 'Incorrect email or password.';
   }
@@ -352,6 +355,12 @@ export function friendlyAuthError(code = '') {
   }
   if (str.includes('popup-closed-by-user')) {
     return 'Sign in cancelled by user.';
+  }
+  if (str.includes('popup-blocked')) {
+    return 'Sign in popup was blocked. Please allow popups for this site.';
+  }
+  if (str.includes('network-request-failed')) {
+    return 'Network request failed. Please check your internet connection.';
   }
   return 'Authentication error: ' + str;
 }
