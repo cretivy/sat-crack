@@ -14,18 +14,32 @@ const VIEWS = ['practice', 'tests', 'predictions', 'stats', 'browse', 'plan', 'd
 let current = null;
 
 function show(v) {
+  if (!VIEWS.includes(v)) return;
   if ((testRunning() || predictionRunning()) && v !== current) return toast('Use "Save & exit" to leave the test first.');
   current = v;
-  for (const name of VIEWS) $('#v-' + name).hidden = name !== v;
-  $$('nav button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  for (const name of VIEWS) {
+    const el = $('#v-' + name);
+    if (el) el.hidden = name !== v;
+  }
+  $$('nav button').forEach(b => {
+    const isTarget = b.dataset.v === v;
+    b.classList.toggle('on', isTarget);
+    if (isTarget) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
   const view = $('#v-' + v);
-  if (v === 'practice') renderPractice(view);
-  if (v === 'tests') renderTests(view);
-  if (v === 'predictions') renderPredictions(view);
-  if (v === 'stats') renderStats(view, { browseSkill });
-  if (v === 'browse') renderBrowse(view);
-  if (v === 'plan') renderPlan(view, { applied: () => { show('practice'); nextQuestion(); } });
-  if (v === 'data') renderData(view, { resync, reload: () => { nextQuestion(); show('data'); } });
+  if (!view) return;
+  try {
+    if (v === 'practice') renderPractice(view);
+    else if (v === 'tests') renderTests(view);
+    else if (v === 'predictions') renderPredictions(view);
+    else if (v === 'stats') renderStats(view, { browseSkill });
+    else if (v === 'browse') renderBrowse(view);
+    else if (v === 'plan') renderPlan(view, { applied: () => { show('practice'); nextQuestion(); } });
+    else if (v === 'data') renderData(view, { resync, reload: () => { nextQuestion(); show('data'); } });
+  } catch (err) {
+    console.error(`Error rendering view ${v}:`, err);
+  }
   if (v !== 'tests' && v !== 'predictions') keys.ctl = null;
   history.replaceState(null, '', '#' + v);
   scrollTo(0, 0);
@@ -33,6 +47,10 @@ function show(v) {
 function browseSkill(section, domain, skill) { Object.assign(bf, { section, domain, skill, band: '', status: '', text: '' }); show('browse'); }
 $$('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
 nav.go = show;
+window.addEventListener('hashchange', () => {
+  const v = location.hash.slice(1);
+  if (VIEWS.includes(v) && v !== current) show(v);
+});
 
 // ---------- question download ----------
 // Only one tab downloads (a Web Lock); it passes each batch of questions to the app's other open tabs.

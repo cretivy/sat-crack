@@ -4,7 +4,7 @@ import { state, save, idbPutMany } from './store.js';
 import { bank, addQuestions } from './data.js';
 import { startCustomFixedTest, runTest, progressText, timingLabel } from './digital.js';
 import { renderReport } from './report.js';
-import { mountQuestion } from './question.js';
+import { mountReview, mountPractice } from './question.js';
 import { $, esc, fmtDay, toast, keys, confirmBox, openModal, closeModal } from './util.js';
 
 let view = null;
@@ -284,13 +284,11 @@ function launchPrediction(mode, timing) {
 function showPredictionQuestionsModal() {
   if (!predData || !predData.questions) return;
   const qs = predData.questions;
-  let currentFilter = 'all';
 
-  const modal = openModal(`
-    <div style="max-width: 900px; width: 90vw; max-height: 85vh; display: flex; flex-direction: column;">
-      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 12px;">
+  openModal(card => {
+    card.innerHTML = `
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 12px;">
         <h3 style="margin: 0;">December 5 Predictions · 98 Questions</h3>
-        <button class="modal-x close-pred-modal" title="Close">✕</button>
       </div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
         <button class="chip pred-filter on" data-f="all">All (98)</button>
@@ -299,7 +297,7 @@ function showPredictionQuestionsModal() {
         <button class="chip pred-filter" data-f="m1">Math Module 1 (22)</button>
         <button class="chip pred-filter" data-f="m2">Math Module 2 (22)</button>
       </div>
-      <div class="table-wrap" style="flex: 1; overflow-y: auto;">
+      <div class="table-wrap" style="max-height: 60vh; overflow-y: auto;">
         <table class="data" style="width: 100%;">
           <thead>
             <tr>
@@ -308,69 +306,55 @@ function showPredictionQuestionsModal() {
               <th>Domain</th>
               <th>Skill</th>
               <th>Type</th>
-              <th>Action</th>
+              <th></th>
             </tr>
           </thead>
           <tbody id="pred-q-table-body"></tbody>
         </table>
       </div>
-    </div>
-  `);
+    `;
 
-  $('.close-pred-modal', modal).onclick = closeModal;
+    const renderTable = f => {
+      const filtered = qs.filter(q => {
+        if (f === 'rw1') return q.id.startsWith('dec5-rw1');
+        if (f === 'rw2') return q.id.startsWith('dec5-rw2');
+        if (f === 'm1') return q.id.startsWith('dec5-m1');
+        if (f === 'm2') return q.id.startsWith('dec5-m2');
+        return true;
+      });
 
-  const renderTable = f => {
-    const filtered = qs.filter(q => {
-      if (f === 'rw1') return q.id.startsWith('dec5-rw1');
-      if (f === 'rw2') return q.id.startsWith('dec5-rw2');
-      if (f === 'm1') return q.id.startsWith('dec5-m1');
-      if (f === 'm2') return q.id.startsWith('dec5-m2');
-      return true;
-    });
+      const tbody = $('#pred-q-table-body', card);
+      tbody.innerHTML = filtered.map((q, idx) => `
+        <tr>
+          <td><b>${idx + 1}</b></td>
+          <td>${esc(q.section)}</td>
+          <td><span class="muted small">${esc(q.domain)}</span></td>
+          <td>${esc(q.skill)}</td>
+          <td><span class="chip small" style="text-transform: uppercase;">${q.type}</span></td>
+          <td><button class="btn-lite small view-q-btn" data-qid="${q.id}">View</button></td>
+        </tr>
+      `).join('');
 
-    const tbody = $('#pred-q-table-body', modal);
-    tbody.innerHTML = filtered.map((q, idx) => `
-      <tr>
-        <td><b>${idx + 1}</b></td>
-        <td>${esc(q.section)}</td>
-        <td><span class="muted small">${esc(q.domain)}</span></td>
-        <td>${esc(q.skill)}</td>
-        <td><span class="chip small" style="text-transform: uppercase;">${q.type}</span></td>
-        <td><button class="btn-lite small view-q-btn" data-qid="${q.id}">Inspect</button></td>
-      </tr>
-    `).join('');
+      tbody.querySelectorAll('.view-q-btn').forEach(btn => {
+        btn.onclick = () => {
+          const q = bank.byId.get(btn.dataset.qid);
+          if (q) {
+            openModal(qCard => {
+              mountReview(qCard, q, { answer: q.answer[0] });
+            });
+          }
+        };
+      });
+    };
 
-    tbody.querySelectorAll('.view-q-btn').forEach(btn => {
+    renderTable('all');
+
+    card.querySelectorAll('.pred-filter').forEach(btn => {
       btn.onclick = () => {
-        const q = bank.byId.get(btn.dataset.qid);
-        if (q) {
-          const qModal = openModal(`
-            <div style="max-width: 760px; width: 90vw; max-height: 85vh; overflow-y: auto;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
-                <b>${esc(q.section)} · ${esc(q.domain)} · ${esc(q.skill)}</b>
-                <button class="modal-x close-inspect-modal">✕</button>
-              </div>
-              <div id="inspect-mount"></div>
-              <div style="margin-top: 16px; padding: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px;">
-                <b>Correct Answer:</b> ${q.answer.join(', ')}
-                <div style="margin-top: 6px;" class="small">${q.rationale}</div>
-              </div>
-            </div>
-          `);
-          $('.close-inspect-modal', qModal).onclick = closeModal;
-          mountQuestion($('#inspect-mount', qModal), q, { readOnly: true, showAnswer: true });
-        }
+        card.querySelectorAll('.pred-filter').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        renderTable(btn.dataset.f);
       };
     });
-  };
-
-  renderTable('all');
-
-  modal.querySelectorAll('.pred-filter').forEach(btn => {
-    btn.onclick = () => {
-      modal.querySelectorAll('.pred-filter').forEach(b => b.classList.remove('on'));
-      btn.classList.add('on');
-      renderTable(btn.dataset.f);
-    };
   });
 }
