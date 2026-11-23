@@ -201,7 +201,26 @@ export async function pushToCloud(uid) {
     finished: t.finished || null,
     score: t.score || null,
     kind: t.kind || 'digital',
-    timing: t.timing || 1
+    timing: t.timing || 1,
+    stage: t.stage || { i: 0, phase: 'module' },
+    steps: t.steps || [],
+    fixedModules: t.fixedModules || null,
+    modules: (t.modules || []).map(m => ({
+      sec: m.sec,
+      kind: m.kind,
+      ids: m.ids,
+      pretest: m.pretest || [],
+      extreme: m.extreme || [],
+      ans: m.ans || {},
+      marks: m.marks || {},
+      struck: m.struck || {},
+      secs: m.secs || {},
+      idx: m.idx || 0,
+      remaining: m.remaining != null ? m.remaining : 0,
+      submitted: !!m.submitted,
+      routed: !!m.routed,
+      right: m.right != null ? m.right : 0
+    }))
   }));
 
   // History: keep last 1000 answers

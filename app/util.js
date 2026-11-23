@@ -66,9 +66,12 @@ export function sprCorrect(input, keys) {
   const d = (clean.split('.')[1] || '').length;
   return d > 0 && clean.replace(/^-/, '').replace(/^0(?=\.)/, '').length >= 5 && exact.some(k => Math.abs(k - v) < 10 ** -d);
 }
-export const isCorrect = (q, answer) => answer != null && answer !== '' &&
-  (q.type === 'mcq' ? answer === q.answer[0] : sprCorrect(answer, q.answer));
-export const answerText = q => q.type === 'mcq' ? q.answer[0] : q.answer.join(' or ');
+export const isCorrect = (q, answer) => {
+  if (!q || answer == null || answer === '') return false;
+  if (q.type === 'mcq') return answer === q.answer?.[0];
+  return Array.isArray(q.answer) ? sprCorrect(answer, q.answer) : false;
+};
+export const answerText = q => !q ? '—' : q.type === 'mcq' ? (q.answer?.[0] ?? '—') : (q.answer?.join(' or ') ?? '—');
 
 // ---------- one-line text preview (MathSpeak alt text compacted to symbols) ----------
 const SPEAK = [[/StartFraction (.+?) Over (.+?) EndFraction/g, '($1)/($2)'], [/RootIndex (\S+) StartRoot/g, '$1√('],

@@ -33,7 +33,7 @@ const RW_ORDER = ['Words in Context', 'Text Structure and Purpose', 'Cross-Text 
   'Command of Evidence', 'Inferences', 'SEC', 'Transitions', 'Rhetorical Synthesis'];
 const BREAK_SECONDS = 600;
 const BANDS = [1, 2, 3, 4, 5, 6, 7];
-export const MODULE_NAME = { m1: 'Module 1', hard: 'Module 2 (harder)', easy: 'Module 2 (easier)' };
+export const MODULE_NAME = { m1: 'Module 1', m2: 'Module 2', hard: 'Module 2 (harder)', easy: 'Module 2 (easier)' };
 const skillOf = q => q.skill.replace('Cross-text', 'Cross-Text');
 const scoredIds = m => m.ids.filter(id => !m.pretest.includes(id));
 
@@ -218,7 +218,7 @@ export function startCustomFixedTest(name, fixedModules, timing = 1) {
 }
 const responses = m => scoredIds(m).map(id => {
   const q = bank.byId.get(id);
-  return { ...itemParams(q, bank.Q), u: isCorrect(q, m.ans[id]) ? 1 : 0 };
+  return { ...itemParams(q, bank.Q), u: isCorrect(q, m.ans?.[id]) ? 1 : 0 };
 });
 function nextModule(t, i) {
   const step = t.steps[i];
@@ -247,21 +247,27 @@ const persist = t => { t.u = Date.now(); save(); };
 function finish(t) {
   const now = Date.now();
   let k = 0;
-  for (const m of t.modules) for (const id of m.ids) {
-    const q = bank.byId.get(id), answer = m.ans[id] ?? null;
-    state.history.push({ id, answer, correct: isCorrect(q, answer), t: now + k++, sec: m.secs[id] || 0, mode: 'mock', test: t.uid });
+  for (const m of (t.modules || [])) for (const id of (m.ids || [])) {
+    const q = bank.byId.get(id), answer = m.ans?.[id] ?? null;
+    state.history.push({ id, answer, correct: isCorrect(q, answer), t: now + k++, sec: m.secs?.[id] || 0, mode: 'mock', test: t.uid });
   }
   t.score = {};
   for (const sec of ['rw', 'math']) {
-    const mods = t.modules.filter(m => m.sec === sec);
+    const mods = (t.modules || []).filter(m => m.sec === sec);
     if (!mods.length) continue;
     const rs = mods.flatMap(responses), m1 = mods.find(m => m.kind === 'm1'), m2 = mods.find(m => m.kind !== 'm1');
     const s = { right: rs.length ? rs.filter(r => r.u).length : 0, total: rs.length };
-    if (!m1) { s.assumed = m2.kind === 'hard' ? 'perfect' : 'cut'; rs.push(...assumedModule1(sec, SPEC[sec].op, s.assumed)); }
+    if (!m1 && m2) { s.assumed = m2.kind === 'hard' ? 'perfect' : 'cut'; rs.push(...assumedModule1(sec, SPEC[sec].op, s.assumed)); }
     if (m1 && !m2) s.wouldRoute = routesHard(sec, responses(m1)) ? 'hard' : 'easy';
     t.score[sec] = { ...s, ...sectionScore(sec, rs) };
   }
-  if (t.score.rw && t.score.math) t.score.total = t.score.rw.scaled + t.score.math.scaled;
+  if (t.score.rw && t.score.math) {
+    t.score.total = t.score.rw.scaled + t.score.math.scaled;
+  } else if (t.score.rw) {
+    t.score.total = t.score.rw.scaled;
+  } else if (t.score.math) {
+    t.score.total = t.score.math.scaled;
+  }
   t.finished = now;
 }
 
@@ -317,9 +323,21 @@ let timer = null;
 export function runTest(view, t, onExit, onFinish) {
   closeTools();
   timer?.stop();
+  if (!t.stage) t.stage = { i: 0, phase: 'module' };
+  if (!t.modules) t.modules = [];
+  if (!t.modules[t.stage.i]) {
+    t.modules[t.stage.i] = nextModule(t, t.stage.i);
+  }
   if (t.stage.phase === 'break') return showBreak(view, t, onExit, onFinish);
-  const m = t.modules[t.stage.i], spec = SPEC[m.sec], rw = m.sec === 'rw', untimed = t.timing === 0;
+  const m = t.modules[t.stage.i];
+  if (!m) return onExit();
+  const spec = SPEC[m.sec] || SPEC.rw, rw = m.sec === 'rw', untimed = t.timing === 0;
   m.hl ||= {};
+  m.ans ||= {};
+  m.marks ||= {};
+  m.struck ||= {};
+  m.secs ||= {};
+  m.idx = typeof m.idx === 'number' ? Math.max(0, Math.min(m.idx, (m.ids || []).length)) : 0;
   view.innerHTML = `<div class="runner">
     <div class="run-top">
       <div class="run-title"><b>Section ${SECTION_NO[m.sec]}, Module ${m.kind === 'm1' ? 1 : 2}: ${spec.name}</b>
@@ -482,17 +500,30 @@ export function runTest(view, t, onExit, onFinish) {
         { ok: 'Submit module', cancel: 'Keep working' }))) return;
     }
     submitting = true;
-    leaveQ(); timer.stop(); closeTools();
-    m.submitted = true; m.remaining = Math.max(0, m.remaining);
-    m.right = scoredIds(m).filter(id => isCorrect(bank.byId.get(id), m.ans[id])).length;
-    const next = t.stage.i + 1;
-    if (next < t.steps.length) {
-      t.modules.push(nextModule(t, next));
-      t.stage = t.steps[next].sec !== m.sec ? { i: next, phase: 'break', breakLeft: BREAK_SECONDS } : { i: next, phase: 'module' };
-    } else finish(t);
-    persist(t);
-    if (timeUp) toast('Time is up. That module was submitted.');
-    if (t.finished) onFinish(); else runTest(view, t, onExit, onFinish);
+    try {
+      leaveQ(); timer.stop(); closeTools();
+      m.submitted = true; m.remaining = Math.max(0, m.remaining);
+      m.right = scoredIds(m).filter(id => isCorrect(bank.byId.get(id), m.ans?.[id])).length;
+      const next = t.stage.i + 1;
+      if (next < t.steps.length) {
+        t.modules.push(nextModule(t, next));
+        t.stage = t.steps[next].sec !== m.sec ? { i: next, phase: 'break', breakLeft: BREAK_SECONDS } : { i: next, phase: 'module' };
+      } else {
+        finish(t);
+      }
+      persist(t);
+      if (timeUp) toast('Time is up. That module was submitted.');
+      if (t.finished) {
+        onFinish();
+      } else {
+        runTest(view, t, onExit, onFinish);
+      }
+    } catch (err) {
+      console.error('Error during test submission:', err);
+      toast('Submission error: ' + (err.message || 'Please retry'));
+    } finally {
+      submitting = false;
+    }
   }
   show();
 }

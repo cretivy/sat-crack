@@ -40,7 +40,8 @@ async function loadPredictionData() {
   return predData;
 }
 
-export function run(t) {
+export async function run(t) {
+  await loadPredictionData();
   const exit = () => {
     keys.ctl = null;
     document.body.classList.remove('testing');
@@ -49,7 +50,13 @@ export function run(t) {
   };
   const report = () => {
     document.body.classList.remove('testing');
-    renderReport(view, t, { onBack: exit });
+    try {
+      renderReport(view, t, { onBack: exit });
+    } catch (err) {
+      console.error('Failed to render prediction score report:', err);
+      toast('Failed to render score report: ' + (err.message || 'error'));
+      exit();
+    }
     scrollTo(0, 0);
   };
   scrollTo(0, 0);

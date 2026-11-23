@@ -36,23 +36,33 @@ const zCache = new Map();
 let zStats = null, zFor = null, zLen = 0;
 // Solution length as a z-score within the question's section and band, over the questions on this device.
 export function solutionZ(q, all) {
-  if (zFor !== all || zLen !== all.length || !zStats) {
-    zFor = all; zLen = all.length; zCache.clear(); zStats = {};
+  if (!q) return 0;
+  if (zFor !== all || zLen !== (all ? all.length : 0) || !zStats) {
+    zFor = all; zLen = all ? all.length : 0; zCache.clear(); zStats = {};
     const g = {};
-    for (const x of all) (g[x.section + x.band] ||= []).push(steps(x));
+    for (const x of (all || [])) if (x && x.section && x.band) (g[x.section + x.band] ||= []).push(steps(x));
     for (const [k, v] of Object.entries(g)) {
       const m = v.reduce((a, b) => a + b, 0) / v.length;
       zStats[k] = [m, Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length) || 1];
     }
   }
   if (!zCache.has(q.id)) {
-    const [m, s] = zStats[q.section + q.band] || [steps(q), 1];
-    zCache.set(q.id, (steps(q) - m) / s);
+    const key = (q.section || 'Reading and Writing') + (q.band || 4);
+    const [m, s] = (zStats && zStats[key]) || [steps(q), 1];
+    zCache.set(q.id, (steps(q) - m) / (s || 1));
   }
-  return zCache.get(q.id);
+  return zCache.get(q.id) || 0;
 }
-export const bandB = band => CAL.kappa * CAL.shape[band - 1];
-export const itemParams = (q, all) => ({ b: CAL.kappa * (CAL.shape[q.band - 1] + CAL.dz * solutionZ(q, all)), c: q.type === 'mcq' ? CAL.c : 0 });
+export const bandB = band => CAL.kappa * CAL.shape[Math.max(0, Math.min(6, (band || 4) - 1))];
+export const itemParams = (q, all) => {
+  if (!q) return { b: 0, c: CAL.c };
+  const bandIdx = Math.max(0, Math.min(6, (q.band || 4) - 1));
+  const z = all && all.length ? solutionZ(q, all) : 0;
+  return {
+    b: CAL.kappa * (CAL.shape[bandIdx] + CAL.dz * z),
+    c: q.type === 'mcq' ? CAL.c : 0
+  };
+};
 
 // ---------- ability ----------
 const P = (t, b, c) => c + (1 - c) / (1 + Math.exp(-(t - b)));

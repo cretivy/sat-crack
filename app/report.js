@@ -7,14 +7,18 @@ import { SPEC, MODULE_NAME, scoredIds, timingLabel } from './digital.js';
 import { $, esc, fmtDay, fmtSec, pct, isCorrect, answerText, openModal, closeModal, toast, confirmBox, nav, keys } from './util.js';
 
 const SECS = ['rw', 'math'];
-const moduleTitle = m => `${SPEC[m.sec].name}, ${MODULE_NAME[m.kind].replace('Module', 'module')}`;
+const moduleTitle = m => {
+  const secName = SPEC[m.sec]?.name || (m.sec === 'rw' ? 'Reading and Writing' : 'Math');
+  const modLabel = MODULE_NAME[m.kind] || (m.kind === 'm2' ? 'Module 2' : (m.kind === 'm1' ? 'Module 1' : m.kind));
+  return `${secName}, ${modLabel.replace('Module', 'module')}`;
+};
 
 // Every question of the test with its outcome.
 function rows(t) {
-  return t.modules.flatMap((m, mi) => m.ids.map((id, i) => {
-    const q = bank.byId.get(id), answer = m.ans[id] ?? null;
-    return { q, m, mi, n: i + 1, answer, ok: isCorrect(q, answer), pre: m.pretest.includes(id), marked: !!m.marks[id],
-      secs: m.secs[id] || 0, extreme: (m.extreme || []).includes(id) };
+  return (t.modules || []).flatMap((m, mi) => (m.ids || []).map((id, i) => {
+    const q = bank.byId.get(id), answer = m.ans?.[id] ?? null;
+    return { q, m, mi, n: i + 1, answer, ok: isCorrect(q, answer), pre: (m.pretest || []).includes(id), marked: !!(m.marks && m.marks[id]),
+      secs: m.secs?.[id] || 0, extreme: (m.extreme || []).includes(id) };
   }));
 }
 
@@ -35,10 +39,10 @@ export function renderReport(view, t, { onBack }) {
     <div class="score-row">
       ${sc.total ? `<div class="score-card hero"><div class="k">Total score</div><div class="v">${sc.total}</div>
         <div class="k">likely ${sc.rw.range[0] + sc.math.range[0]}–${sc.rw.range[1] + sc.math.range[1]}</div></div>` : ''}
-      ${secs.map(s => `<div class="score-card"><div class="k">${SPEC[s].name}</div><div class="v">${sc[s].scaled}</div>
+      ${secs.map(s => `<div class="score-card"><div class="k">${SPEC[s]?.name || s}</div><div class="v">${sc[s].scaled}</div>
         <div class="k">likely ${sc[s].range[0]}–${sc[s].range[1]}</div>
-        <ul class="mods">${t.modules.filter(m => m.sec === s).map(m => `<li>${MODULE_NAME[m.kind]}${m.routed ? ' <span class="muted">(routed)</span>' : ''}:
-          <b>${m.right}/${scoredIds(m).length}</b></li>`).join('')}</ul></div>`).join('')}
+        <ul class="mods">${t.modules.filter(m => m.sec === s).map(m => `<li>${MODULE_NAME[m.kind] || (m.kind === 'm2' ? 'Module 2' : 'Module 1')}${m.routed ? ' <span class="muted">(routed)</span>' : ''}:
+          <b>${m.right ?? 0}/${scoredIds(m).length}</b></li>`).join('')}</ul></div>`).join('')}
     </div>
     ${notes.map(n => `<p class="small">${esc(n)}</p>`).join('')}
     <div class="report-actions">
@@ -74,8 +78,8 @@ export function renderReport(view, t, { onBack }) {
       return `<h4>${moduleTitle(m)}</h4><div class="table-wrap"><table class="data qrows"><thead><tr><th>#</th><th></th><th>Skill</th><th>Band</th>
         <th>You</th><th>Answer</th><th class="num">Time</th></tr></thead><tbody>${mine.map(r => `<tr data-i="${all.indexOf(r)}">
         <td>${r.n}</td><td class="${r.pre ? 'muted' : r.ok ? 'ok' : 'bad'}">${r.ok ? '✓' : '✗'}</td>
-        <td>${esc(r.q.skill)}${r.pre ? ' <span class="muted">(pretest)</span>' : ''}${r.marked ? ' <span title="Marked for review">⚑</span>' : ''}</td>
-        <td>${r.q.band}${r.extreme ? '+' : ''}</td><td>${esc(r.answer ?? '—')}</td><td>${esc(answerText(r.q))}</td>
+        <td>${esc(r.q?.skill || 'General')}${r.pre ? ' <span class="muted">(pretest)</span>' : ''}${r.marked ? ' <span title="Marked for review">⚑</span>' : ''}</td>
+        <td>${r.q?.band ?? 4}${r.extreme ? '+' : ''}</td><td>${esc(r.answer ?? '—')}</td><td>${esc(answerText(r.q))}</td>
         <td class="num">${fmtSec(r.secs)}</td></tr>`).join('')}</tbody></table></div>`;
     }).join('') : '<p class="muted">No questions here.</p>';
     view.querySelectorAll('.qrows tr[data-i]').forEach(tr => tr.onclick = () => openReview(t, all, xs, +tr.dataset.i));
@@ -96,7 +100,9 @@ export function renderReport(view, t, { onBack }) {
 function skillsTable(sec, rs) {
   const doms = {};
   for (const r of rs) {
-    const d = (doms[r.q.domain] ||= { right: 0, n: 0, skills: {} }), k = (d.skills[r.q.skill] ||= { right: 0, n: 0 });
+    const domainName = r.q?.domain || 'General';
+    const skillName = r.q?.skill || 'General';
+    const d = (doms[domainName] ||= { right: 0, n: 0, skills: {} }), k = (d.skills[skillName] ||= { right: 0, n: 0 });
     d.n++; k.n++; if (r.ok) { d.right++; k.right++; }
   }
   const row = (name, x, cls = '') => `<div class="srow ${cls}"><span class="name">${esc(name)}</span><span class="bar"><i style="width:${pct(x.right, x.n)}%"></i></span>

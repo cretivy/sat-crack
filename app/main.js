@@ -187,12 +187,18 @@ installBtn.onclick = async () => { await install.prompt(); paintInstall(); };
     await loadSeed();
   }
   // Ensure December 5 predictions questions are always populated
-  fetch('data/predictions_dec5.json', { cache: 'no-store' }).then(r => r.json()).then(data => {
-    if (data?.questions?.length) {
-      addQuestions(data.questions);
-      idbPutMany('questions', data.questions).catch(() => {});
+  try {
+    const pr = await fetch('data/predictions_dec5.json', { cache: 'no-store' });
+    if (pr.ok) {
+      const pred = await pr.json();
+      if (pred?.questions?.length) {
+        addQuestions(pred.questions);
+        idbPutMany('questions', pred.questions).catch(() => {});
+      }
     }
-  }).catch(() => {});
+  } catch (err) {
+    console.warn('Prediction questions pre-fetch warning:', err);
+  }
   const start = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tests';
   show(start);
   setupAuthGate();
