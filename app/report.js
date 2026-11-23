@@ -4,7 +4,7 @@ import { bank, structure } from './data.js';
 import { mountReview, mountPractice } from './question.js';
 import { defaultSettings } from './practice.js';
 import { SPEC, MODULE_NAME, scoredIds, timingLabel } from './digital.js';
-import { $, esc, fmtDay, fmtSec, pct, isCorrect, answerText, openModal, closeModal, toast, confirmBox, nav, keys } from './util.js';
+import { $, esc, fmtDay, fmtDate, fmtSec, pct, isCorrect, answerText, openModal, closeModal, toast, confirmBox, nav, keys } from './util.js';
 
 const SECS = ['rw', 'math'];
 const moduleTitle = m => {
@@ -35,7 +35,7 @@ export function renderReport(view, t, { onBack }) {
   }).filter(Boolean);
   view.innerHTML = `<div class="report">
     <div class="bar-top"><button class="btn-lite back">← Tests</button>
-      <span>${esc(t.name)} · ${fmtDay(t.started)}${timingLabel(t) ? ` · ${timingLabel(t)}` : ''}</span></div>
+      <span>${esc(t.name)} · Finished ${fmtDate(t.finished || t.started)}${timingLabel(t) ? ` · ${timingLabel(t)}` : ''}</span></div>
     <div class="score-row">
       ${sc.total ? `<div class="score-card hero"><div class="k">Total score</div><div class="v">${sc.total}</div>
         <div class="k">likely ${sc.rw.range[0] + sc.math.range[0]}–${sc.rw.range[1] + sc.math.range[1]}</div></div>` : ''}
@@ -76,10 +76,10 @@ export function renderReport(view, t, { onBack }) {
     $('.qtable', view).innerHTML = xs.length ? t.modules.map(m => {
       const mine = xs.filter(r => r.m === m); if (!mine.length) return '';
       return `<h4>${moduleTitle(m)}</h4><div class="table-wrap"><table class="data qrows"><thead><tr><th>#</th><th></th><th>Skill</th><th>Band</th>
-        <th>You</th><th>Answer</th><th class="num">Time</th></tr></thead><tbody>${mine.map(r => `<tr data-i="${all.indexOf(r)}">
+        <th>Your Answer</th><th>Correct Answer</th><th class="num">Time</th></tr></thead><tbody>${mine.map(r => `<tr data-i="${all.indexOf(r)}" style="cursor: pointer;" title="Click question to inspect mistake and explanation">
         <td>${r.n}</td><td class="${r.pre ? 'muted' : r.ok ? 'ok' : 'bad'}">${r.ok ? '✓' : '✗'}</td>
         <td>${esc(r.q?.skill || 'General')}${r.pre ? ' <span class="muted">(pretest)</span>' : ''}${r.marked ? ' <span title="Marked for review">⚑</span>' : ''}</td>
-        <td>${r.q?.band ?? 4}${r.extreme ? '+' : ''}</td><td>${esc(r.answer ?? '—')}</td><td>${esc(answerText(r.q))}</td>
+        <td>${r.q?.band ?? 4}${r.extreme ? '+' : ''}</td><td class="${r.ok ? 'ok' : 'bad'}"><b>${esc(r.answer ?? '—')}</b></td><td class="ok"><b>${esc(answerText(r.q))}</b></td>
         <td class="num">${fmtSec(r.secs)}</td></tr>`).join('')}</tbody></table></div>`;
     }).join('') : '<p class="muted">No questions here.</p>';
     view.querySelectorAll('.qrows tr[data-i]').forEach(tr => tr.onclick = () => openReview(t, all, xs, +tr.dataset.i));

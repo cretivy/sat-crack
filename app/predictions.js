@@ -5,7 +5,7 @@ import { bank, addQuestions } from './data.js';
 import { startCustomFixedTest, runTest, progressText, timingLabel } from './digital.js';
 import { renderReport } from './report.js';
 import { mountReview, mountPractice } from './question.js';
-import { $, esc, fmtDay, toast, keys, confirmBox, openModal, closeModal } from './util.js';
+import { $, esc, fmtDay, fmtDate, toast, keys, confirmBox, openModal, closeModal } from './util.js';
 
 let view = null;
 export const predictionRunning = () => !!view?.querySelector('.runner');
@@ -163,22 +163,24 @@ export async function renderPredictions(v) {
         <table class="data">
           <thead>
             <tr>
-              <th>Date</th>
+              <th>Date &amp; Time</th>
               <th>Test</th>
               <th>R&amp;W</th>
               <th>Math</th>
               <th>Total</th>
+              <th>Action</th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             ${done.map(t => `
-              <tr data-open="${t.uid}">
-                <td>${fmtDay(t.finished)}</td>
+              <tr data-open="${t.uid}" style="cursor: pointer;" title="Click to view full score report & review questions">
+                <td>${fmtDate(t.finished || t.started)}</td>
                 <td>${esc(t.name)}${timingLabel(t) ? ` <span class="muted">(${timingLabel(t)})</span>` : ''}</td>
                 <td>${t.score?.rw?.scaled ?? '—'}</td>
                 <td>${t.score?.math?.scaled ?? '—'}</td>
                 <td><b>${t.score?.total ?? '—'}</b></td>
+                <td><button class="btn-lite small" data-review="${t.uid}">Review mistakes</button></td>
                 <td class="num"><button class="btn-lite small" data-del="${t.uid}" title="Delete this test">Delete</button></td>
               </tr>
             `).join('')}

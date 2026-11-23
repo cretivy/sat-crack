@@ -4,7 +4,7 @@ import { bank, isLive, addQuestions, sectionReady, sectionCount } from './data.j
 import { refreshLive } from './bank.js';
 import { SPEC, startTest, runTest, planName, planSteps, progressText, timingLabel } from './digital.js';
 import { renderReport } from './report.js';
-import { $, esc, fmtDay, toast, keys, n, confirmBox } from './util.js';
+import { $, esc, fmtDay, fmtDate, toast, keys, n, confirmBox } from './util.js';
 
 let view = null;
 export const testRunning = () => !!view?.querySelector('.runner');
@@ -78,9 +78,10 @@ export async function renderTests(v) {
           few tens of points.</p></div></details>
     </div>
     <h3>Score history</h3>
-    ${done.length ? `${historyChart(done)}<div class="table-wrap"><table class="data"><thead><tr><th>Date</th><th>Test</th><th>R&amp;W</th><th>Math</th><th>Total</th><th></th></tr></thead><tbody>
-      ${done.map(t => `<tr data-open="${t.uid}"><td>${fmtDay(t.finished)}</td><td>${esc(t.name)}${timingLabel(t) ? ` <span class="muted">(${timingLabel(t)})</span>` : ''}</td>
+    ${done.length ? `${historyChart(done)}<div class="table-wrap"><table class="data"><thead><tr><th>Date &amp; Time</th><th>Test</th><th>R&amp;W</th><th>Math</th><th>Total</th><th>Action</th><th></th></tr></thead><tbody>
+      ${done.map(t => `<tr data-open="${t.uid}" style="cursor: pointer;" title="Click to view full score report & review questions"><td>${fmtDate(t.finished || t.started)}</td><td>${esc(t.name)}${timingLabel(t) ? ` <span class="muted">(${timingLabel(t)})</span>` : ''}</td>
         <td>${t.score.rw?.scaled ?? '—'}</td><td>${t.score.math?.scaled ?? '—'}</td><td><b>${t.score.total ?? '—'}</b></td>
+        <td><button class="btn-lite small" data-report="${t.uid}">Review mistakes</button></td>
         <td class="num"><button class="btn-lite small" data-del="${t.uid}" title="Delete this test">Delete</button></td></tr>`).join('')}</tbody></table></div>`
       : '<p class="muted">No completed tests yet. Your scores will appear here.</p>'}
     ${older.length ? `<h3>Earlier tests <span class="muted small">from a previous version of this tab</span></h3>

@@ -2,7 +2,7 @@
 import { state } from './store.js';
 import { bank, attemptsById, structure } from './data.js';
 import { estimateFromPractice } from './scoring.js';
-import { $, esc, pct, fmtSec, fmtDay, SECTIONS, n } from './util.js';
+import { $, esc, pct, fmtSec, fmtDay, fmtDate, SECTIONS, n } from './util.js';
 
 export function renderStats(view, { browseSkill }) {
   const H = state.history, A = attemptsById(), right = H.filter(x => x.correct).length;
@@ -45,8 +45,8 @@ export function renderStats(view, { browseSkill }) {
       <figure class="chart"><figcaption>Time per question <span class="muted">(last 25 answers, rolling average)</span></figcaption>${lineChart(rolling(timed, 25, xs => xs.reduce((s, x) => s + x.sec, 0) / xs.length), v => fmtSec(v))}</figure>
     </div>
     <h3>Tests</h3>
-    ${tests.length ? `<div class="table-wrap"><table class="data"><tr><th>Date</th><th>Test</th><th>R&amp;W</th><th>Math</th><th>Total</th></tr>
-      ${tests.map(t => { const s = t.score || {}, r = x => x == null ? '—' : Array.isArray(x) ? `${x[0]}–${x[1]}` : x; return `<tr><td>${fmtDay(t.finished)}</td>
+    ${tests.length ? `<div class="table-wrap"><table class="data"><tr><th>Date &amp; Time</th><th>Test</th><th>R&amp;W</th><th>Math</th><th>Total</th></tr>
+      ${tests.map(t => { const s = t.score || {}, r = x => x == null ? '—' : Array.isArray(x) ? `${x[0]}–${x[1]}` : x; return `<tr><td>${fmtDate(t.finished || t.started)}</td>
         <td>${esc(t.name)}</td><td>${r(s.rw?.scaled ?? s.rw?.range)}</td><td>${r(s.math?.scaled ?? s.math?.range)}</td><td><b>${r(s.total)}</b></td></tr>`; }).join('')}
       </table></div>` : '<p class="muted">No completed tests yet.</p>'}
     ${categoryTables(A)}
