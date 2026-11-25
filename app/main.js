@@ -1,6 +1,7 @@
 import { state, loadState, onSync, onServer, onWebsite, linked, api, detectServer, findLocalApp, setWantsLink, idbGetAll, idbPutMany, metaGet, metaSet, onSave } from './store.js';
 import { bank, addQuestions } from './data.js';
 import { syncBank } from './bank.js';
+import { renderHome } from './home.js';
 import { renderPractice, refreshPractice, nextQuestion, settings, wanted } from './practice.js';
 import { renderTests, testRunning, refreshTests } from './tests.js';
 import { renderPredictions, predictionRunning } from './predictions.js';
@@ -13,7 +14,7 @@ import { $, $$, keys, toast, n, nav, closeModal, textScale, install, reportProbl
 
 onSave(scheduleCloudSync);
 
-const VIEWS = ['practice', 'tests', 'predictions', 'stats', 'browse', 'plan', 'data'];
+const VIEWS = ['home', 'practice', 'tests', 'predictions', 'stats', 'browse', 'plan', 'data'];
 let current = null;
 
 function show(v) {
@@ -34,7 +35,8 @@ function show(v) {
   const view = $('#v-' + v);
   if (!view) return;
   try {
-    if (v === 'practice') renderPractice(view);
+    if (v === 'home') renderHome(view);
+    else if (v === 'practice') renderPractice(view);
     else if (v === 'tests') renderTests(view);
     else if (v === 'predictions') renderPredictions(view);
     else if (v === 'stats') renderStats(view, { browseSkill });
@@ -50,6 +52,7 @@ function show(v) {
 }
 function browseSkill(section, domain, skill) { Object.assign(bf, { section, domain, skill, band: '', status: '', text: '' }); show('browse'); }
 $$('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
+$('#brand-home-btn')?.addEventListener('click', () => show('home'));
 nav.go = show;
 window.addEventListener('hashchange', () => {
   const v = location.hash.slice(1);
@@ -61,7 +64,8 @@ window.addEventListener('hashchange', () => {
 let syncing = false;
 const channel = 'BroadcastChannel' in window ? new BroadcastChannel('sat-practice-bank') : null;
 const repaint = () => {
-  if (current === 'practice') { refreshPractice(); if (!$('#pcard')?._ctl) nextQuestion(); }
+  if (current === 'home') { const v = $('#v-home'); if (v && !v.hidden) renderHome(v); }
+  else if (current === 'practice') { refreshPractice(); if (!$('#pcard')?._ctl) nextQuestion(); }
   else if (current === 'tests') refreshTests();
   else if (current === 'predictions') { const v = $('#v-predictions'); if (v && !v.hidden) renderPredictions(v); }
   else if (current === 'stats') { const v = $('#v-stats'); if (v && !v.hidden) renderStats(v, { browseSkill }); }
@@ -199,7 +203,7 @@ installBtn.onclick = async () => { await install.prompt(); paintInstall(); };
   } catch (err) {
     console.warn('Prediction questions pre-fetch warning:', err);
   }
-  const start = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tests';
+  const start = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   show(start);
   setupAuthGate();
   initFirebase().then(() => updateAuthUI()).catch(() => {});
