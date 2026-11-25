@@ -1,5 +1,57 @@
-// Test-day tools: Desmos graphing calculator, math reference sheet, countdown timer.
+// Test-day tools: Desmos graphing calculator, math reference sheet, countdown timer, fullscreen & audio alerts.
 import { $, h, fmtSec } from './util.js';
+
+// ---------- Web Audio API exam chimes ----------
+const SOUND_KEY = 'sat-exam-sound';
+export const isSoundOn = () => { try { return localStorage.getItem(SOUND_KEY) !== '0'; } catch { return true; } };
+export const setSoundOn = v => { try { localStorage.setItem(SOUND_KEY, v ? '1' : '0'); } catch {} };
+
+let audioCtx = null;
+export function playChime(type = 'warn') {
+  if (!isSoundOn()) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+
+    const now = audioCtx.currentTime;
+    const notes = type === 'end' ? [784, 659.25, 523.25] : type === 'break' ? [587.33, 784] : [523.25, 659.25];
+    notes.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + i * 0.16);
+      gain.gain.setValueAtTime(0.001, now + i * 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.16 + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 0.45);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + i * 0.16);
+      osc.stop(now + i * 0.16 + 0.48);
+    });
+  } catch { /* ignore audio errors */ }
+}
+
+// ---------- Fullscreen exam mode ----------
+export function enterExamFullscreen() {
+  try {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  } catch {}
+}
+export function exitExamFullscreen() {
+  try {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  } catch {}
+}
+export function toggleExamFullscreen() {
+  if (document.fullscreenElement) exitExamFullscreen();
+  else enterExamFullscreen();
+}
 
 let calc = null;
 export function toggleCalculator(force) {

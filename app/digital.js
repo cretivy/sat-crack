@@ -8,7 +8,7 @@ import { bank, isLive } from './data.js';
 import { bodyHTML, wireBody } from './question.js';
 import { $, esc, uid, shuffle, isCorrect, weightedPick, keys, fixMath, toast, confirmBox, textScale, reportQuestionURL, reportProblemURL } from './util.js';
 import { CAL, itemParams, sectionScore, routesHard, bandMix, assumedModule1, solutionZ } from './scoring.js';
-import { countdown, toggleCalculator, toggleReference, closeTools } from './tools.js';
+import { countdown, toggleCalculator, toggleReference, closeTools, playChime, toggleExamFullscreen, exitExamFullscreen, isSoundOn, setSoundOn } from './tools.js';
 
 export const SPEC = {
   rw: { name: 'Reading and Writing', section: 'Reading & Writing', op: 25, pretest: 2, minutes: 32,
@@ -346,9 +346,11 @@ export function runTest(view, t, onExit, onFinish) {
       <div class="run-tools">
         ${rw ? '<button class="tool-btn" data-t="hl" aria-pressed="false" title="Select passage text to highlight it; click a highlight to remove it">✎ Highlight</button>'
           : '<button class="tool-btn" data-t="calc">Calculator</button><button class="tool-btn" data-t="ref">Reference</button>'}
+        <button class="tool-btn fs-btn" data-t="fs" title="Toggle distraction-free fullscreen">⛶ Fullscreen</button>
         <span class="menu-wrap"><button class="tool-btn" data-t="more" aria-haspopup="true">More ▾</button>
           <span class="menu" hidden><span class="menu-row">Text size <span><button data-t="ts-" aria-label="Smaller text">A−</button>
             <b class="ts-val">${textScale.label(textScale.get())}</b><button data-t="ts+" aria-label="Larger text">A+</button></span></span>
+            <button data-t="sound">${isSoundOn() ? '🔔 Sound alerts: On' : '🔕 Sound alerts: Off'}</button>
             <button data-t="keys">Keyboard shortcuts</button>
             <button data-t="exit">Save and exit</button></span></span>
       </div></div>
@@ -367,13 +369,24 @@ export function runTest(view, t, onExit, onFinish) {
     if (k !== 'ts-' && k !== 'ts+' && k !== 'more') menu.hidden = true;
     if (k === 'calc') toggleCalculator();
     if (k === 'ref') toggleReference();
+    if (k === 'fs') toggleExamFullscreen();
+    if (k === 'sound') {
+      const next = !isSoundOn();
+      setSoundOn(next);
+      b.textContent = next ? '🔔 Sound alerts: On' : '🔕 Sound alerts: Off';
+      if (next) playChime('warn');
+    }
     if (k === 'dir') pop('.dirpop');
     if (k === 'more') menu.hidden = !menu.hidden;
     if (k === 'keys') { menu.hidden = true; pop('.keypop', true); }
     if (k === 'ts-' || k === 'ts+') $('.ts-val', view).textContent = textScale.label(textScale.step(k === 'ts+' ? 1 : -1));
     if (k === 'hl') { hlMode = !hlMode; b.classList.toggle('on', hlMode); b.setAttribute('aria-pressed', hlMode); main.classList.toggle('hl-mode', hlMode); }
-    if (k === 'exit') { leaveQ(); timer.stop(); closeTools(); persist(t); onExit(); }
+    if (k === 'exit') { leaveQ(); timer.stop(); closeTools(); exitExamFullscreen(); persist(t); onExit(); }
   });
+  const fsBtn = $('.fs-btn', view);
+  const syncFs = () => { if (fsBtn) fsBtn.textContent = document.fullscreenElement ? '⛶ Exit Fullscreen' : '⛶ Fullscreen'; };
+  syncFs();
+  document.onfullscreenchange = syncFs;
   view.querySelectorAll('.pop .close').forEach(b => b.onclick = () => b.closest('.pop').hidden = true);
   view.querySelector('.runner').addEventListener('click', e => { if (!e.target.closest('.menu-wrap')) menu.hidden = true; });
   if (!m.sawDirections) { m.sawDirections = true; pop('.dirpop', true); }
@@ -381,8 +394,8 @@ export function runTest(view, t, onExit, onFinish) {
   timer = countdown($('.timer', view), m.remaining, {
     untimed,
     onTick: r => { m.remaining = r; if (++tick % 5 === 0) persist(t); },
-    onWarn: () => toast('5 minutes left in this module.'),
-    onEnd: () => submit(true),
+    onWarn: () => { playChime('warn'); toast('5 minutes left in this module.'); },
+    onEnd: () => { playChime('end'); submit(true); },
   });
 
   let body = null, qStart = 0;
@@ -514,6 +527,7 @@ export function runTest(view, t, onExit, onFinish) {
       persist(t);
       if (timeUp) toast('Time is up. That module was submitted.');
       if (t.finished) {
+        exitExamFullscreen();
         onFinish();
       } else {
         runTest(view, t, onExit, onFinish);
@@ -534,10 +548,10 @@ function showBreak(view, t, onExit, onFinish) {
     <p>Stand up, stretch, get some water. ${SPEC[next.sec].name} starts when the break ends, or whenever you're ready.</p>
     <div class="timer big"></div><p class="muted small">Remaining break time</p>
     <p><button class="btn resume">Resume testing</button> <button class="btn-lite exit">Save and exit</button></p></div></div>`;
-  const go = () => { timer.stop(); t.stage.phase = 'module'; persist(t); runTest(view, t, onExit, onFinish); };
+  const go = () => { playChime('break'); timer.stop(); t.stage.phase = 'module'; persist(t); runTest(view, t, onExit, onFinish); };
   timer = countdown($('.timer', view), t.stage.breakLeft ?? BREAK_SECONDS, { onTick: r => { t.stage.breakLeft = r; }, onEnd: go });
   $('.resume', view).onclick = go;
-  $('.exit', view).onclick = () => { timer.stop(); persist(t); onExit(); };
+  $('.exit', view).onclick = () => { timer.stop(); exitExamFullscreen(); persist(t); onExit(); };
   keys.ctl = null;
 }
 

@@ -3,6 +3,7 @@
 import { state, save, idbPutMany } from './store.js';
 import { bank, addQuestions } from './data.js';
 import { startCustomFixedTest, runTest, progressText, timingLabel } from './digital.js';
+import { enterExamFullscreen, exitExamFullscreen } from './tools.js';
 import { renderReport } from './report.js';
 import { mountReview, mountPractice } from './question.js';
 import { $, esc, fmtDay, fmtDate, toast, keys, confirmBox, openModal, closeModal } from './util.js';
@@ -41,14 +42,17 @@ async function loadPredictionData() {
 }
 
 export async function run(t) {
+  if (!t.finished) enterExamFullscreen();
   await loadPredictionData();
   const exit = () => {
+    exitExamFullscreen();
     keys.ctl = null;
     document.body.classList.remove('testing');
     renderPredictions(view);
     scrollTo(0, 0);
   };
   const report = () => {
+    exitExamFullscreen();
     document.body.classList.remove('testing');
     try {
       renderReport(view, t, { onBack: exit });

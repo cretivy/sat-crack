@@ -3,6 +3,7 @@ import { state, save, metaGet } from './store.js';
 import { bank, isLive, addQuestions, sectionReady, sectionCount } from './data.js';
 import { refreshLive } from './bank.js';
 import { SPEC, startTest, runTest, planName, planSteps, progressText, timingLabel } from './digital.js';
+import { enterExamFullscreen, exitExamFullscreen } from './tools.js';
 import { renderReport } from './report.js';
 import { $, esc, fmtDay, fmtDate, toast, keys, n, confirmBox } from './util.js';
 
@@ -196,11 +197,12 @@ function describe(plan) {
 }
 
 function run(t) {
-  const exit = () => { keys.ctl = null; document.body.classList.remove('testing'); renderTests(view); scrollTo(0, 0); };
-  const report = () => { document.body.classList.remove('testing'); renderReport(view, t, { onBack: exit }); scrollTo(0, 0); };
+  const exit = () => { exitExamFullscreen(); keys.ctl = null; document.body.classList.remove('testing'); renderTests(view); scrollTo(0, 0); };
+  const report = () => { exitExamFullscreen(); document.body.classList.remove('testing'); renderReport(view, t, { onBack: exit }); scrollTo(0, 0); };
   scrollTo(0, 0);
   if (t.modules.some(m => m.ids.some(id => !bank.byId.has(id)))) return toast('Some of this test\'s questions are not on this device yet.');
   if (t.finished) return report();
+  enterExamFullscreen();
   document.body.classList.add('testing');
   runTest(view, t, exit, report);
 }
