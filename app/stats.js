@@ -34,6 +34,13 @@ export function renderStats(view, { browseSkill }) {
   const tests = state.tests.filter(t => t.finished && !t.deleted).sort((a, b) => a.finished - b.finished);
 
   view.innerHTML = `
+    <div class="page-head">
+      <div>
+        <span class="page-kicker">Performance Analytics</span>
+        <h2>Stats &amp; Progress</h2>
+        <p>Estimated IRT scores, difficulty band accuracy, and skill-level mastery.</p>
+      </div>
+    </div>
     <div class="tiles">${tiles.map(([k, v]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
     <p class="muted small">Estimated scores need 20+ answers per section. They use the same scoring as the practice tests (the ability
       that best explains your right and wrong answers, given each question's difficulty), so treat them as a rough guide.</p>

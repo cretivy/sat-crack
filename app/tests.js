@@ -45,14 +45,28 @@ export async function renderTests(v) {
   const inProgress = tests.filter(t => visible(t) && !t.finished && !t.discarded);
   const done = tests.filter(t => visible(t) && t.finished).sort((a, b) => b.finished - a.finished);
   const older = tests.filter(t => t.kind !== 'digital' && t.finished && !t.deleted).sort((a, b) => b.finished - a.finished);
+  const bestOf = name => {
+    const matches = done.filter(t => t.name === name && t.score?.total);
+    return matches.length ? Math.max(...matches.map(t => t.score.total)) : null;
+  };
   view.innerHTML = `
+    <div class="page-head">
+      <div>
+        <span class="page-kicker">Mock Exams</span>
+        <h2>Practice Tests</h2>
+        <p>Full-length adaptive Bluebook simulations calibrated to the College Board IRT scale.</p>
+      </div>
+    </div>
     ${inProgress.map(t => `<div class="panel resume-card" data-resume="${t.uid}"><div><b>${esc(t.name)}</b>
       <div class="muted small">Started ${fmtDay(t.started)} · ${progressText(t)}${timingLabel(t) ? ` · ${timingLabel(t)}` : ''}</div></div>
       <span><button class="btn-lite small" data-discard="${t.uid}">Discard</button> <button class="btn">Resume</button></span></div>`).join('')}
-    <h3>Take a practice test <span class="muted small">in the digital SAT format, built from the question bank</span></h3>
     <div class="panel">
-      <div class="test-cards">${CARDS.map(([name, plan, about], i) => `<button class="test-card${i ? '' : ' primary'}" data-card="${i}">
-        <b>${name}</b><span class="len" data-len="${i}">${length(plan, timing)}</span><span class="about">${about}</span></button>`).join('')}</div>
+      <div class="test-cards">${CARDS.map(([name, plan, about], i) => {
+        const best = bestOf(name);
+        return `<button class="test-card${i ? '' : ' primary'}" data-card="${i}">
+          <div class="test-card-top"><b>${name}</b>${best ? `<span class="score-badge">Best: ${best}</span>` : ''}</div>
+          <span class="len" data-len="${i}">${length(plan, timing)}</span><span class="about">${about}</span></button>`;
+      }).join('')}</div>
       <h4>One module</h4>
       <p class="small muted">A quick section score: when module 2 is taken on its own, module 1 counts as all correct (or, for the easier
         module 2, as just missing the harder one).</p>
@@ -84,7 +98,11 @@ export async function renderTests(v) {
         <td>${t.score.rw?.scaled ?? '—'}</td><td>${t.score.math?.scaled ?? '—'}</td><td><b>${t.score.total ?? '—'}</b></td>
         <td><button class="btn-lite small" data-report="${t.uid}">Review mistakes</button></td>
         <td class="num"><button class="btn-lite small" data-del="${t.uid}" title="Delete this test">Delete</button></td></tr>`).join('')}</tbody></table></div>`
-      : '<p class="muted">No completed tests yet. Your scores will appear here.</p>'}
+      : `<div class="empty-state">
+          <div class="empty-state-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></div>
+          <b>No completed tests yet</b>
+          <p>Take a full mock test or a single module above to record your first official-style score report.</p>
+        </div>`}
     ${older.length ? `<h3>Earlier tests <span class="muted small">from a previous version of this tab</span></h3>
       <div class="table-wrap"><table class="data"><thead><tr><th>Date</th><th>Test</th><th>R&amp;W</th><th>Math</th><th>Total</th></tr></thead><tbody>
       ${older.map(t => { const s = t.score || {}, r = x => x ? (Array.isArray(x) ? `${x[0]}–${x[1]}` : x) : '—'; return `<tr><td>${fmtDay(t.finished)}</td><td>${esc(t.name)}</td>

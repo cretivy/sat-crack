@@ -344,13 +344,13 @@ export function runTest(view, t, onExit, onFinish) {
         <button class="linkbtn" data-t="dir">Directions ▾</button></div>
       <div class="timer"></div>
       <div class="run-tools">
-        ${rw ? '<button class="tool-btn" data-t="hl" aria-pressed="false" title="Select passage text to highlight it; click a highlight to remove it">✎ Highlight</button>'
-          : '<button class="tool-btn" data-t="calc">Calculator</button><button class="tool-btn" data-t="ref">Reference</button>'}
-        <button class="tool-btn fs-btn" data-t="fs" title="Toggle distraction-free fullscreen">⛶ Fullscreen</button>
+        ${rw ? '<button class="tool-btn" data-t="hl" aria-pressed="false" title="Select passage text to highlight it; click a highlight to remove it"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg> Highlight</button>'
+          : '<button class="tool-btn" data-t="calc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="8" y2="10.01"></line><line x1="12" y1="10" x2="12" y2="10.01"></line><line x1="16" y1="10" x2="16" y2="10.01"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line><line x1="8" y1="18" x2="16" y2="18"></line></svg> Calculator</button><button class="tool-btn" data-t="ref"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg> Reference</button>'}
+        <button class="tool-btn fs-btn" data-t="fs" title="Toggle distraction-free fullscreen"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg> Fullscreen</button>
         <span class="menu-wrap"><button class="tool-btn" data-t="more" aria-haspopup="true">More ▾</button>
           <span class="menu" hidden><span class="menu-row">Text size <span><button data-t="ts-" aria-label="Smaller text">A−</button>
             <b class="ts-val">${textScale.label(textScale.get())}</b><button data-t="ts+" aria-label="Larger text">A+</button></span></span>
-            <button data-t="sound">${isSoundOn() ? '🔔 Sound alerts: On' : '🔕 Sound alerts: Off'}</button>
+            <button data-t="sound">${isSoundOn() ? 'Sound alerts: On' : 'Sound alerts: Off'}</button>
             <button data-t="keys">Keyboard shortcuts</button>
             <button data-t="exit">Save and exit</button></span></span>
       </div></div>
@@ -373,7 +373,7 @@ export function runTest(view, t, onExit, onFinish) {
     if (k === 'sound') {
       const next = !isSoundOn();
       setSoundOn(next);
-      b.textContent = next ? '🔔 Sound alerts: On' : '🔕 Sound alerts: Off';
+      b.textContent = next ? 'Sound alerts: On' : 'Sound alerts: Off';
       if (next) playChime('warn');
     }
     if (k === 'dir') pop('.dirpop');
@@ -384,7 +384,8 @@ export function runTest(view, t, onExit, onFinish) {
     if (k === 'exit') { leaveQ(); timer.stop(); closeTools(); exitExamFullscreen(); persist(t); onExit(); }
   });
   const fsBtn = $('.fs-btn', view);
-  const syncFs = () => { if (fsBtn) fsBtn.textContent = document.fullscreenElement ? '⛶ Exit Fullscreen' : '⛶ Fullscreen'; };
+  const fsIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
+  const syncFs = () => { if (fsBtn) fsBtn.innerHTML = `${fsIcon} ${document.fullscreenElement ? 'Exit Fullscreen' : 'Fullscreen'}`; };
   syncFs();
   document.onfullscreenchange = syncFs;
   view.querySelectorAll('.pop .close').forEach(b => b.onclick = () => b.closest('.pop').hidden = true);
@@ -428,7 +429,13 @@ export function runTest(view, t, onExit, onFinish) {
       onChange: a => { if (a == null) delete m.ans[q.id]; else m.ans[q.id] = a; persist(t); },
     });
     qStart = Date.now();
-    const mark = $('.mark', main), paintMark = () => { mark.textContent = m.marks[q.id] ? '⚑ Marked for review' : '⚐ Mark for review'; mark.classList.toggle('on', !!m.marks[q.id]); mark.setAttribute('aria-pressed', !!m.marks[q.id]); };
+    const mark = $('.mark', main), paintMark = () => {
+      mark.innerHTML = m.marks[q.id]
+        ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg> Marked for review'
+        : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg> Mark for review';
+      mark.classList.toggle('on', !!m.marks[q.id]);
+      mark.setAttribute('aria-pressed', !!m.marks[q.id]);
+    };
     paintMark();
     mark.onclick = () => { m.marks[q.id] = !m.marks[q.id]; paintMark(); persist(t); };
     const abc = $('.abc', main);

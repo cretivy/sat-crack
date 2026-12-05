@@ -112,7 +112,22 @@ export async function renderPredictions(v) {
   const mathTime = timing === 0 ? 'untimed' : `${Math.round(70 * timing)} min`;
   const mMathTime = timing === 0 ? 'untimed' : `${Math.round(35 * timing)} min`;
 
+  const bestFor = prefix => {
+    const ms = done.filter(t => t.name && t.name.includes(prefix) && t.score?.total);
+    return ms.length ? Math.max(...ms.map(t => t.score.total)) : null;
+  };
+  const best19A = bestFor('Prediction A');
+  const best19B = bestFor('Prediction B');
+  const bestDec5 = bestFor('December 5');
+
   view.innerHTML = `
+    <div class="page-head">
+      <div>
+        <span class="page-kicker">Exam Forecasts</span>
+        <h2>SAT Predictions</h2>
+        <p>Curated high-yield mock exams modeled on upcoming Digital SAT test dates.</p>
+      </div>
+    </div>
     ${inProgress.map(t => `
       <div class="panel resume-card" data-resume="${t.uid}">
         <div>
@@ -126,37 +141,34 @@ export async function renderPredictions(v) {
       </div>
     `).join('')}
 
-    <div class="panel pred-hero" style="border-left: 4px solid #0f172a; background: #f8fafc; margin-bottom: 24px;">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
+    <div class="pred-banner dark-accent">
+      <div class="pred-banner-head">
         <div>
-          <span class="chip" style="background: #0f172a; color: #ffffff; font-weight: bold; margin-bottom: 8px; display: inline-block;">NEW · DECEMBER 19 · MATH ONLY</span>
-          <h2 style="margin: 4px 0 8px 0; color: #0f172a;">December 19 Predictions (Math Only)</h2>
-          <p style="margin: 0 0 12px 0; color: #475569; max-width: 680px; line-height: 1.5;">
+          <span class="pred-banner-tag">New · December 19 · Math Only</span>
+          <h2>December 19 Predictions (Math Only)</h2>
+          <p>
             Two full-length Math-only Digital SAT prediction mock exams (<b>Prediction A</b> and <b>Prediction B</b>) built from 77 hard Module 2 prediction questions.
             Includes built-in Desmos graphing calculator, reference sheet, and 200–800 scaled IRT scoring.
           </p>
         </div>
-        <div style="text-align: right;">
-          <button class="btn-lite small" id="pred-dec19-view-qs" style="margin-top: 4px;">Browse 77 Math Questions</button>
-        </div>
+        <button class="btn-lite small" id="pred-dec19-view-qs">Browse 77 Math Questions</button>
       </div>
-      <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 8px;">
-        <span class="small"><b>Format:</b> 2 Math-Only Mocks (44 Qs each · Module 1 &amp; Module 2)</span>
-        <span class="small"><b>Tools:</b> Desmos Calculator &amp; Formula Reference</span>
-        <span class="small"><b>Scoring:</b> 200–800 Math IRT</span>
+      <div class="pred-meta-row">
+        <span><b>Format:</b> 2 Math-Only Mocks (44 Qs each · Module 1 &amp; Module 2)</span>
+        <span><b>Tools:</b> Desmos Calculator &amp; Formula Reference</span>
+        <span><b>Scoring:</b> 200–800 Math IRT</span>
       </div>
     </div>
 
-    <h3>Take December 19 Math Predictions</h3>
     <div class="panel" style="margin-bottom: 28px;">
       <div class="test-cards">
         <button class="test-card primary" data-launch="dec19a">
-          <b>December 19 Prediction A (Math Only)</b>
+          <div class="test-card-top"><b>December 19 Prediction A (Math Only)</b>${best19A ? `<span class="score-badge">Best: ${best19A}</span>` : ''}</div>
           <span class="len">44 questions · ${mathTime}</span>
           <span class="about">Mock Exam A: Module 1 (22 Qs) + Module 2 (22 Qs). Built-in Desmos, reference sheet, and 200–800 Math score report.</span>
         </button>
         <button class="test-card primary" data-launch="dec19b">
-          <b>December 19 Prediction B (Math Only)</b>
+          <div class="test-card-top"><b>December 19 Prediction B (Math Only)</b>${best19B ? `<span class="score-badge">Best: ${best19B}</span>` : ''}</div>
           <span class="len">44 questions · ${mathTime}</span>
           <span class="about">Mock Exam B: Module 1 (22 Qs) + Module 2 (22 Qs). Fresh set of hard prediction problems with full review &amp; rationales.</span>
         </button>
@@ -164,7 +176,7 @@ export async function renderPredictions(v) {
 
       <h4>Practice Individual Math Modules</h4>
       <p class="small muted">Drill a single 22-question Math module with official timing:</p>
-      <div class="single" style="margin-bottom: 12px;">
+      <div class="single">
         <button class="chip" data-launch="dec19am1">Prediction A · Module 1 (22 Qs · ${mMathTime})</button>
         <button class="chip" data-launch="dec19am2">Prediction A · Module 2 (22 Qs · ${mMathTime})</button>
         <button class="chip" data-launch="dec19bm1">Prediction B · Module 1 (22 Qs · ${mMathTime})</button>
@@ -172,32 +184,29 @@ export async function renderPredictions(v) {
       </div>
     </div>
 
-    <div class="panel pred-hero" style="border-left: 4px solid #1a73e8; background: #f8fbff; margin-bottom: 24px;">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
+    <div class="pred-banner">
+      <div class="pred-banner-head">
         <div>
-          <span class="chip" style="background: #e8f0fe; color: #1a73e8; font-weight: bold; margin-bottom: 8px; display: inline-block;">DECEMBER 5 · READING &amp; WRITING</span>
-          <h2 style="margin: 4px 0 8px 0; color: #1a202c;">December 5 Predictions</h2>
-          <p style="margin: 0 0 12px 0; color: #4a5568; max-width: 680px; line-height: 1.5;">
-            Exclusive Digital SAT prediction exam for December 5. 
-            Includes 54 Reading & Writing questions strictly adhering to official College Board specifications, with authentic Bluebook pacing, passage highlighter, and 200–800 scaled IRT scoring.
+          <span class="pred-banner-tag">December 5 · Reading &amp; Writing</span>
+          <h2>December 5 Predictions</h2>
+          <p>
+            Exclusive Digital SAT prediction exam for December 5.
+            Includes 54 Reading &amp; Writing questions strictly adhering to official College Board specifications, with authentic Bluebook pacing, passage highlighter, and 200–800 scaled IRT scoring.
           </p>
         </div>
-        <div style="text-align: right;">
-          <button class="btn-lite small" id="pred-view-all-qs" style="margin-top: 4px;">Browse 54 Questions</button>
-        </div>
+        <button class="btn-lite small" id="pred-view-all-qs">Browse 54 Questions</button>
       </div>
-      <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 8px;">
-        <span class="small"><b>Format:</b> 54 Questions (Reading & Writing Modules 1 & 2)</span>
-        <span class="small"><b>Interface:</b> Bluebook Mock</span>
-        <span class="small"><b>Scoring:</b> 200–800 Scaled IRT</span>
+      <div class="pred-meta-row">
+        <span><b>Format:</b> 54 Questions (Reading &amp; Writing Modules 1 &amp; 2)</span>
+        <span><b>Interface:</b> Bluebook Mock</span>
+        <span><b>Scoring:</b> 200–800 Scaled IRT</span>
       </div>
     </div>
 
-    <h3>Take December 5 R&amp;W Predictions</h3>
     <div class="panel">
       <div class="test-cards">
         <button class="test-card primary" data-launch="rw">
-          <b>December 5 Predictions (Reading & Writing)</b>
+          <div class="test-card-top"><b>December 5 Predictions (Reading &amp; Writing)</b>${bestDec5 ? `<span class="score-badge">Best: ${bestDec5}</span>` : ''}</div>
           <span class="len">54 questions · ${rwTime}</span>
           <span class="about">Both Reading and Writing prediction modules back-to-back. Official Bluebook timer, tools, and 200–800 scaled score report.</span>
         </button>
@@ -210,7 +219,7 @@ export async function renderPredictions(v) {
         <button class="chip" data-launch="rwm2">RW Module 2 (27 Qs · ${mRwTime})</button>
       </div>
 
-      <div class="test-opts" style="border-top: 1px solid #e2e8f0; padding-top: 16px;">
+      <div class="test-opts">
         <label>Timing 
           <select class="timing pred-timing">
             ${TIMING.map(([v, l]) => `<option value="${v}"${v === timing ? ' selected' : ''}>${l}</option>`).join('')}
@@ -249,7 +258,11 @@ export async function renderPredictions(v) {
           </tbody>
         </table>
       </div>
-    ` : '<p class="muted">No completed prediction tests yet. Take a test above to record your score.</p>'}
+    ` : `<div class="empty-state">
+          <div class="empty-state-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div>
+          <b>No completed prediction tests yet</b>
+          <p>Launch December 19 Math or December 5 R&amp;W predictions above to see your score report and mistake breakdown here.</p>
+        </div>`}
   `;
 
   // Timing change handler
