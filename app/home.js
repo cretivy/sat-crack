@@ -1,4 +1,4 @@
-// Home Dashboard: Royal Navy & Bluebook-inspired SAT student portal.
+// AstroWind-inspired Editorial Home Page & Student Portal for SAT Crack.
 import { state } from './store.js';
 import { bank, attemptsById } from './data.js';
 import { estimateFromPractice } from './scoring.js';
@@ -25,229 +25,281 @@ export function renderHome(view) {
   const inProgress = allTests.filter(t => t.kind === 'digital' && !t.finished && !t.discarded && !t.deleted);
   const doneTests = allTests.filter(t => t.finished && !t.deleted).sort((a, b) => b.finished - a.finished);
   const latestTest = doneTests[0] || null;
-
   const currentScore = latestTest?.score?.total ?? estTotal;
-  const rwScore = latestTest?.score?.rw?.scaled ?? estRw?.scaled ?? null;
-  const mathScore = latestTest?.score?.math?.scaled ?? estMath?.scaled ?? null;
-
-  // SVG circular score ring (400..1600 scale)
-  const ringPct = currentScore ? Math.max(0.08, Math.min(1, (currentScore - 400) / 1200)) : 0;
-  const circumference = 2 * Math.PI * 46;
-  const dashOffset = circumference * (1 - ringPct);
-
-  // Weakest skills with >= 3 attempts
-  const bySkill = {};
-  for (const x of withBand) {
-    const k = x.q.skill;
-    if (!k) continue;
-    const row = (bySkill[k] ||= { skill: k, section: x.q.section, right: 0, n: 0 });
-    row.n++;
-    if (x.correct) row.right++;
-  }
-  const weakSkills = Object.values(bySkill)
-    .filter(s => s.n >= 3)
-    .sort((a, b) => (a.right / a.n) - (b.right / b.n))
-    .slice(0, 4);
-
   const firstName = user?.displayName ? user.displayName.split(' ')[0] : (user?.email ? user.email.split('@')[0] : null);
   const totalBank = bank.Q.length || 2000;
 
   view.innerHTML = `
-    <section class="portal-hero">
-      <div class="portal-hero-left">
-        <div class="portal-badge-row">
-          <span class="portal-pill gold">DEC 19 PREDICTIONS LIVE</span>
-          <span class="portal-pill">${n(totalBank)}+ Official Questions</span>
-        </div>
-        <h2>${firstName ? `Welcome back, ${esc(firstName)}` : 'Digital SAT Prep Portal'}</h2>
-        <p>Full-length adaptive Bluebook mock exams, December 19 Math &amp; December 5 R&amp;W predictions, and official IRT score analytics.</p>
-        <div class="portal-hero-btns">
-          <button class="portal-btn-primary" data-go="tests">Start Full Mock Test</button>
-          <button class="portal-btn-gold" data-go="predictions">December 19 Predictions</button>
-          <button class="portal-btn-outline" data-go="practice">Skill Practice</button>
-        </div>
-      </div>
-
-      <div class="portal-score-card">
-        <div class="portal-ring-wrap">
-          <svg viewBox="0 0 110 110" class="portal-ring">
-            <circle cx="55" cy="55" r="46" class="ring-track"></circle>
-            <circle cx="55" cy="55" r="46" class="ring-fill"
-              stroke-dasharray="${circumference.toFixed(1)}"
-              stroke-dashoffset="${dashOffset.toFixed(1)}"></circle>
-          </svg>
-          <div class="portal-ring-center">
-            <span class="ring-val">${currentScore ?? '—'}</span>
-            <span class="ring-max">/ 1600</span>
-          </div>
-        </div>
-        <div class="portal-score-details">
-          <div class="psd-title">${latestTest?.score?.total ? 'Latest Mock Score' : 'Estimated SAT Score'}</div>
-          <div class="psd-bar-group">
-            <div class="psd-bar-row">
-              <span>R&amp;W</span>
-              <div class="psd-track"><div class="psd-fill rw" style="width:${rwScore ? Math.round(((rwScore - 200) / 600) * 100) : 0}%"></div></div>
-              <b>${rwScore ?? '—'}</b>
-            </div>
-            <div class="psd-bar-row">
-              <span>Math</span>
-              <div class="psd-track"><div class="psd-fill math" style="width:${mathScore ? Math.round(((mathScore - 200) / 600) * 100) : 0}%"></div></div>
-              <b>${mathScore ?? '—'}</b>
-            </div>
-          </div>
-          <div class="psd-meta">${H.length} solved · ${H.length ? acc + '% accuracy' : '0% accuracy'} · ${streak} streak</div>
-        </div>
-      </div>
-    </section>
-
-    ${inProgress.length ? `
-      <div class="portal-resume-wrap">
-        ${inProgress.slice(0, 2).map(t => `
-          <div class="panel resume-card">
-            <div>
-              <b>${esc(t.name)}</b>
-              <div class="muted small">Started ${fmtDate(t.started)} · ${progressText(t)}${timingLabel(t) ? ` · ${timingLabel(t)}` : ''}</div>
-            </div>
-            <button class="btn small" data-go="${(t.name || '').includes('Prediction') ? 'predictions' : 'tests'}">Resume Test</button>
-          </div>
-        `).join('')}
-      </div>
-    ` : ''}
-
-    <div class="portal-stats-row">
-      <div class="pstat-card blue">
-        <span class="pstat-lbl">Questions Solved</span>
-        <strong class="pstat-val">${n(H.length)}</strong>
-        <span class="pstat-sub">${n(A.size)} of ${n(totalBank)} unique seen</span>
-      </div>
-      <div class="pstat-card teal">
-        <span class="pstat-lbl">Accuracy Rate</span>
-        <strong class="pstat-val">${H.length ? acc + '%' : '—'}</strong>
-        <span class="pstat-sub">${right} correct answers</span>
-      </div>
-      <div class="pstat-card gold">
-        <span class="pstat-lbl">Mocks Completed</span>
-        <strong class="pstat-val">${doneTests.length}</strong>
-        <span class="pstat-sub">${doneTests.length ? `Last: ${fmtDate(doneTests[0].finished)}` : 'No mocks yet'}</span>
-      </div>
-      <div class="pstat-card navy">
-        <span class="pstat-lbl">Current Streak</span>
-        <strong class="pstat-val">${streak}</strong>
-        <span class="pstat-sub">Consecutive correct</span>
-      </div>
-    </div>
-
-    <div class="portal-sec-head">
-      <div>
-        <span class="page-kicker">Exam Center</span>
-        <h3>Mock Tests &amp; Predictions</h3>
-      </div>
-      <button class="linkbtn" data-go="browse">Browse ${n(totalBank)}+ Questions →</button>
-    </div>
-
-    <div class="portal-exam-grid">
-      <button class="pexam-card tone-gold" data-go="predictions">
-        <div class="pexam-top">
-          <span class="pexam-tag gold">Dec 19 · Math Only</span>
-          <span class="pexam-arrow">→</span>
-        </div>
-        <h4>December 19 Predictions (A &amp; B)</h4>
-        <p>Two full 44-question Math-only mocks built from 77 hard Module 2 prediction problems with Desmos.</p>
-        <div class="pexam-foot">
-          <span>2 Full Mocks</span>
-          <span>70 min each</span>
-          <span>200–800 Math IRT</span>
-        </div>
-      </button>
-
-      <button class="pexam-card tone-blue" data-go="tests">
-        <div class="pexam-top">
-          <span class="pexam-tag blue">Official Bluebook</span>
-          <span class="pexam-arrow">→</span>
-        </div>
-        <h4>Full-Length Adaptive SAT</h4>
-        <p>Complete Reading &amp; Writing + Math test with adaptive Module 2 routing, 10-min break, and Desmos.</p>
-        <div class="pexam-foot">
-          <span>98 Questions</span>
-          <span>2h 14m</span>
-          <span>400–1600 Scale</span>
-        </div>
-      </button>
-
-      <button class="pexam-card tone-teal" data-go="predictions">
-        <div class="pexam-top">
-          <span class="pexam-tag teal">Dec 5 · R&amp;W</span>
-          <span class="pexam-arrow">→</span>
-        </div>
-        <h4>December 5 Predictions (R&amp;W)</h4>
-        <p>54 curated Reading &amp; Writing questions across Modules 1 &amp; 2 with passage highlighting and explanations.</p>
-        <div class="pexam-foot">
-          <span>54 Questions</span>
-          <span>64 min</span>
-          <span>200–800 R&amp;W IRT</span>
-        </div>
-      </button>
-    </div>
-
-    <div class="dash-columns">
-      <div class="panel dash-col">
-        <div class="dash-col-head">
-          <h3>Recent Test Scores</h3>
-          <button class="linkbtn" data-go="tests">View all</button>
-        </div>
-        ${doneTests.length ? `
-          <div class="dash-recent-list">
-            ${doneTests.slice(0, 5).map(t => `
-              <div class="dash-recent-row" data-go="${(t.name || '').includes('Prediction') ? 'predictions' : 'tests'}">
-                <div>
-                  <b>${esc(t.name)}</b>
-                  <div class="muted small">${fmtDate(t.finished || t.started)}</div>
-                </div>
-                <div class="dash-recent-score">
-                  <b>${t.score?.total ?? '—'}</b>
-                  <span class="muted small">${t.score?.rw?.scaled ? `R&W ${t.score.rw.scaled}` : ''}${t.score?.rw?.scaled && t.score?.math?.scaled ? ' · ' : ''}${t.score?.math?.scaled ? `Math ${t.score.math.scaled}` : ''}</span>
-                </div>
+    <div class="aw-page">
+      ${inProgress.length ? `
+        <div class="aw-resume-wrap">
+          ${inProgress.slice(0, 2).map(t => `
+            <div class="panel resume-card">
+              <div>
+                <b>${esc(t.name)}</b>
+                <div class="muted small">Started ${fmtDate(t.started)} · ${progressText(t)}${timingLabel(t) ? ` · ${timingLabel(t)}` : ''}</div>
               </div>
-            `).join('')}
-          </div>
-        ` : `
-          <div class="empty-state" style="border: 0; padding: 18px 8px;">
-            <b>No completed mock tests yet</b>
-            <p>Finish a practice test or prediction module to see your score history and mistake review here.</p>
-            <button class="btn-lite small" data-go="tests">Go to Tests</button>
-          </div>
-        `}
-      </div>
-
-      <div class="panel dash-col">
-        <div class="dash-col-head">
-          <h3>Skill Accuracy</h3>
-          <button class="linkbtn" data-go="stats">Full stats</button>
+              <button class="aw-btn-primary small" data-go="${(t.name || '').includes('Prediction') ? 'predictions' : 'tests'}">Resume Test</button>
+            </div>
+          `).join('')}
         </div>
-        ${weakSkills.length ? `
-          <div class="dash-skills-list">
-            ${weakSkills.map(s => {
-              const p = pct(s.right, s.n);
-              const barCls = p >= 80 ? 'ok' : p >= 60 ? 'warn' : 'bad';
-              return `
-                <div class="dash-skill-row">
-                  <div class="dash-skill-top">
-                    <span>${esc(s.skill)}</span>
-                    <b>${p}% <span class="muted small">(${s.right}/${s.n})</span></b>
-                  </div>
-                  <div class="bar"><i class="fill-${barCls}" style="width:${p}%"></i></div>
-                </div>
-              `;
-            }).join('')}
+      ` : ''}
+
+      <!-- Hero Section (AstroWind Centered Editorial) -->
+      <section class="aw-hero">
+        <div class="aw-hero-copy">
+          <h2 class="aw-hero-title">
+            Free Digital SAT practice<br>
+            built for <span class="aw-accent">1500+ scores</span>
+          </h2>
+          <p class="aw-hero-sub">
+            <b>SAT Crack</b> gives you the authentic College Board Bluebook experience, ${n(totalBank)}+ official questions,
+            December 19 Math &amp; December 5 R&amp;W predictions, and calibrated IRT analytics.
+          </p>
+          <div class="aw-hero-actions">
+            <button class="aw-btn-primary" data-go="tests">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Start Full Mock Test
+            </button>
+            <button class="aw-btn-secondary" data-go="predictions">December 19 Predictions</button>
           </div>
-        ` : `
-          <div class="empty-state" style="border: 0; padding: 18px 8px;">
-            <b>Skill breakdown unlocks soon</b>
-            <p>Answer at least 3 questions in a skill during practice or mock tests to identify weak areas.</p>
-            <button class="btn-lite small" data-go="practice">Start Practice</button>
+        </div>
+        <div class="aw-hero-media">
+          <img src="icons/hero-sat.jpg" alt="SAT Crack Bluebook Test & Analytics Showcase" loading="eager">
+        </div>
+      </section>
+
+      <!-- Note Strip -->
+      <section class="aw-note-strip">
+        <div class="aw-note-inner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span><b>New Release:</b> December 19 Math Predictions (Mock A &amp; Mock B) are now live with built-in Desmos &amp; 200–800 IRT scoring.</span>
+        </div>
+      </section>
+
+      ${H.length || doneTests.length ? `
+      <!-- Live Student Snapshot Strip -->
+      <section class="aw-student-bar">
+        <div class="aw-sb-head">
+          <span>${firstName ? `${esc(firstName)}'s Progress` : 'Your Progress'}</span>
+          <button class="linkbtn" data-go="stats">Detailed Analytics →</button>
+        </div>
+        <div class="aw-sb-grid">
+          <div class="aw-sb-item"><span>Latest / Est. Score</span><b>${currentScore ?? '—'}</b></div>
+          <div class="aw-sb-item"><span>Questions Solved</span><b>${n(H.length)}</b></div>
+          <div class="aw-sb-item"><span>Accuracy</span><b>${H.length ? acc + '%' : '—'}</b></div>
+          <div class="aw-sb-item"><span>Mocks Completed</span><b>${doneTests.length}</b></div>
+        </div>
+      </section>
+      ` : ''}
+
+      <!-- Features Section (2-column AstroWind Icon Grid) -->
+      <section class="aw-section">
+        <div class="aw-sec-head">
+          <span class="aw-tagline">Features</span>
+          <h3>What you get with SAT Crack</h3>
+          <p>Everything required to simulate real test day, diagnose weak skills, and raise your score efficiently.</p>
+        </div>
+
+        <div class="aw-features-grid">
+          <div class="aw-feat-item" data-go="tests">
+            <div class="aw-feat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <div>
+              <h4>Authentic Bluebook Interface</h4>
+              <p>Split-pane Reading &amp; Writing passages, built-in Desmos graphing calculator, formula reference sheet, and adaptive Module 2 routing.</p>
+            </div>
           </div>
-        `}
-      </div>
+
+          <div class="aw-feat-item" data-go="predictions">
+            <div class="aw-feat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+            </div>
+            <div>
+              <h4>December 19 &amp; 5 Predictions</h4>
+              <p>Two full-length December 19 Math-only mock exams (A &amp; B) plus December 5 Reading &amp; Writing predictions with step-by-step rationales.</p>
+            </div>
+          </div>
+
+          <div class="aw-feat-item" data-go="stats">
+            <div class="aw-feat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            </div>
+            <div>
+              <h4>Calibrated IRT 3PL Scoring</h4>
+              <p>True ability estimation on the 200–800 scale per section, calibrated against official College Board practice tests 4–11.</p>
+            </div>
+          </div>
+
+          <div class="aw-feat-item" data-go="browse">
+            <div class="aw-feat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+            </div>
+            <div>
+              <h4>${n(totalBank)}+ Question Bank</h4>
+              <p>Filter every question by section, domain, skill, and difficulty band (1–7) with complete official explanations and personal notes.</p>
+            </div>
+          </div>
+
+          <div class="aw-feat-item" data-go="practice">
+            <div class="aw-feat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            </div>
+            <div>
+              <h4>Distraction-Free Exam Mode</h4>
+              <p>Automatic Fullscreen mode, gentle Web Audio 5-minute warning chimes, passage highlighting, and answer choice elimination.</p>
+            </div>
+          </div>
+
+          <div class="aw-feat-item" data-go="plan">
+            <div class="aw-feat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+            </div>
+            <div>
+              <h4>Instant Cloud Sync</h4>
+              <p>Every answer, timer state, and score report is saved per account so you can pause anytime and resume from the exact question.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Content Showcase Band (Soft Blue Background + Photo) -->
+      <section class="aw-band-soft">
+        <div class="aw-content-grid">
+          <div class="aw-content-media">
+            <img src="icons/feature-prep.jpg" alt="Focused Digital SAT study workspace" loading="lazy">
+          </div>
+          <div class="aw-content-copy">
+            <span class="aw-tagline">Built for Precision</span>
+            <h3>Review every mistake, master every band</h3>
+            <p class="aw-content-desc">Don't just take tests—understand exactly why you missed a question and how many seconds each problem took.</p>
+            <ul class="aw-checklist">
+              <li>
+                <span class="aw-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <div><b>Side-by-side Answer Comparison:</b> Inspect your answer vs. the official key with full rationales.</div>
+              </li>
+              <li>
+                <span class="aw-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <div><b>Question-by-Question Pacing:</b> Spot time sinks across Module 1 and Module 2 with visual timing bars.</div>
+              </li>
+              <li>
+                <span class="aw-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <div><b>One-Click Mistake Redo:</b> Re-practice only the questions you missed or focus on your 3 weakest skills.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Steps Timeline + Visual -->
+      <section class="aw-section">
+        <div class="aw-steps-grid">
+          <div class="aw-steps-list">
+            <span class="aw-tagline">How It Works</span>
+            <h3>Get your dream SAT score in 3 clear steps</h3>
+
+            <div class="aw-step">
+              <div class="aw-step-node">1</div>
+              <div class="aw-step-body">
+                <h4>Step 1: Simulate Real Exam Day</h4>
+                <p>Choose a full-length adaptive mock test or launch December 19 Math Predictions A &amp; B under official timing.</p>
+              </div>
+            </div>
+
+            <div class="aw-step">
+              <div class="aw-step-node">2</div>
+              <div class="aw-step-body">
+                <h4>Step 2: Diagnose Your Gaps</h4>
+                <p>Open your score report to view exact timestamps, IRT ability estimates, and domain-by-domain accuracy.</p>
+              </div>
+            </div>
+
+            <div class="aw-step last">
+              <div class="aw-step-node">✓</div>
+              <div class="aw-step-body">
+                <h4>Step 3: Drill &amp; Master</h4>
+                <p>Target Band 6–7 questions in your weakest skills until your estimated score reaches your goal.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="aw-steps-media" style="padding: 24px;">
+            <svg viewBox="0 0 360 280" width="100%" role="img" aria-label="SAT Score Progression Chart">
+              <text x="16" y="24" font-size="13" font-weight="700" fill="#0f172a">Typical Score Progression</text>
+              <text x="16" y="42" font-size="11" fill="#64748b">Diagnostic Mock → Mistake Review → Targeted Practice</text>
+              <line x1="36" y1="75" x2="340" y2="75" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="36" y1="125" x2="340" y2="125" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="36" y1="175" x2="340" y2="175" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="36" y1="225" x2="340" y2="225" stroke="#e2e8f0" stroke-width="1"/>
+              <text x="28" y="79" font-size="10" text-anchor="end" fill="#64748b">1600</text>
+              <text x="28" y="129" font-size="10" text-anchor="end" fill="#64748b">1400</text>
+              <text x="28" y="179" font-size="10" text-anchor="end" fill="#64748b">1200</text>
+              <text x="28" y="229" font-size="10" text-anchor="end" fill="#64748b">1000</text>
+              <path d="M 56,190 L 145,152 L 235,112 L 320,86 L 320,225 L 56,225 Z" fill="#eff6ff"/>
+              <polyline points="56,190 145,152 235,112 320,86" fill="none" stroke="#0161ef" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="56" cy="190" r="5" fill="#ffffff" stroke="#0161ef" stroke-width="2.5"/>
+              <circle cx="145" cy="152" r="5" fill="#ffffff" stroke="#0161ef" stroke-width="2.5"/>
+              <circle cx="235" cy="112" r="5" fill="#ffffff" stroke="#0161ef" stroke-width="2.5"/>
+              <circle cx="320" cy="86" r="6" fill="#0161ef"/>
+              <text x="56" y="178" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">1140</text>
+              <text x="145" y="140" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">1290</text>
+              <text x="235" y="100" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">1450</text>
+              <text x="320" y="72" font-size="12" font-weight="800" text-anchor="middle" fill="#0161ef">1550</text>
+              <text x="56" y="248" font-size="10.5" text-anchor="middle" fill="#64748b">Mock 1</text>
+              <text x="145" y="248" font-size="10.5" text-anchor="middle" fill="#64748b">Week 2</text>
+              <text x="235" y="248" font-size="10.5" text-anchor="middle" fill="#64748b">Week 4</text>
+              <text x="320" y="248" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0161ef">Test Day</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Strip -->
+      <section class="aw-stats-band">
+        <div class="aw-stat-col"><b>${n(totalBank)}+</b><span>Official Questions</span></div>
+        <div class="aw-stat-col"><b>77</b><span>Dec 19 Math Predictions</span></div>
+        <div class="aw-stat-col"><b>400–1600</b><span>IRT Calibrated Scale</span></div>
+        <div class="aw-stat-col"><b>100%</b><span>Free &amp; Cloud Synced</span></div>
+      </section>
+
+      <!-- FAQs -->
+      <section class="aw-section">
+        <div class="aw-sec-head">
+          <span class="aw-tagline">FAQs</span>
+          <h3>Frequently Asked Questions</h3>
+        </div>
+        <div class="aw-faq-grid">
+          <div class="aw-faq-item">
+            <h4>How accurate are the IRT score estimates?</h4>
+            <p>Scores are estimated using 3-parameter Item Response Theory calibrated on official College Board Practice Tests 4–11, typically accurate within a few tens of points.</p>
+          </div>
+          <div class="aw-faq-item">
+            <h4>What is inside December 19 Predictions?</h4>
+            <p>Two full 44-question Math-only mock tests (Prediction A and Prediction B) built from 77 hard Module 2 prediction problems with Desmos and full explanations.</p>
+          </div>
+          <div class="aw-faq-item">
+            <h4>Can I pause a test and resume later?</h4>
+            <p>Yes. Your current question, selected answers, highlights, and remaining timer are automatically saved to your account so you can resume anytime.</p>
+          </div>
+          <div class="aw-faq-item">
+            <h4>Is my progress isolated to my account?</h4>
+            <p>Yes. Every student's tests, scores, and practice history are strictly isolated to their own signed-in account and synced across devices.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Call To Action -->
+      <section class="aw-cta-wrap">
+        <div class="aw-cta-card">
+          <h3>Ready to test your SAT score?</h3>
+          <p>Start a full adaptive Bluebook mock or try December 19 Math Predictions right now.</p>
+          <div class="aw-hero-actions" style="margin-top: 20px;">
+            <button class="aw-btn-primary" data-go="tests">Start Mock Test</button>
+            <button class="aw-btn-secondary" data-go="predictions">Try Predictions</button>
+          </div>
+        </div>
+      </section>
     </div>
   `;
 
