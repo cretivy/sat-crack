@@ -1,0 +1,1675 @@
+{
+  "id": "dec19-math-predictions",
+  "title": "December 19 Predictions (Math Only)",
+  "description": "Two full-length Math-only Digital SAT prediction mock exams (Prediction A & Prediction B) built from the 77-question December 19 set.",
+  "mocks": {
+    "a": {
+      "name": "December 19 Prediction A (Math Only)",
+      "modules": [
+        {
+          "sec": "math",
+          "kind": "m1",
+          "ids": [
+            "dec19-m-01",
+            "dec19-m-02",
+            "dec19-m-03",
+            "dec19-m-04",
+            "dec19-m-05",
+            "dec19-m-06",
+            "dec19-m-07",
+            "dec19-m-08",
+            "dec19-m-09",
+            "dec19-m-10",
+            "dec19-m-11",
+            "dec19-m-12",
+            "dec19-m-13",
+            "dec19-m-14",
+            "dec19-m-15",
+            "dec19-m-16",
+            "dec19-m-17",
+            "dec19-m-18",
+            "dec19-m-19",
+            "dec19-m-20",
+            "dec19-m-21",
+            "dec19-m-22"
+          ],
+          "pretest": [
+            "dec19-m-21",
+            "dec19-m-22"
+          ],
+          "extreme": []
+        },
+        {
+          "sec": "math",
+          "kind": "m2",
+          "ids": [
+            "dec19-m-23",
+            "dec19-m-24",
+            "dec19-m-25",
+            "dec19-m-26",
+            "dec19-m-27",
+            "dec19-m-28",
+            "dec19-m-29",
+            "dec19-m-30",
+            "dec19-m-31",
+            "dec19-m-32",
+            "dec19-m-33",
+            "dec19-m-34",
+            "dec19-m-35",
+            "dec19-m-36",
+            "dec19-m-37",
+            "dec19-m-38",
+            "dec19-m-39",
+            "dec19-m-40",
+            "dec19-m-41",
+            "dec19-m-42",
+            "dec19-m-43",
+            "dec19-m-44"
+          ],
+          "pretest": [
+            "dec19-m-43",
+            "dec19-m-44"
+          ],
+          "extreme": []
+        }
+      ]
+    },
+    "b": {
+      "name": "December 19 Prediction B (Math Only)",
+      "modules": [
+        {
+          "sec": "math",
+          "kind": "m1",
+          "ids": [
+            "dec19-m-45",
+            "dec19-m-46",
+            "dec19-m-47",
+            "dec19-m-48",
+            "dec19-m-49",
+            "dec19-m-50",
+            "dec19-m-51",
+            "dec19-m-52",
+            "dec19-m-53",
+            "dec19-m-54",
+            "dec19-m-55",
+            "dec19-m-56",
+            "dec19-m-57",
+            "dec19-m-58",
+            "dec19-m-59",
+            "dec19-m-60",
+            "dec19-m-61",
+            "dec19-m-62",
+            "dec19-m-63",
+            "dec19-m-64",
+            "dec19-m-65",
+            "dec19-m-66"
+          ],
+          "pretest": [
+            "dec19-m-65",
+            "dec19-m-66"
+          ],
+          "extreme": []
+        },
+        {
+          "sec": "math",
+          "kind": "m2",
+          "ids": [
+            "dec19-m-67",
+            "dec19-m-68",
+            "dec19-m-69",
+            "dec19-m-70",
+            "dec19-m-71",
+            "dec19-m-72",
+            "dec19-m-73",
+            "dec19-m-74",
+            "dec19-m-75",
+            "dec19-m-76",
+            "dec19-m-77",
+            "dec19-m-34",
+            "dec19-m-35",
+            "dec19-m-36",
+            "dec19-m-37",
+            "dec19-m-38",
+            "dec19-m-39",
+            "dec19-m-40",
+            "dec19-m-41",
+            "dec19-m-42",
+            "dec19-m-43",
+            "dec19-m-44"
+          ],
+          "pretest": [
+            "dec19-m-43",
+            "dec19-m-44"
+          ],
+          "extreme": []
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "dec19-m-01",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>An artist made 14 pieces of pottery using 48 pounds of clay. The pottery included only bowls and vases. Each bowl used 3 pounds of clay and each vase used 5 pounds of clay. How many vases did the artist make?</p>",
+      "choices": [
+        "3",
+        "6",
+        "8",
+        "11"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Let <i>b</i> be the number of bowls and <i>v</i> be the number of vases. Then <i>b</i> + <i>v</i> = 14 and 3<i>b</i> + 5<i>v</i> = 48. Substituting <i>b</i> = 14 − <i>v</i> gives 3(14 − <i>v</i>) + 5<i>v</i> = 48, so 42 + 2<i>v</i> = 48, and <i>v</i> = 3.</p>"
+    },
+    {
+      "id": "dec19-m-02",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\">2<i>x</i><sup>2</sup> + 18<i>x</i> + 2<i>y</i><sup>2</sup> + 16<i>y</i> = 11/2</p><p>The given equation defines a circle in the <i>xy</i>-plane. What is the radius of the circle?</p>",
+      "choices": [
+        "√22 / 2",
+        "√11",
+        "√39",
+        "√602 / 2"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Divide by 2: <i>x</i><sup>2</sup> + 9<i>x</i> + <i>y</i><sup>2</sup> + 8<i>y</i> = 11/4. Complete the square: (<i>x</i> + 4.5)<sup>2</sup> + (<i>y</i> + 4)<sup>2</sup> = 11/4 + 81/4 + 16 = 23 + 16 = 39. Thus, the radius is √39.</p>"
+    },
+    {
+      "id": "dec19-m-03",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: Models and scatterplots",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The equation <i>E</i>(<i>t</i>) = 3(1.7)<sup><i>t</i></sup> gives the estimated number of employees at a certain business, where <i>t</i> is the number of years since the business opened. Which of the following is the best interpretation of the number 3 in this context?</p>",
+      "choices": [
+        "The increase in the estimated number of employees each year",
+        "The estimated number of employees when the business opened",
+        "The percent increase in the estimated number of employees each year",
+        "The number of years the business has been open"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>When the business opened, <i>t</i> = 0, and <i>E</i>(0) = 3(1.7)<sup>0</sup> = 3. Therefore, 3 represents the estimated number of employees when the business opened.</p>"
+    },
+    {
+      "id": "dec19-m-04",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The table gives the distribution of flavor and type of topping for customer orders at an ice cream shop.</p><table><thead><tr><th>Flavor of ice cream</th><th>Sprinkles</th><th>No Sprinkles</th></tr></thead><tbody><tr><td>Chocolate</td><td>50</td><td>40</td></tr><tr><td>Vanilla</td><td>30</td><td>10</td></tr><tr><td>Twist</td><td>80</td><td>20</td></tr></tbody></table><p>If a customer order is selected at random, what is the probability of selecting an order with sprinkles, given the flavor of ice cream is vanilla?</p>",
+      "choices": [
+        "0.13",
+        "0.19",
+        "0.38",
+        "0.75"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>There are 30 + 10 = 40 total vanilla orders, and 30 of them have sprinkles. So the conditional probability is 30/40 = 0.75.</p>"
+    },
+    {
+      "id": "dec19-m-05",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>An artist made 12 pieces of pottery using 42 pounds of clay. The pottery included only bowls and vases. Each bowl used 2 pounds of clay and each vase used 4 pounds of clay. How many vases did the artist make?</p>",
+      "choices": [
+        "3",
+        "5",
+        "7",
+        "9"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Let <i>b</i> + <i>v</i> = 12 and 2<i>b</i> + 4<i>v</i> = 42. Substituting <i>b</i> = 12 − <i>v</i> gives 2(12 − <i>v</i>) + 4<i>v</i> = 42, so 24 + 2<i>v</i> = 42, and <i>v</i> = 9.</p>"
+    },
+    {
+      "id": "dec19-m-06",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<figure style=\"margin:12px 0;text-align:center;\"><svg viewBox=\"0 0 260 175\" width=\"250\" height=\"168\" role=\"img\" aria-label=\"Parallel lines AB and CD intersected by AD and BC at point E\" style=\"max-width:100%;height:auto;background:#fff;\"><line x1=\"20\" y1=\"45\" x2=\"235\" y2=\"45\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"20\" y1=\"140\" x2=\"235\" y2=\"140\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"65\" y1=\"15\" x2=\"185\" y2=\"162\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"190\" y1=\"15\" x2=\"60\" y2=\"162\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"72\" y=\"60\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">A</text><text x=\"165\" y=\"60\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">B</text><text x=\"64\" y=\"133\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">C</text><text x=\"174\" y=\"133\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">D</text><text x=\"111\" y=\"96\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">E</text><text x=\"164\" y=\"34\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">y°</text><text x=\"135\" y=\"88\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">x°</text><text x=\"148\" y=\"156\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">z°</text><text x=\"130\" y=\"172\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Note: Figure not drawn to scale.</text></svg></figure><p>In the figure, line <i>AB</i> is parallel to line <i>CD</i>, and line <i>AD</i> intersects line <i>BC</i> at point <i>E</i>. If <i>y</i> = 115 and <i>z</i> = 118, what is the value of <i>x</i>?</p>",
+      "choices": [
+        "53",
+        "62",
+        "127",
+        "143"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Since ∠<i>EDC</i> = 180° − 118° = 62° and <i>AB</i> ∥ <i>CD</i>, alternate interior angle ∠<i>EAB</i> = 62°. Also ∠<i>EBA</i> = 180° − 115° = 65°. Exterior angle <i>x</i>° = 62° + 65° = 127°.</p>"
+    },
+    {
+      "id": "dec19-m-07",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p>A researcher investigated two species of mites: a predator and its prey. At the start of a week, there was an equal number of the two species. At the end of the week, the number of prey had increased by 1900% of the number of prey at the start of the week, and the number of predators had increased by 460% of the number of predators at the start of the week. The number of predators at the end of the week was <i>p</i>% less than the number of prey at the end of the week. What is the value of <i>p</i>?</p>",
+      "choices": [],
+      "answer": [
+        "72"
+      ],
+      "rationale": "<p>Let the initial number of each species be 1. At the end of the week, prey = 1 + 19 = 20 and predators = 1 + 4.6 = 5.6. Percent less: (20 − 5.6)/20 × 100 = 14.4/20 × 100 = 72.</p>"
+    },
+    {
+      "id": "dec19-m-08",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\">−3<i>x</i><sup>2</sup> + <i>bx</i> − 48 = 0</p><p>In the given equation, <i>b</i> is a positive integer. The equation has no real solution. What is the largest possible value of <i>b</i>?</p>",
+      "choices": [],
+      "answer": [
+        "23"
+      ],
+      "rationale": "<p>For no real solutions, the discriminant must be negative: <i>b</i><sup>2</sup> − 4(−3)(−48) &lt; 0, so <i>b</i><sup>2</sup> &lt; 576, meaning <i>b</i> &lt; 24. The largest positive integer is 23.</p>"
+    },
+    {
+      "id": "dec19-m-09",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<figure style=\"margin:10px 0;text-align:center;\"><svg viewBox=\"0 0 270 210\" width=\"260\" height=\"200\" role=\"img\" aria-label=\"Graph of y=f(x) resistivity vs temperature\" style=\"max-width:100%;height:auto;background:#fff;\"><line x1=\"40\" y1=\"25\" x2=\"40\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"80\" y1=\"25\" x2=\"80\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"80\" y=\"190\" font-size=\"10\" text-anchor=\"middle\" fill=\"#334155\">200</text><line x1=\"120\" y1=\"25\" x2=\"120\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"120\" y=\"190\" font-size=\"10\" text-anchor=\"middle\" fill=\"#334155\">400</text><line x1=\"160\" y1=\"25\" x2=\"160\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"160\" y=\"190\" font-size=\"10\" text-anchor=\"middle\" fill=\"#334155\">600</text><line x1=\"200\" y1=\"25\" x2=\"200\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"200\" y=\"190\" font-size=\"10\" text-anchor=\"middle\" fill=\"#334155\">800</text><line x1=\"240\" y1=\"25\" x2=\"240\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"240\" y=\"190\" font-size=\"10\" text-anchor=\"middle\" fill=\"#334155\">1,000</text><line x1=\"40\" y1=\"175\" x2=\"245\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"40\" y1=\"145\" x2=\"245\" y2=\"145\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"34\" y=\"148\" font-size=\"10\" text-anchor=\"end\" fill=\"#334155\">20</text><line x1=\"40\" y1=\"115\" x2=\"245\" y2=\"115\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"34\" y=\"118\" font-size=\"10\" text-anchor=\"end\" fill=\"#334155\">40</text><line x1=\"40\" y1=\"85\" x2=\"245\" y2=\"85\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"34\" y=\"88\" font-size=\"10\" text-anchor=\"end\" fill=\"#334155\">60</text><line x1=\"40\" y1=\"55\" x2=\"245\" y2=\"55\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"34\" y=\"58\" font-size=\"10\" text-anchor=\"end\" fill=\"#334155\">80</text><line x1=\"40\" y1=\"25\" x2=\"245\" y2=\"25\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"34\" y=\"28\" font-size=\"10\" text-anchor=\"end\" fill=\"#334155\">100</text><line x1=\"40\" y1=\"180\" x2=\"40\" y2=\"15\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><line x1=\"35\" y1=\"175\" x2=\"255\" y2=\"175\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"38\" y=\"13\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\">y</text><text x=\"258\" y=\"178\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\">x</text><text x=\"32\" y=\"186\" font-size=\"10\" fill=\"#334155\">O</text><line x1=\"46\" y1=\"175\" x2=\"148\" y2=\"127\" stroke=\"#0050b3\" stroke-width=\"2.4\"/></svg></figure><p>The function <i>f</i> models the resistivity of copper, in nanoohm·meters, as a function of the temperature <i>x</i>, in kelvins, of the copper. The graph of <i>y</i> = <i>f</i>(<i>x</i>) is shown. The line passes through the points (100, 39/10), (200, 99/10), and (400, 219/10). According to the model, which of the following statements about the estimated resistivity of copper is true?</p>",
+      "choices": [
+        "It increases at a rate of 3/5 nanoohm·meters per 100 kelvins.",
+        "It increases at a rate of 6 nanoohm·meters per 100 kelvins.",
+        "At 100 kelvins, it is 10 nanoohm·meters.",
+        "From 200 kelvins to 400 kelvins, it decreases 12 nanoohm·meters."
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>The slope between (100, 3.9) and (200, 9.9) is (9.9 − 3.9)/(200 − 100) = 6/100, which means resistivity increases at a rate of 6 nanoohm·meters per 100 kelvins.</p>"
+    },
+    {
+      "id": "dec19-m-10",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Line <i>t</i> in the <i>xy</i>-plane has a slope of 1/9 and passes through the point (45, −8). Which equation defines line <i>t</i>?</p>",
+      "choices": [
+        "<i>y</i> = −13<i>x</i> + 1/9",
+        "<i>y</i> = <i>x</i>/9 − 13",
+        "<i>y</i> = <i>x</i>/9 − 8",
+        "<i>y</i> = 45<i>x</i> − 8"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Using point-slope form: <i>y</i> − (−8) = (1/9)(<i>x</i> − 45) → <i>y</i> + 8 = <i>x</i>/9 − 5 → <i>y</i> = <i>x</i>/9 − 13.</p>"
+    },
+    {
+      "id": "dec19-m-11",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>One gallon of paint will cover 280 square feet of a surface. A room has a total wall area of <i>w</i> square feet. Which equation represents the total amount of paint <i>P</i>, in gallons, needed to paint the walls of the room twice?</p>",
+      "choices": [
+        "<i>P</i> = 560<i>w</i>",
+        "<i>P</i> = 280<i>w</i>",
+        "<i>P</i> = <i>w</i>/140",
+        "<i>P</i> = <i>w</i>/280"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Painting the room twice requires covering 2<i>w</i> square feet. At 280 sq ft per gallon, <i>P</i> = 2<i>w</i>/280 = <i>w</i>/140.</p>"
+    },
+    {
+      "id": "dec19-m-12",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>If |12 − 2<i>x</i>| = 48, which of the following is a value of 6 − <i>x</i>?</p>",
+      "choices": [
+        "0",
+        "6",
+        "24",
+        "36"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Factor out 2: |2(6 − <i>x</i>)| = 48 → 2|6 − <i>x</i>| = 48 → |6 − <i>x</i>| = 24. So 6 − <i>x</i> can be 24 or −24.</p>"
+    },
+    {
+      "id": "dec19-m-13",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>One gallon of paint will cover 10 square feet of a surface. A room has a total wall area of <i>w</i> square feet. Which equation represents the total amount of paint <i>P</i>, in gallons, needed to paint the walls of the room twice?</p>",
+      "choices": [
+        "<i>P</i> = 20<i>w</i>",
+        "<i>P</i> = 10<i>w</i>",
+        "<i>P</i> = <i>w</i>/5",
+        "<i>P</i> = <i>w</i>/10"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Painting twice covers 2<i>w</i> square feet, so <i>P</i> = 2<i>w</i>/10 = <i>w</i>/5.</p>"
+    },
+    {
+      "id": "dec19-m-14",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<table><thead><tr><th><i>x</i></th><th><i>y</i></th></tr></thead><tbody><tr><td>−2/3</td><td>0</td></tr><tr><td>0</td><td>−48</td></tr><tr><td>4</td><td>0</td></tr></tbody></table><p>The table shows three values of <i>x</i> and their corresponding values of <i>y</i>. There is a quadratic relationship between <i>x</i> and <i>y</i>. An equation that represents this relationship can be written as <i>y</i> = 18<i>x</i><sup>2</sup> − <i>bx</i> − 48, where <i>b</i> is a constant. What is the value of <i>b</i>?</p>",
+      "choices": [],
+      "answer": [
+        "60"
+      ],
+      "rationale": "<p>The roots are <i>x</i> = −2/3 and <i>x</i> = 4. The sum of roots is 4 − 2/3 = 10/3, which equals <i>b</i>/18. Thus <i>b</i> = 18 × 10/3 = 60.</p>"
+    },
+    {
+      "id": "dec19-m-15",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Line <i>p</i> in the <i>xy</i>-plane contains the points (11, 0) and (11, 11). Which equation defines line <i>p</i>?</p>",
+      "choices": [
+        "<i>x</i> = 0",
+        "<i>x</i> = 11",
+        "<i>y</i> = 0",
+        "<i>y</i> = 11"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Both points have an <i>x</i>-coordinate of 11, so the vertical line is defined by <i>x</i> = 11.</p>"
+    },
+    {
+      "id": "dec19-m-16",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<figure style=\"margin:10px 0;text-align:center;\"><svg viewBox=\"0 0 240 220\" width=\"230\" height=\"210\" role=\"img\" aria-label=\"Line passing through (0,-4) and (2,0)\" style=\"max-width:100%;height:auto;background:#fff;\"><line x1=\"30\" y1=\"20\" x2=\"30\" y2=\"200\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"30\" y1=\"200\" x2=\"210\" y2=\"200\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"30\" y=\"123\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-5</text><text x=\"115\" y=\"203\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">-5</text><line x1=\"48\" y1=\"20\" x2=\"48\" y2=\"200\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"30\" y1=\"182\" x2=\"210\" y2=\"182\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"48\" y=\"123\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-4</text><text x=\"115\" y=\"185\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">-4</text><line x1=\"66\" y1=\"20\" x2=\"66\" y2=\"200\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"30\" y1=\"164\" x2=\"210\" y2=\"164\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"66\" y=\"123\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-3</text><text x=\"115\" y=\"167\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">-3</text><line x1=\"84\" y1=\"20\" x2=\"84\" y2=\"200\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"30\" y1=\"146\" x2=\"210\" y2=\"146\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"84\" y=\"123\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-2</text><text x=\"115\" y=\"149\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">-2</text><line x1=\"102\" y1=\"20\" x2=\"102\" y2=\"200\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"30\" y1=\"128\" x2=\"210\" y2=\"128\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"102\" y=\"123\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-1</text><text x=\"115\" y=\"131\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">-1</text><line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"200\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"30\" y1=\"110\" x2=\"210\" y2=\"110\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"138\" y1=\"20\" x2=\"138\" y2=\"200\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"30\" y1=\"92\" x2=\"210\" y2=\"92\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"138\" y=\"123\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">1</text><text x=\"115\" y=\"95\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">1</text><line x1=\"156\" y1=\"20\" x2=\"156\" y2=\"200\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"30\" y1=\"74\" x2=\"210\" y2=\"74\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"156\" y=\"123\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">2</text><text x=\"115\" y=\"77\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">2</text><line x1=\"174\" y1=\"20\" x2=\"174\" y2=\"200\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"30\" y1=\"56\" x2=\"210\" y2=\"56\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"174\" y=\"123\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">3</text><text x=\"115\" y=\"59\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">3</text><line x1=\"192\" y1=\"20\" x2=\"192\" y2=\"200\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"30\" y1=\"38\" x2=\"210\" y2=\"38\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"192\" y=\"123\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">4</text><text x=\"115\" y=\"41\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">4</text><line x1=\"210\" y1=\"20\" x2=\"210\" y2=\"200\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"30\" y1=\"20\" x2=\"210\" y2=\"20\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"210\" y=\"123\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">5</text><text x=\"115\" y=\"23\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">5</text><line x1=\"120\" y1=\"205\" x2=\"120\" y2=\"14\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><line x1=\"25\" y1=\"110\" x2=\"218\" y2=\"110\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"118\" y=\"11\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\">y</text><text x=\"222\" y=\"113\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\">x</text><line x1=\"111\" y1=\"200\" x2=\"201\" y2=\"20\" stroke=\"#0050b3\" stroke-width=\"2.4\"/><circle cx=\"120\" cy=\"182\" r=\"3.5\" fill=\"#0050b3\"/><circle cx=\"156\" cy=\"110\" r=\"3.5\" fill=\"#0050b3\"/></svg></figure><p>The line shown passes through (0, −4) and (2, 0), and can be represented by the equation <i>ax</i> + <i>by</i> = 32, where <i>a</i> and <i>b</i> are constants. Which of the following is true about <i>a</i> and <i>b</i>?</p>",
+      "choices": [
+        "<i>a</i> &lt; 0 and <i>b</i> &lt; 0",
+        "<i>a</i> &lt; 0 and <i>b</i> &gt; 0",
+        "<i>a</i> &gt; 0 and <i>b</i> &lt; 0",
+        "<i>a</i> &gt; 0 and <i>b</i> &gt; 0"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Substituting (2, 0) gives 2<i>a</i> = 32 → <i>a</i> = 16 &gt; 0. Substituting (0, −4) gives −4<i>b</i> = 32 → <i>b</i> = −8 &lt; 0.</p>"
+    },
+    {
+      "id": "dec19-m-17",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<table><thead><tr><th><i>x</i></th><th><i>y</i></th></tr></thead><tbody><tr><td>−4/3</td><td>0</td></tr><tr><td>0</td><td>−128</td></tr><tr><td>4</td><td>0</td></tr></tbody></table><p>The table shows three values of <i>x</i> and their corresponding values of <i>y</i>. There is a quadratic relationship between <i>x</i> and <i>y</i>. An equation that represents this relationship can be written as <i>y</i> = 24<i>x</i><sup>2</sup> − <i>bx</i> − 128, where <i>b</i> is a constant. What is the value of <i>b</i>?</p>",
+      "choices": [],
+      "answer": [
+        "64"
+      ],
+      "rationale": "<p>The sum of the roots is 4 − 4/3 = 8/3 = <i>b</i>/24, so <i>b</i> = 24 × 8/3 = 64.</p>"
+    },
+    {
+      "id": "dec19-m-18",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The area of a rectangular region is increasing at a rate of 330 square feet per hour. Which of the following is closest to this rate in <u>square meters per minute</u>? (Use 1 meter = 3.28 feet.)</p>",
+      "choices": [
+        "0.51",
+        "1.68",
+        "18.04",
+        "30.67"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>330 ft²/hr ÷ 60 min/hr = 5.5 ft²/min. Divide by (3.28)² ≈ 10.7584: 5.5 / 10.7584 ≈ 0.51 m²/min.</p>"
+    },
+    {
+      "id": "dec19-m-19",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: Models and scatterplots",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<figure style=\"margin:10px 0;text-align:center;\"><svg viewBox=\"0 0 260 220\" width=\"250\" height=\"210\" role=\"img\" aria-label=\"Scatterplot of 9 points with quadratic model\" style=\"max-width:100%;height:auto;background:#fff;\"><line x1=\"42\" y1=\"20\" x2=\"42\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"42\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-8</text><line x1=\"64\" y1=\"20\" x2=\"64\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"64\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-6</text><line x1=\"86\" y1=\"20\" x2=\"86\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"86\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-4</text><line x1=\"108\" y1=\"20\" x2=\"108\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"108\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-2</text><line x1=\"130\" y1=\"20\" x2=\"130\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"152\" y1=\"20\" x2=\"152\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"152\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">2</text><line x1=\"174\" y1=\"20\" x2=\"174\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"174\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">4</text><line x1=\"196\" y1=\"20\" x2=\"196\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"196\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">6</text><line x1=\"218\" y1=\"20\" x2=\"218\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"218\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">8</text><line x1=\"36\" y1=\"195\" x2=\"224\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"36\" y1=\"171\" x2=\"224\" y2=\"171\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"174\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">2</text><line x1=\"36\" y1=\"147\" x2=\"224\" y2=\"147\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"150\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">4</text><line x1=\"36\" y1=\"123\" x2=\"224\" y2=\"123\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"126\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">6</text><line x1=\"36\" y1=\"99\" x2=\"224\" y2=\"99\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"102\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">8</text><line x1=\"36\" y1=\"75\" x2=\"224\" y2=\"75\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"78\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">10</text><line x1=\"36\" y1=\"51\" x2=\"224\" y2=\"51\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"54\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">12</text><line x1=\"36\" y1=\"27\" x2=\"224\" y2=\"27\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"30\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">14</text><line x1=\"130\" y1=\"200\" x2=\"130\" y2=\"14\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><line x1=\"34\" y1=\"195\" x2=\"232\" y2=\"195\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"130\" y=\"11\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\" text-anchor=\"middle\">y</text><text x=\"236\" y=\"198\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\">x</text><circle cx=\"64.0\" cy=\"95.4\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"86.0\" cy=\"105.0\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"97.0\" cy=\"115.8\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"119.0\" cy=\"129.0\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"130.0\" cy=\"51.0\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"141.0\" cy=\"132.6\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"152.0\" cy=\"129.0\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"168.5\" cy=\"113.4\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"196.0\" cy=\"99.0\" r=\"3.2\" fill=\"#0f172a\"/><path d=\"M 42,99 Q 130,130 218,95\" fill=\"none\" stroke=\"#0050b3\" stroke-width=\"2\"/></svg></figure><p>The scatterplot shows the relationship between <i>x</i> and <i>y</i> for the 9 data points in data set A. A quadratic model for data set A can be written as <i>y</i> = 0.04<i>x</i><sup>2</sup> − 0.07<i>x</i> + 6.52. The data point at <i>x</i> = 0 was found to be the result of a recording error and was removed from data set A to create data set B, consisting of the remaining 8 data points. A quadratic model for data set B can be written as <i>y</i> = <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i>. Which of the following statements must be true?</p><p>I. <i>a</i> &gt; 0.04<br>II. <i>c</i> &lt; 6.52</p>",
+      "choices": [
+        "I only",
+        "II only",
+        "I and II",
+        "Neither I nor II"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Removing the high outlier at (0, 12) lowers the <i>y</i>-intercept <i>c</i> (so <i>c</i> &lt; 6.52) and increases the upward curvature of the fitted parabola (so <i>a</i> &gt; 0.04).</p>"
+    },
+    {
+      "id": "dec19-m-20",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Which expression is NOT a factor of 1,120<i>x</i><sup>4</sup> − 43,750?</p>",
+      "choices": [
+        "4<i>x</i><sup>2</sup> + 25",
+        "2<i>x</i><sup>2</sup> − 5",
+        "2<i>x</i> + 5",
+        "70"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Factor out 70: 70(16<i>x</i><sup>4</sup> − 625) = 70(4<i>x</i><sup>2</sup> + 25)(4<i>x</i><sup>2</sup> − 25) = 70(4<i>x</i><sup>2</sup> + 25)(2<i>x</i> − 5)(2<i>x</i> + 5). Thus 2<i>x</i><sup>2</sup> − 5 is not a factor.</p>"
+    },
+    {
+      "id": "dec19-m-21",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\">2<i>x</i><sup>2</sup> + 14<i>x</i> + 2<i>y</i><sup>2</sup> + 20<i>y</i> = 15/2</p><p>The given equation defines a circle in the <i>xy</i>-plane. What is the radius of the circle?</p>",
+      "choices": [
+        "√30 / 2",
+        "√15",
+        "√41",
+        "√626 / 2"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Divide by 2: <i>x</i><sup>2</sup> + 7<i>x</i> + <i>y</i><sup>2</sup> + 10<i>y</i> = 15/4. Completing the square gives (<i>x</i> + 3.5)<sup>2</sup> + (<i>y</i> + 5)<sup>2</sup> = 15/4 + 49/4 + 25 = 16 + 25 = 41. Radius is √41.</p>"
+    },
+    {
+      "id": "dec19-m-22",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: Models and scatterplots",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The equation <i>E</i>(<i>t</i>) = 5(1.2)<sup><i>t</i></sup> gives the estimated number of employees at a certain business, where <i>t</i> is the number of years since the business opened. Which of the following is the best interpretation of the number 5 in this context?</p>",
+      "choices": [
+        "The increase in the estimated number of employees each year",
+        "The estimated number of employees when the business opened",
+        "The percent increase in the estimated number of employees each year",
+        "The number of years the business has been open"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>At <i>t</i> = 0 (when the business opened), <i>E</i>(0) = 5(1.2)<sup>0</sup> = 5.</p>"
+    },
+    {
+      "id": "dec19-m-23",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Line <i>t</i> in the <i>xy</i>-plane has a slope of 1/7 and passes through the point (35, −8). Which equation defines line <i>t</i>?</p>",
+      "choices": [
+        "<i>y</i> = −13<i>x</i> + 1/7",
+        "<i>y</i> = <i>x</i>/7 − 13",
+        "<i>y</i> = <i>x</i>/7 − 8",
+        "<i>y</i> = 35<i>x</i> − 8"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p><i>y</i> + 8 = (1/7)(<i>x</i> − 35) = <i>x</i>/7 − 5 → <i>y</i> = <i>x</i>/7 − 13.</p>"
+    },
+    {
+      "id": "dec19-m-24",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<figure style=\"margin:12px 0;text-align:center;\"><svg viewBox=\"0 0 220 155\" width=\"210\" height=\"148\" role=\"img\" aria-label=\"Right triangle\" style=\"max-width:100%;height:auto;background:#fff;\"><polygon points=\"45,20 45,120 175,120\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/><polyline points=\"45,108 57,108 57,120\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"30\" y=\"75\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">9</text><text x=\"110\" y=\"136\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><text x=\"110\" y=\"151\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Note: Figure not drawn to scale.</text></svg></figure><p>A right triangle has the dimensions shown, in centimeters (cm). What is the area of this triangle, in cm<sup>2</sup>?</p>",
+      "choices": [],
+      "answer": [
+        "18"
+      ],
+      "rationale": "<p>Area = (1/2) × base × height = (1/2) × 4 × 9 = 18 cm<sup>2</sup>.</p>"
+    },
+    {
+      "id": "dec19-m-25",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\"><i>y</i> = 3<i>x</i><sup>2</sup> + 28<br><i>y</i> = <i>px</i> + 25</p><p>In the given system of equations, <i>p</i> is a positive constant. The graphs of the equations in the given system intersect at exactly one point, (<i>x</i>, <i>y</i>), in the <i>xy</i>-plane. What is the value of <i>x</i>?</p>",
+      "choices": [
+        "1",
+        "6",
+        "31",
+        "53"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Set equal: 3<i>x</i><sup>2</sup> − <i>px</i> + 3 = 0. For one intersection, discriminant (−<i>p</i>)<sup>2</sup> − 4(3)(3) = 0 → <i>p</i> = 6. Then 3(<i>x</i> − 1)<sup>2</sup> = 0 → <i>x</i> = 1.</p>"
+    },
+    {
+      "id": "dec19-m-26",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\">−3<i>x</i> + 24<i>px</i> = 96</p><p>In the given equation, <i>p</i> is a constant. The equation has no solution. What is the value of <i>p</i>?</p>",
+      "choices": [
+        "0",
+        "1/8",
+        "4/3",
+        "4"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Factor <i>x</i>: (−3 + 24<i>p</i>)<i>x</i> = 96. For no solution, the coefficient of <i>x</i> must be 0: −3 + 24<i>p</i> = 0 → <i>p</i> = 1/8.</p>"
+    },
+    {
+      "id": "dec19-m-27",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The area of a rectangular region is increasing at a rate of 210 square feet per hour. Which of the following is closest to this rate in <u>square meters per minute</u>? (Use 1 meter = 3.28 feet.)</p>",
+      "choices": [
+        "0.33",
+        "1.07",
+        "11.48",
+        "19.52"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>210 / (60 × 3.28<sup>2</sup>) = 3.5 / 10.7584 ≈ 0.33 m²/min.</p>"
+    },
+    {
+      "id": "dec19-m-28",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\"><i>f</i>(<i>x</i>) = (2<i>x</i> − 15)(2<i>x</i> + 7)</p><p>What is the minimum value of the given function?</p>",
+      "choices": [
+        "−121",
+        "−7/2",
+        "2",
+        "8"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Roots are <i>x</i> = 7.5 and <i>x</i> = −3.5. Their midpoint is <i>x</i> = 2. Minimum value is <i>f</i>(2) = (4 − 15)(4 + 7) = (−11)(11) = −121.</p>"
+    },
+    {
+      "id": "dec19-m-29",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: Models and scatterplots",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<figure style=\"margin:10px 0;text-align:center;\"><svg viewBox=\"0 0 260 220\" width=\"250\" height=\"210\" role=\"img\" aria-label=\"Scatterplot of 9 points with quadratic model\" style=\"max-width:100%;height:auto;background:#fff;\"><line x1=\"42\" y1=\"20\" x2=\"42\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"42\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-8</text><line x1=\"64\" y1=\"20\" x2=\"64\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"64\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-6</text><line x1=\"86\" y1=\"20\" x2=\"86\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"86\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-4</text><line x1=\"108\" y1=\"20\" x2=\"108\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"108\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-2</text><line x1=\"130\" y1=\"20\" x2=\"130\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"152\" y1=\"20\" x2=\"152\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"152\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">2</text><line x1=\"174\" y1=\"20\" x2=\"174\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"174\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">4</text><line x1=\"196\" y1=\"20\" x2=\"196\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"196\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">6</text><line x1=\"218\" y1=\"20\" x2=\"218\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"218\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">8</text><line x1=\"36\" y1=\"195\" x2=\"224\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"36\" y1=\"171\" x2=\"224\" y2=\"171\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"174\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">2</text><line x1=\"36\" y1=\"147\" x2=\"224\" y2=\"147\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"150\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">4</text><line x1=\"36\" y1=\"123\" x2=\"224\" y2=\"123\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"126\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">6</text><line x1=\"36\" y1=\"99\" x2=\"224\" y2=\"99\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"102\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">8</text><line x1=\"36\" y1=\"75\" x2=\"224\" y2=\"75\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"78\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">10</text><line x1=\"36\" y1=\"51\" x2=\"224\" y2=\"51\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"54\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">12</text><line x1=\"36\" y1=\"27\" x2=\"224\" y2=\"27\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"30\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">14</text><line x1=\"130\" y1=\"200\" x2=\"130\" y2=\"14\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><line x1=\"34\" y1=\"195\" x2=\"232\" y2=\"195\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"130\" y=\"11\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\" text-anchor=\"middle\">y</text><text x=\"236\" y=\"198\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\">x</text><circle cx=\"64.0\" cy=\"95.4\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"86.0\" cy=\"105.0\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"97.0\" cy=\"115.8\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"119.0\" cy=\"129.0\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"130.0\" cy=\"51.0\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"141.0\" cy=\"132.6\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"152.0\" cy=\"129.0\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"168.5\" cy=\"113.4\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"196.0\" cy=\"99.0\" r=\"3.2\" fill=\"#0f172a\"/><path d=\"M 42,99 Q 130,130 218,95\" fill=\"none\" stroke=\"#0050b3\" stroke-width=\"2\"/></svg></figure><p>The scatterplot shows the relationship between <i>x</i> and <i>y</i> for the 9 data points in data set A. A quadratic model for data set A can be written as <i>y</i> = 0.04<i>x</i><sup>2</sup> − 0.07<i>x</i> + 6.59. The data point at <i>x</i> = 0 was found to be the result of a recording error and was removed to create data set B (8 points), modeled by <i>y</i> = <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i>. Which of the following statements must be true?</p><p>I. <i>a</i> &gt; 0.04<br>II. <i>c</i> &lt; 6.59</p>",
+      "choices": [
+        "I only",
+        "II only",
+        "I and II",
+        "Neither I nor II"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Removing the high outlier at (0, 12) shifts the <i>y</i>-intercept down (<i>c</i> &lt; 6.59) and increases the upward concavity (<i>a</i> &gt; 0.04).</p>"
+    },
+    {
+      "id": "dec19-m-30",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>An artist made 15 pieces of pottery using 48 pounds of clay. The pottery included only bowls and vases. Each bowl used 2 pounds of clay and each vase used 4 pounds of clay. How many vases did the artist make?</p>",
+      "choices": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p><i>b</i> + <i>v</i> = 15 and 2<i>b</i> + 4<i>v</i> = 48. Substituting <i>b</i> = 15 − <i>v</i> gives 30 + 2<i>v</i> = 48 → <i>v</i> = 9.</p>"
+    },
+    {
+      "id": "dec19-m-31",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The area of a rectangular region is increasing at a rate of 220 square feet per hour. Which of the following is closest to this rate in <u>square meters per minute</u>? (Use 1 meter = 3.28 feet.)</p>",
+      "choices": [
+        "0.34",
+        "1.12",
+        "12.03",
+        "20.45"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>220 / (60 × 3.28<sup>2</sup>) ≈ 0.34 m²/min.</p>"
+    },
+    {
+      "id": "dec19-m-32",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<table><thead><tr><th><i>x</i></th><th><i>y</i></th></tr></thead><tbody><tr><td>−4/3</td><td>0</td></tr><tr><td>0</td><td>−224</td></tr><tr><td>7</td><td>0</td></tr></tbody></table><p>The table shows three values of <i>x</i> and their corresponding values of <i>y</i>. There is a quadratic relationship between <i>x</i> and <i>y</i>. An equation that represents this relationship can be written as <i>y</i> = 24<i>x</i><sup>2</sup> − <i>bx</i> − 224, where <i>b</i> is a constant. What is the value of <i>b</i>?</p>",
+      "choices": [],
+      "answer": [
+        "136"
+      ],
+      "rationale": "<p>Sum of roots is 7 − 4/3 = 17/3 = <i>b</i>/24, so <i>b</i> = 24 × 17/3 = 136.</p>"
+    },
+    {
+      "id": "dec19-m-33",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\"><i>f</i>(<i>x</i>) = (2<i>x</i> − 7)(2<i>x</i> + 5)</p><p>What is the minimum value of the given function?</p>",
+      "choices": [
+        "−36",
+        "−5/2",
+        "1/2",
+        "2"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Roots are <i>x</i> = 3.5 and <i>x</i> = −2.5; midpoint is <i>x</i> = 0.5. Minimum value is <i>f</i>(0.5) = (1 − 7)(1 + 5) = −36.</p>"
+    },
+    {
+      "id": "dec19-m-34",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\">2<i>x</i><sup>2</sup> + 18<i>x</i> + 2<i>y</i><sup>2</sup> + 12<i>y</i> = 15/2</p><p>The given equation defines a circle in the <i>xy</i>-plane. What is the radius of the circle?</p>",
+      "choices": [
+        "√30 / 2",
+        "√15",
+        "√33",
+        "√498 / 2"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Divide by 2: <i>x</i><sup>2</sup> + 9<i>x</i> + <i>y</i><sup>2</sup> + 6<i>y</i> = 15/4. Completing the square: (<i>x</i> + 4.5)<sup>2</sup> + (<i>y</i> + 3)<sup>2</sup> = 15/4 + 81/4 + 9 = 24 + 9 = 33. Radius = √33.</p>"
+    },
+    {
+      "id": "dec19-m-35",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<figure style=\"margin:12px 0;text-align:center;\"><svg viewBox=\"0 0 220 155\" width=\"210\" height=\"148\" role=\"img\" aria-label=\"Right triangle\" style=\"max-width:100%;height:auto;background:#fff;\"><polygon points=\"45,20 45,120 175,120\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/><polyline points=\"45,108 57,108 57,120\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"30\" y=\"75\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><text x=\"110\" y=\"136\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><text x=\"110\" y=\"151\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Note: Figure not drawn to scale.</text></svg></figure><p>A right triangle has the dimensions shown, in centimeters (cm). What is the area of this triangle, in cm<sup>2</sup>?</p>",
+      "choices": [],
+      "answer": [
+        "12"
+      ],
+      "rationale": "<p>Area = (1/2) × 4 × 6 = 12 cm<sup>2</sup>.</p>"
+    },
+    {
+      "id": "dec19-m-36",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<figure style=\"margin:10px 0;text-align:center;\"><svg viewBox=\"0 0 270 210\" width=\"260\" height=\"200\" role=\"img\" aria-label=\"Graph of y=f(x) resistivity vs temperature\" style=\"max-width:100%;height:auto;background:#fff;\"><line x1=\"40\" y1=\"25\" x2=\"40\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"80\" y1=\"25\" x2=\"80\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"80\" y=\"190\" font-size=\"10\" text-anchor=\"middle\" fill=\"#334155\">200</text><line x1=\"120\" y1=\"25\" x2=\"120\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"120\" y=\"190\" font-size=\"10\" text-anchor=\"middle\" fill=\"#334155\">400</text><line x1=\"160\" y1=\"25\" x2=\"160\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"160\" y=\"190\" font-size=\"10\" text-anchor=\"middle\" fill=\"#334155\">600</text><line x1=\"200\" y1=\"25\" x2=\"200\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"200\" y=\"190\" font-size=\"10\" text-anchor=\"middle\" fill=\"#334155\">800</text><line x1=\"240\" y1=\"25\" x2=\"240\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"240\" y=\"190\" font-size=\"10\" text-anchor=\"middle\" fill=\"#334155\">1,000</text><line x1=\"40\" y1=\"175\" x2=\"245\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"40\" y1=\"145\" x2=\"245\" y2=\"145\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"34\" y=\"148\" font-size=\"10\" text-anchor=\"end\" fill=\"#334155\">20</text><line x1=\"40\" y1=\"115\" x2=\"245\" y2=\"115\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"34\" y=\"118\" font-size=\"10\" text-anchor=\"end\" fill=\"#334155\">40</text><line x1=\"40\" y1=\"85\" x2=\"245\" y2=\"85\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"34\" y=\"88\" font-size=\"10\" text-anchor=\"end\" fill=\"#334155\">60</text><line x1=\"40\" y1=\"55\" x2=\"245\" y2=\"55\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"34\" y=\"58\" font-size=\"10\" text-anchor=\"end\" fill=\"#334155\">80</text><line x1=\"40\" y1=\"25\" x2=\"245\" y2=\"25\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"34\" y=\"28\" font-size=\"10\" text-anchor=\"end\" fill=\"#334155\">100</text><line x1=\"40\" y1=\"180\" x2=\"40\" y2=\"15\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><line x1=\"35\" y1=\"175\" x2=\"255\" y2=\"175\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"38\" y=\"13\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\">y</text><text x=\"258\" y=\"178\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\">x</text><text x=\"32\" y=\"186\" font-size=\"10\" fill=\"#334155\">O</text><line x1=\"46\" y1=\"175\" x2=\"148\" y2=\"127\" stroke=\"#0050b3\" stroke-width=\"2.4\"/></svg></figure><p>The function <i>f</i> models the resistivity of copper, in nanoohm·meters, as a function of the temperature <i>x</i>, in kelvins. The line passes through (200, 39/4), (300, 63/4), and (500, 111/4). According to the model, which of the following statements about the estimated resistivity of copper is true?</p>",
+      "choices": [
+        "It increases at a rate of 3/5 nanoohm·meters per 100 kelvins.",
+        "It increases at a rate of 6 nanoohm·meters per 100 kelvins.",
+        "At 300 kelvins, it is 30 nanoohm·meters.",
+        "From 200 kelvins to 500 kelvins, it decreases 18 nanoohm·meters."
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>From <i>x</i> = 200 to <i>x</i> = 300, <i>y</i> increases from 39/4 = 9.75 to 63/4 = 15.75, which is 6 nanoohm·meters per 100 kelvins.</p>"
+    },
+    {
+      "id": "dec19-m-37",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The function <i>f</i> is a quadratic function. In the <i>xy</i>-plane, the graph of <i>y</i> = <i>f</i>(<i>x</i>) has a vertex at (1, <i>k</i>) and passes through the points (2, 52) and (−1, 181). What is the value of <i>f</i>(−2) − <i>f</i>(0)?</p>",
+      "choices": [
+        "138",
+        "224",
+        "344",
+        "396"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Let <i>f</i>(<i>x</i>) = <i>a</i>(<i>x</i> − 1)<sup>2</sup> + <i>k</i>. Using (2, 52) and (−1, 181): <i>a</i> + <i>k</i> = 52 and 4<i>a</i> + <i>k</i> = 181, so 3<i>a</i> = 129 and <i>a</i> = 43. Thus <i>f</i>(−2) − <i>f</i>(0) = 43(9 − 1) = 344.</p>"
+    },
+    {
+      "id": "dec19-m-38",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>What is the <i>x</i>-intercept of the graph of <i>y</i> = (28 − <i>x</i>)/(<i>ax</i> + <i>b</i>) in the <i>xy</i>-plane, where <i>a</i> and <i>b</i> are positive constants?</p>",
+      "choices": [
+        "(−<i>b</i>/<i>a</i>, 0)",
+        "(0, 28/<i>b</i>)",
+        "(0, −28)",
+        "(28, 0)"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>At the <i>x</i>-intercept, <i>y</i> = 0, so the numerator 28 − <i>x</i> = 0, giving <i>x</i> = 28. Thus the <i>x</i>-intercept is (28, 0).</p>"
+    },
+    {
+      "id": "dec19-m-39",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>What is the <i>x</i>-intercept of the graph of <i>y</i> = (28 − <i>x</i>)/(<i>ax</i> + <i>b</i>) in the <i>xy</i>-plane, where <i>a</i> and <i>b</i> are positive constants (<i>a</i> ≠ <i>b</i>)?</p>",
+      "choices": [
+        "(−<i>b</i>/<i>a</i>, 0)",
+        "(0, 28/<i>b</i>)",
+        "(0, −28)",
+        "(28, 0)"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Setting <i>y</i> = 0 requires 28 − <i>x</i> = 0, so <i>x</i> = 28 and the <i>x</i>-intercept is (28, 0).</p>"
+    },
+    {
+      "id": "dec19-m-40",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: Models and scatterplots",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<figure style=\"margin:10px 0;text-align:center;\"><svg viewBox=\"0 0 250 200\" width=\"240\" height=\"192\" role=\"img\" aria-label=\"Parabola modeling boiling point vs molecular weight\" style=\"max-width:100%;height:auto;background:#fff;\"><line x1=\"45\" y1=\"15\" x2=\"45\" y2=\"185\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><line x1=\"40\" y1=\"120\" x2=\"235\" y2=\"120\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"45\" y=\"11\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\" text-anchor=\"middle\">y</text><text x=\"239\" y=\"123\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\">x</text><path d=\"M 52,165 Q 150,20 225,35\" fill=\"none\" stroke=\"#0050b3\" stroke-width=\"2.3\"/><circle cx=\"155\" cy=\"54\" r=\"3.5\" fill=\"#0050b3\"/><text x=\"155\" y=\"46\" font-size=\"10\" fill=\"#0f172a\" text-anchor=\"middle\">(169.39, 219.86)</text></svg></figure><p>The graph shows the estimated boiling point <i>y</i>, in degrees Celsius, of a straight-chain alkane with molecular weight of <i>x</i> grams per mole, where 1 ≤ <i>x</i> ≤ 280. Which statement is the best interpretation of the point (169.39, 219.86)?</p>",
+      "choices": [
+        "A straight-chain alkane with a molecular weight of 219.86 grams per mole has an estimated boiling point of 169.39 degrees Celsius.",
+        "A straight-chain alkane with a molecular weight of 169.39 grams per mole has an estimated boiling point of 219.86 degrees Celsius.",
+        "The minimum estimated boiling point corresponds to an alkane with molecular weight 169.39 grams per mole and boiling point 219.86 degrees Celsius.",
+        "The maximum estimated boiling point corresponds to an alkane with molecular weight 169.39 grams per mole and boiling point 219.86 degrees Celsius."
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Here <i>x</i> = 169.39 represents molecular weight (g/mol) and <i>y</i> = 219.86 represents estimated boiling point (°C).</p>"
+    },
+    {
+      "id": "dec19-m-41",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: Distributions and measures of center and spread",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>A zoologist recorded the number of eggs in each of 45 nests and created a frequency table for the data set. Which of the following frequency tables represents the data set with the smallest standard deviation?</p>",
+      "choices": [
+        "8: 15, 9: 10, 10: 5, 11: 10, 12: 5",
+        "8: 9, 9: 9, 10: 9, 11: 9, 12: 9",
+        "8: 2, 9: 10, 10: 21, 11: 10, 12: 2",
+        "8: 0, 9: 5, 10: 35, 11: 5, 12: 0"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Standard deviation is smallest when values are most tightly clustered around the mean (10). Choice D has 35 out of 45 values equal to 10.</p>"
+    },
+    {
+      "id": "dec19-m-42",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<figure style=\"margin:12px 0;text-align:center;\"><svg viewBox=\"0 0 220 155\" width=\"210\" height=\"148\" role=\"img\" aria-label=\"Right triangle\" style=\"max-width:100%;height:auto;background:#fff;\"><polygon points=\"45,20 45,120 175,120\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/><polyline points=\"45,108 57,108 57,120\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"30\" y=\"75\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><text x=\"110\" y=\"136\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><text x=\"110\" y=\"151\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Note: Figure not drawn to scale.</text></svg></figure><p>A right triangle has the dimensions shown, in centimeters (cm). What is the area of this triangle, in cm<sup>2</sup>?</p>",
+      "choices": [],
+      "answer": [
+        "12"
+      ],
+      "rationale": "<p>Area = (1/2) × 6 × 4 = 12 cm<sup>2</sup>.</p>"
+    },
+    {
+      "id": "dec19-m-43",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Which expression is equivalent to 1/(9<i>y</i><sup>8</sup>), where <i>y</i> &gt; 1?</p>",
+      "choices": [
+        "9<i>y</i><sup>−8</sup>",
+        "(9<i>y</i>)<sup>−8</sup>",
+        "9/<i>y</i><sup>−8</sup>",
+        "<i>y</i><sup>−8</sup>/9"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Since 1/<i>y</i><sup>8</sup> = <i>y</i><sup>−8</sup>, we have 1/(9<i>y</i><sup>8</sup>) = <i>y</i><sup>−8</sup>/9.</p>"
+    },
+    {
+      "id": "dec19-m-44",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\">5 + 2(11 − <i>x</i>)/9 = 3(11 − <i>x</i>) + 5</p><p>What is the value of 11 + <i>x</i>?</p>",
+      "choices": [],
+      "answer": [
+        "22"
+      ],
+      "rationale": "<p>Subtract 5 from both sides: (2/9)(11 − <i>x</i>) = 3(11 − <i>x</i>). This implies 11 − <i>x</i> = 0, so <i>x</i> = 11 and 11 + <i>x</i> = 22.</p>"
+    },
+    {
+      "id": "dec19-m-45",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<figure style=\"margin:12px 0;text-align:center;\"><svg viewBox=\"0 0 260 175\" width=\"250\" height=\"168\" role=\"img\" aria-label=\"Parallel lines AB and CD intersected by AD and BC at point E\" style=\"max-width:100%;height:auto;background:#fff;\"><line x1=\"20\" y1=\"45\" x2=\"235\" y2=\"45\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"20\" y1=\"140\" x2=\"235\" y2=\"140\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"65\" y1=\"15\" x2=\"185\" y2=\"162\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"190\" y1=\"15\" x2=\"60\" y2=\"162\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"72\" y=\"60\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">A</text><text x=\"165\" y=\"60\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">B</text><text x=\"64\" y=\"133\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">C</text><text x=\"174\" y=\"133\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">D</text><text x=\"111\" y=\"96\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">E</text><text x=\"164\" y=\"34\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">y°</text><text x=\"135\" y=\"88\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">x°</text><text x=\"148\" y=\"156\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">z°</text><text x=\"130\" y=\"172\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Note: Figure not drawn to scale.</text></svg></figure><p>In the figure, line <i>AB</i> is parallel to line <i>CD</i>, and line <i>AD</i> intersects line <i>BC</i> at point <i>E</i>. If <i>y</i> = 119 and <i>z</i> = 113, what is the value of <i>x</i>?</p>",
+      "choices": [
+        "52",
+        "67",
+        "128",
+        "142"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>∠<i>EDC</i> = 180° − 113° = 67° = ∠<i>EAB</i>. Also ∠<i>EBA</i> = 180° − 119° = 61°. Thus <i>x</i>° = 67° + 61° = 128°.</p>"
+    },
+    {
+      "id": "dec19-m-46",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\">1/16 = 1/<i>R</i><sub>1</sub> + 1/<i>R</i><sub>2</sub></p><p>The given equation relates the resistances, <i>R</i><sub>1</sub> and <i>R</i><sub>2</sub>, in ohms, of two resistors arranged in parallel in a circuit with a total resistance of 16 ohms, where <i>R</i><sub>1</sub> and <i>R</i><sub>2</sub> are positive. Which equation correctly expresses <i>R</i><sub>1</sub> in terms of <i>R</i><sub>2</sub>?</p>",
+      "choices": [
+        "<i>R</i><sub>1</sub> = 16 + <i>R</i><sub>2</sub>",
+        "<i>R</i><sub>1</sub> = 16 − <i>R</i><sub>2</sub>",
+        "<i>R</i><sub>1</sub> = 16<i>R</i><sub>2</sub> / (<i>R</i><sub>2</sub> + 16)",
+        "<i>R</i><sub>1</sub> = 16<i>R</i><sub>2</sub> / (<i>R</i><sub>2</sub> − 16)"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>1/<i>R</i><sub>1</sub> = 1/16 − 1/<i>R</i><sub>2</sub> = (<i>R</i><sub>2</sub> − 16)/(16<i>R</i><sub>2</sub>). Taking the reciprocal gives <i>R</i><sub>1</sub> = 16<i>R</i><sub>2</sub>/(<i>R</i><sub>2</sub> − 16).</p>"
+    },
+    {
+      "id": "dec19-m-47",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>For two acute angles <i>X</i> and <i>Y</i>, the measure of angle <i>Y</i> is 47° and sin(<i>X</i>)/cos(<i>Y</i>) = 1. What is the measure, in degrees, of angle <i>X</i>?</p>",
+      "choices": [
+        "92",
+        "47",
+        "45",
+        "43"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>sin(<i>X</i>) = cos(<i>Y</i>) implies <i>X</i> + <i>Y</i> = 90°, so <i>X</i> = 90° − 47° = 43°.</p>"
+    },
+    {
+      "id": "dec19-m-48",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The area of a rectangular region is increasing at a rate of 150 square feet per hour. Which of the following is closest to this rate in <u>square meters per minute</u>? (Use 1 meter = 3.28 feet.)</p>",
+      "choices": [
+        "0.23",
+        "0.76",
+        "8.20",
+        "13.94"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>150 / (60 × 3.28<sup>2</sup>) = 2.5 / 10.7584 ≈ 0.23 m²/min.</p>"
+    },
+    {
+      "id": "dec19-m-49",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p>A researcher investigated two species of mites: a predator and its prey. At the start of a week, there was an equal number of the two species. At the end of the week, the number of prey had increased by 1900% of the number of prey at the start of the week, and the number of predators had increased by 240% of the number of predators at the start of the week. The number of predators at the end of the week was <i>p</i>% less than the number of prey at the end of the week. What is the value of <i>p</i>?</p>",
+      "choices": [],
+      "answer": [
+        "83"
+      ],
+      "rationale": "<p>Starting at 1 each: prey = 1 + 19 = 20, predators = 1 + 2.4 = 3.4. Percent less: (20 − 3.4)/20 × 100 = 83.</p>"
+    },
+    {
+      "id": "dec19-m-50",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Each 3.0-ounce serving of cheddar cheese and each 1.2-ounce serving of tuna provides about 1 microgram of vitamin B12. If a total of 3.5 micrograms of vitamin B12 are consumed from eating <i>x</i> ounces of cheese and <i>y</i> ounces of tuna, which equation best represents this situation?</p>",
+      "choices": [
+        "0.83<i>x</i> + 0.33<i>y</i> = 3.5",
+        "3.0<i>x</i> + 1.2<i>y</i> = 3.5",
+        "1.2<i>x</i> + 3.0<i>y</i> = 3.5",
+        "0.33<i>x</i> + 0.83<i>y</i> = 3.5"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Each ounce of cheese provides 1/3.0 ≈ 0.33 mcg, and each ounce of tuna provides 1/1.2 ≈ 0.83 mcg. Thus 0.33<i>x</i> + 0.83<i>y</i> = 3.5.</p>"
+    },
+    {
+      "id": "dec19-m-51",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\"><i>f</i>(<i>x</i>) = 11<i>x</i><sup>10</sup> + 2<i>x</i><sup>8</sup><br><i>g</i>(<i>x</i>) = −13<i>x</i><sup>7</sup> + 7<i>x</i><sup>5</sup></p><p>The polynomial <i>p</i>(<i>x</i>) is defined as the product of the given polynomials, <i>f</i>(<i>x</i>) and <i>g</i>(<i>x</i>). What is the coefficient of <i>x</i><sup>15</sup> in <i>p</i>(<i>x</i>)?</p>",
+      "choices": [
+        "15",
+        "51",
+        "77",
+        "103"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>The <i>x</i><sup>15</sup> term comes from 11<i>x</i><sup>10</sup>(7<i>x</i><sup>5</sup>) + 2<i>x</i><sup>8</sup>(−13<i>x</i><sup>7</sup>) = (77 − 26)<i>x</i><sup>15</sup> = 51<i>x</i><sup>15</sup>.</p>"
+    },
+    {
+      "id": "dec19-m-52",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Which expression is NOT a factor of 6,480<i>x</i><sup>4</sup> − 1,280?</p>",
+      "choices": [
+        "9<i>x</i><sup>2</sup> + 4",
+        "3<i>x</i><sup>2</sup> − 2",
+        "3<i>x</i> + 2",
+        "80"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>6,480<i>x</i><sup>4</sup> − 1,280 = 80(81<i>x</i><sup>4</sup> − 16) = 80(9<i>x</i><sup>2</sup> + 4)(3<i>x</i> − 2)(3<i>x</i> + 2). Thus 3<i>x</i><sup>2</sup> − 2 is not a factor.</p>"
+    },
+    {
+      "id": "dec19-m-53",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\">5 + 2(13 − <i>x</i>)/7 = 3(13 − <i>x</i>) + 5</p><p>What is the value of 13 + <i>x</i>?</p>",
+      "choices": [],
+      "answer": [
+        "26"
+      ],
+      "rationale": "<p>(2/7)(13 − <i>x</i>) = 3(13 − <i>x</i>) → 13 − <i>x</i> = 0 → <i>x</i> = 13, so 13 + <i>x</i> = 26.</p>"
+    },
+    {
+      "id": "dec19-m-54",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: Models and scatterplots",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<figure style=\"margin:10px 0;text-align:center;\"><svg viewBox=\"0 0 260 220\" width=\"250\" height=\"210\" role=\"img\" aria-label=\"Scatterplot of 9 points with quadratic model\" style=\"max-width:100%;height:auto;background:#fff;\"><line x1=\"42\" y1=\"20\" x2=\"42\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"42\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-8</text><line x1=\"64\" y1=\"20\" x2=\"64\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"64\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-6</text><line x1=\"86\" y1=\"20\" x2=\"86\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"86\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-4</text><line x1=\"108\" y1=\"20\" x2=\"108\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"108\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">-2</text><line x1=\"130\" y1=\"20\" x2=\"130\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"152\" y1=\"20\" x2=\"152\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"152\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">2</text><line x1=\"174\" y1=\"20\" x2=\"174\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"174\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">4</text><line x1=\"196\" y1=\"20\" x2=\"196\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"196\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">6</text><line x1=\"218\" y1=\"20\" x2=\"218\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"218\" y=\"208\" font-size=\"9\" text-anchor=\"middle\" fill=\"#475569\">8</text><line x1=\"36\" y1=\"195\" x2=\"224\" y2=\"195\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"36\" y1=\"171\" x2=\"224\" y2=\"171\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"174\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">2</text><line x1=\"36\" y1=\"147\" x2=\"224\" y2=\"147\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"150\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">4</text><line x1=\"36\" y1=\"123\" x2=\"224\" y2=\"123\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"126\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">6</text><line x1=\"36\" y1=\"99\" x2=\"224\" y2=\"99\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"102\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">8</text><line x1=\"36\" y1=\"75\" x2=\"224\" y2=\"75\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"78\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">10</text><line x1=\"36\" y1=\"51\" x2=\"224\" y2=\"51\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"54\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">12</text><line x1=\"36\" y1=\"27\" x2=\"224\" y2=\"27\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"125\" y=\"30\" font-size=\"9\" text-anchor=\"end\" fill=\"#475569\">14</text><line x1=\"130\" y1=\"200\" x2=\"130\" y2=\"14\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><line x1=\"34\" y1=\"195\" x2=\"232\" y2=\"195\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"130\" y=\"11\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\" text-anchor=\"middle\">y</text><text x=\"236\" y=\"198\" font-size=\"11\" font-style=\"italic\" fill=\"#0f172a\">x</text><circle cx=\"64.0\" cy=\"95.4\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"86.0\" cy=\"105.0\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"97.0\" cy=\"115.8\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"119.0\" cy=\"129.0\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"130.0\" cy=\"51.0\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"141.0\" cy=\"132.6\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"152.0\" cy=\"129.0\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"168.5\" cy=\"113.4\" r=\"3.2\" fill=\"#0f172a\"/><circle cx=\"196.0\" cy=\"99.0\" r=\"3.2\" fill=\"#0f172a\"/><path d=\"M 42,99 Q 130,130 218,95\" fill=\"none\" stroke=\"#0050b3\" stroke-width=\"2\"/></svg></figure><p>The scatterplot shows the relationship between <i>x</i> and <i>y</i> for the 9 data points in data set A. A quadratic model for data set A can be written as <i>y</i> = 0.04<i>x</i><sup>2</sup> − 0.08<i>x</i> + 6.51. The data point at <i>x</i> = 0 was removed to create data set B (8 points), modeled by <i>y</i> = <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i>. Which of the following statements must be true?</p><p>I. <i>a</i> &gt; 0.04<br>II. <i>c</i> &lt; 6.51</p>",
+      "choices": [
+        "I only",
+        "II only",
+        "I and II",
+        "Neither I nor II"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Removing the high outlier at <i>x</i> = 0 lowers the <i>y</i>-intercept <i>c</i> below 6.51, while <i>a</i> does not necessarily exceed 0.04 (here II only).</p>"
+    },
+    {
+      "id": "dec19-m-55",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\"><i>f</i>(<i>x</i>) = (2<i>x</i> − 3)(2<i>x</i> + 13)</p><p>What is the minimum value of the given function?</p>",
+      "choices": [
+        "−64",
+        "−10",
+        "−13/2",
+        "−5/2"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Roots are <i>x</i> = 1.5 and <i>x</i> = −6.5; midpoint is <i>x</i> = −2.5. Minimum value is <i>f</i>(−2.5) = (−8)(8) = −64.</p>"
+    },
+    {
+      "id": "dec19-m-56",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\">5 + 4(11 − <i>x</i>)/9 = 3(11 − <i>x</i>) + 5</p><p>What is the value of 11 + <i>x</i>?</p>",
+      "choices": [],
+      "answer": [
+        "22"
+      ],
+      "rationale": "<p>(4/9)(11 − <i>x</i>) = 3(11 − <i>x</i>) → 11 − <i>x</i> = 0 → <i>x</i> = 11, so 11 + <i>x</i> = 22.</p>"
+    },
+    {
+      "id": "dec19-m-57",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>One gallon of paint will cover 160 square feet of a surface. A room has a total wall area of <i>w</i> square feet. Which equation represents the total amount of paint <i>P</i>, in gallons, needed to paint the walls of the room twice?</p>",
+      "choices": [
+        "<i>P</i> = <i>w</i>/80",
+        "<i>P</i> = 320<i>w</i>",
+        "<i>P</i> = 160<i>w</i>",
+        "<i>P</i> = <i>w</i>/160"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Total area to paint twice is 2<i>w</i>, so <i>P</i> = 2<i>w</i>/160 = <i>w</i>/80.</p>"
+    },
+    {
+      "id": "dec19-m-58",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\">−4<i>x</i> + 24<i>px</i> = 72</p><p>In the given equation, <i>p</i> is a constant. The equation has no solution. What is the value of <i>p</i>?</p>",
+      "choices": [
+        "0",
+        "1/6",
+        "3/4",
+        "3"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>(−4 + 24<i>p</i>)<i>x</i> = 72 has no solution when −4 + 24<i>p</i> = 0, so <i>p</i> = 4/24 = 1/6.</p>"
+    },
+    {
+      "id": "dec19-m-59",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p>The price of an item increased by <i>p</i>% from $18 to $21. What is the value of <i>p</i>?</p>",
+      "choices": [],
+      "answer": [
+        "16.6666667",
+        "16.67",
+        "50/3"
+      ],
+      "rationale": "<p>Percent increase = (21 − 18)/18 × 100 = 3/18 × 100 = 50/3 ≈ 16.67.</p>"
+    },
+    {
+      "id": "dec19-m-60",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\"><i>y</i> = 2<i>x</i><sup>2</sup> − 12<i>x</i> + 20<br><i>y</i> + 3 = 0</p><p>How many solutions are there to the given system of equations?</p>",
+      "choices": [
+        "There is exactly 1 solution.",
+        "There are exactly 2 solutions.",
+        "There are exactly 3 solutions.",
+        "There are no solutions."
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Substituting <i>y</i> = −3 gives 2<i>x</i><sup>2</sup> − 12<i>x</i> + 23 = 0. Discriminant = (−12)<sup>2</sup> − 4(2)(23) = 144 − 184 = −40 &lt; 0, so there are no real solutions.</p>"
+    },
+    {
+      "id": "dec19-m-61",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\">(<i>x</i> + 3)(<i>x</i> − 16) = 0</p><p>What is the positive solution to the given equation?</p>",
+      "choices": [],
+      "answer": [
+        "16"
+      ],
+      "rationale": "<p>The solutions are <i>x</i> = −3 and <i>x</i> = 16; the positive solution is 16.</p>"
+    },
+    {
+      "id": "dec19-m-62",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<figure style=\"margin:12px 0;text-align:center;\"><svg viewBox=\"0 0 260 175\" width=\"250\" height=\"168\" role=\"img\" aria-label=\"Parallel lines AB and CD intersected by AD and BC at point E\" style=\"max-width:100%;height:auto;background:#fff;\"><line x1=\"20\" y1=\"45\" x2=\"235\" y2=\"45\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"20\" y1=\"140\" x2=\"235\" y2=\"140\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"65\" y1=\"15\" x2=\"185\" y2=\"162\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"190\" y1=\"15\" x2=\"60\" y2=\"162\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"72\" y=\"60\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">A</text><text x=\"165\" y=\"60\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">B</text><text x=\"64\" y=\"133\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">C</text><text x=\"174\" y=\"133\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">D</text><text x=\"111\" y=\"96\" font-size=\"13\" font-style=\"italic\" font-weight=\"600\" fill=\"#0f172a\">E</text><text x=\"164\" y=\"34\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">y°</text><text x=\"135\" y=\"88\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">x°</text><text x=\"148\" y=\"156\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">z°</text><text x=\"130\" y=\"172\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Note: Figure not drawn to scale.</text></svg></figure><p>In the figure, line <i>AB</i> is parallel to line <i>CD</i>, and line <i>AD</i> intersects line <i>BC</i> at point <i>E</i>. If <i>y</i> = 119 and <i>z</i> = 115, what is the value of <i>x</i>?</p>",
+      "choices": [
+        "54",
+        "65",
+        "126",
+        "144"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>∠<i>EDC</i> = 180° − 115° = 65° = ∠<i>EAB</i>, and ∠<i>EBA</i> = 180° − 119° = 61°. Thus <i>x</i>° = 65° + 61° = 126°.</p>"
+    },
+    {
+      "id": "dec19-m-63",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p>A researcher investigated two species of mites: a predator and its prey. At the start of a week, there was an equal number of the two species. At the end of the week, the number of prey had increased by 1400% of the number of prey at the start of the week, and the number of predators had increased by 470% of the number of predators at the start of the week. The number of predators at the end of the week was <i>p</i>% less than the number of prey at the end of the week. What is the value of <i>p</i>?</p>",
+      "choices": [],
+      "answer": [
+        "62"
+      ],
+      "rationale": "<p>Starting at 1 each: prey = 1 + 14 = 15, predators = 1 + 4.7 = 5.7. Percent less: (15 − 5.7)/15 × 100 = 9.3/15 × 100 = 62.</p>"
+    },
+    {
+      "id": "dec19-m-64",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p>A researcher investigated two species of mites: a predator and its prey. At the start of a week, there was an equal number of the two species. At the end of the week, the number of prey had increased by 1900% of the number of prey at the start of the week, and the number of predators had increased by 220% of the number of predators at the start of the week. The number of predators at the end of the week was <i>p</i>% less than the number of prey at the end of the week. What is the value of <i>p</i>?</p>",
+      "choices": [],
+      "answer": [
+        "84"
+      ],
+      "rationale": "<p>Starting at 1 each: prey = 20, predators = 3.2. Percent less: (20 − 3.2)/20 × 100 = 84.</p>"
+    },
+    {
+      "id": "dec19-m-65",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<figure style=\"margin:12px 0;text-align:center;\"><svg viewBox=\"0 0 200 165\" width=\"190\" height=\"156\" role=\"img\" aria-label=\"Right triangles RST and XYZ\" style=\"max-width:100%;height:auto;background:#fff;\"><polygon points=\"40,22 40,135 155,135\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"62,44 133,44 133,113\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><polyline points=\"40,124 51,124 51,135\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><polyline points=\"122,44 122,55 133,55\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"34\" y=\"18\" font-size=\"12\" font-style=\"italic\" font-weight=\"700\" fill=\"#0f172a\">R</text><text x=\"32\" y=\"148\" font-size=\"12\" font-style=\"italic\" font-weight=\"700\" fill=\"#0f172a\">T</text><text x=\"157\" y=\"148\" font-size=\"12\" font-style=\"italic\" font-weight=\"700\" fill=\"#0f172a\">S</text><text x=\"64\" y=\"38\" font-size=\"12\" font-style=\"italic\" font-weight=\"700\" fill=\"#0f172a\">X</text><text x=\"137\" y=\"39\" font-size=\"12\" font-style=\"italic\" font-weight=\"700\" fill=\"#0f172a\">Y</text><text x=\"139\" y=\"116\" font-size=\"12\" font-style=\"italic\" font-weight=\"700\" fill=\"#0f172a\">Z</text><text x=\"100\" y=\"161\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Note: Figure not drawn to scale.</text></svg></figure><p>In triangles <i>RST</i> and <i>XYZ</i> shown, <i>XY</i> is parallel to <i>TS</i> and tan <i>R</i> = 160/231. What is the value of sin <i>X</i> in triangle <i>XYZ</i>?</p>",
+      "choices": [
+        "160/391",
+        "160/281",
+        "231/281",
+        "231/160"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p>Since <i>XY</i> ∥ <i>TS</i> and ∠<i>T</i> = ∠<i>Y</i> = 90°, right triangles <i>RST</i> and <i>XRZ</i> are similar, and ∠<i>X</i> is complementary to ∠<i>R</i>. Since tan <i>R</i> = 160/231, hypotenuse = √(160<sup>2</sup> + 231<sup>2</sup>) = 281. Thus sin <i>X</i> = cos <i>R</i> = 231/281.</p>"
+    },
+    {
+      "id": "dec19-m-66",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>Line <i>t</i> in the <i>xy</i>-plane has a slope of 1/4 and passes through the point (20, −8). Which equation defines line <i>t</i>?</p>",
+      "choices": [
+        "<i>y</i> = −13<i>x</i> + 1/4",
+        "<i>y</i> = <i>x</i>/4 − 13",
+        "<i>y</i> = <i>x</i>/4 − 8",
+        "<i>y</i> = 20<i>x</i> − 8"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p><i>y</i> + 8 = (1/4)(<i>x</i> − 20) = <i>x</i>/4 − 5 → <i>y</i> = <i>x</i>/4 − 13.</p>"
+    },
+    {
+      "id": "dec19-m-67",
+      "section": "Math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>A bookstore is giving away free books every day. The equation <i>f</i>(<i>x</i>) = 168 − 12<i>x</i> gives the number of free books, <i>f</i>(<i>x</i>), that remain to be given away after <i>x</i> days. Which of the following is the best interpretation of <i>f</i>(14) = 0 in this context?</p>",
+      "choices": [
+        "The bookstore has 14 free books to give away.",
+        "The bookstore will give away 14 free books in 12 days.",
+        "It will take 14 days to give away all the free books.",
+        "It will take 168 days to give away 14 free books."
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p><i>f</i>(14) = 0 means after <i>x</i> = 14 days, 0 free books remain to be given away.</p>"
+    },
+    {
+      "id": "dec19-m-68",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>A right square prism has a height of 9 units. The volume of the prism is 1,521 cubic units. What is the length, in units, of an edge of the base?</p>",
+      "choices": [
+        "9",
+        "13",
+        "39",
+        "169"
+      ],
+      "answer": [
+        "B"
+      ],
+      "rationale": "<p>Base area <i>s</i><sup>2</sup> = 1,521 / 9 = 169, so <i>s</i> = √169 = 13.</p>"
+    },
+    {
+      "id": "dec19-m-69",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: Distributions and measures of center and spread",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>A zoologist observed the nests of wood ducks in an area. Each year, the zoologist recorded the number of eggs in each of the first 35 nests that were observed and created a frequency table for the data set. Which of the following frequency tables represents the data set with the smallest standard deviation?</p>",
+      "choices": [
+        "10: 8, 11: 7, 12: 5, 13: 7, 14: 7",
+        "10: 7, 11: 7, 12: 7, 13: 7, 14: 7",
+        "10: 2, 11: 8, 12: 15, 13: 8, 14: 2",
+        "10: 0, 11: 5, 12: 25, 13: 5, 14: 0"
+      ],
+      "answer": [
+        "D"
+      ],
+      "rationale": "<p>Choice D has 25 of the 35 nests concentrated at 12 eggs (and 0 at 10 or 14), giving the smallest spread/standard deviation.</p>"
+    },
+    {
+      "id": "dec19-m-70",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\">−4<i>x</i><sup>2</sup> + <i>bx</i> − 16 = 0</p><p>In the given equation, <i>b</i> is a positive integer. The equation has no real solution. What is the largest possible value of <i>b</i>?</p>",
+      "choices": [],
+      "answer": [
+        "15"
+      ],
+      "rationale": "<p>Discriminant <i>b</i><sup>2</sup> − 4(−4)(−16) &lt; 0 → <i>b</i><sup>2</sup> &lt; 256 → <i>b</i> &lt; 16. Largest integer is 15.</p>"
+    },
+    {
+      "id": "dec19-m-71",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>A community organization surveyed a random sample of residents of the community to estimate the percentage of residents who visit their local library at least once per month. From the survey, the organization estimates that 19% of residents of the community visit their local library at least once per month, with an associated margin of error of 3.7%. The organization repeated the survey with a random sample of residents that was double the original sample size. Assuming the margins of error are calculated in the same way for both studies, which of the following is true about the margin of error associated with the estimate from the larger sample?</p>",
+      "choices": [
+        "The margin of error is less than 3.7%.",
+        "The margin of error is 7.4%.",
+        "The margin of error is greater than 19%.",
+        "The margin of error is 38%."
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Increasing the sample size decreases the margin of error, so the new margin of error is less than 3.7%.</p>"
+    },
+    {
+      "id": "dec19-m-72",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\">(<i>x</i> + 2)(<i>x</i> − 12) = 0</p><p>What is the positive solution to the given equation?</p>",
+      "choices": [],
+      "answer": [
+        "12"
+      ],
+      "rationale": "<p>The solutions are <i>x</i> = −2 and <i>x</i> = 12; the positive solution is 12.</p>"
+    },
+    {
+      "id": "dec19-m-73",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: Models and scatterplots",
+      "difficulty": "Medium",
+      "band": 5,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The equation <i>E</i>(<i>t</i>) = 5(1.7)<sup><i>t</i></sup> gives the estimated number of employees at a certain business, where <i>t</i> is the number of years since the business opened. Which of the following is the best interpretation of the number 5 in this context?</p>",
+      "choices": [
+        "The estimated number of employees when the business opened",
+        "The increase in the estimated number of employees each year",
+        "The number of years the business has been open",
+        "The percent increase in the estimated number of employees each year"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>At <i>t</i> = 0, <i>E</i>(0) = 5, representing the estimated number of employees when the business opened.</p>"
+    },
+    {
+      "id": "dec19-m-74",
+      "section": "Math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "spr",
+      "stimulus": "",
+      "stem": "<p>Each angle of △<i>ABC</i> is congruent to one of the angles of △<i>QRS</i>. If <i>AB</i> = 56, <i>BC</i> = 84, <i>AC</i> = 112, and <i>RS</i> = 336, what is one possible value for the perimeter of △<i>QRS</i>?</p>",
+      "choices": [],
+      "answer": [
+        "756"
+      ],
+      "rationale": "<p>The perimeter of △<i>ABC</i> is 56 + 84 + 112 = 252. If <i>RS</i> corresponds to <i>AC</i> = 112, the scale factor is 336/112 = 3, giving perimeter 3 × 252 = 756.</p>"
+    },
+    {
+      "id": "dec19-m-75",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Hard",
+      "band": 7,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The function <i>f</i> is a quadratic function. In the <i>xy</i>-plane, the graph of <i>y</i> = <i>f</i>(<i>x</i>) has a vertex at (1, <i>k</i>) and passes through the points (2, 28) and (−1, 100). What is the value of <i>f</i>(−2) − <i>f</i>(0)?</p>",
+      "choices": [
+        "76",
+        "124",
+        "192",
+        "220"
+      ],
+      "answer": [
+        "C"
+      ],
+      "rationale": "<p><i>f</i>(<i>x</i>) = <i>a</i>(<i>x</i> − 1)<sup>2</sup> + <i>k</i>. Then <i>a</i> + <i>k</i> = 28 and 4<i>a</i> + <i>k</i> = 100 → 3<i>a</i> = 72 → <i>a</i> = 24. Thus <i>f</i>(−2) − <i>f</i>(0) = 24(9 − 1) = 192.</p>"
+    },
+    {
+      "id": "dec19-m-76",
+      "section": "Math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p style=\"text-align:center;\"><i>f</i>(<i>x</i>) = (2<i>x</i> − 11)(2<i>x</i> + 15)</p><p>What is the minimum value of the given function?</p>",
+      "choices": [
+        "−169",
+        "−15/2",
+        "−4",
+        "−1"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>Roots are 5.5 and −7.5; midpoint is <i>x</i> = −1. Minimum value is <i>f</i>(−1) = (−13)(13) = −169.</p>"
+    },
+    {
+      "id": "dec19-m-77",
+      "section": "Math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "Hard",
+      "band": 6,
+      "type": "mcq",
+      "stimulus": "",
+      "stem": "<p>The area of a rectangular region is increasing at a rate of 130 square feet per hour. Which of the following is closest to this rate in <u>square meters per minute</u>? (Use 1 meter = 3.28 feet.)</p>",
+      "choices": [
+        "0.20",
+        "0.66",
+        "7.11",
+        "12.08"
+      ],
+      "answer": [
+        "A"
+      ],
+      "rationale": "<p>130 / (60 × 3.28<sup>2</sup>) ≈ 0.20 m²/min.</p>"
+    }
+  ]
+}
