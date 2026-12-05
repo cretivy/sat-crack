@@ -177,8 +177,13 @@
       <button data-v="predictions">Predictions</button>
       <button data-v="stats">Stats</button>
       <button data-v="browse">Browse</button>
-      <button data-v="plan">Plan</button>
-      <button data-v="data">Data</button>
+      <span class="nav-more-wrap">
+        <button type="button" id="nav-more-btn" aria-haspopup="true">More ▾</button>
+        <span id="nav-more-menu" class="nav-more-menu" hidden>
+          <button data-v="plan">Study Plan</button>
+          <button data-v="data">Question Bank Data</button>
+        </span>
+      </span>
     </nav>
     <div id="auth-user-bar"></div>
     <span id="sync"></span>
