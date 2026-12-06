@@ -4,7 +4,7 @@ import { bank, attemptsById } from './data.js';
 import { estimateFromPractice } from './scoring.js';
 import { progressText, timingLabel } from './digital.js';
 import { getUser } from './firebase.js';
-import { esc, pct, n, nav, fmtDate } from './util.js';
+import { $, esc, pct, n, nav, fmtDate } from './util.js';
 
 export function renderHome(view) {
   const user = getUser();
@@ -288,22 +288,12 @@ export function renderHome(view) {
     requestAnimationFrame(step);
   });
 
-  // Scroll-reveal animation
+  // Smooth reveal animation (never leave elements stuck at opacity: 0)
   const reveals = view.querySelectorAll('.pt-reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.06 });
+  requestAnimationFrame(() => {
     reveals.forEach((el, i) => {
-      el.style.transitionDelay = `${i * 55}ms`;
-      io.observe(el);
+      el.style.transitionDelay = `${i * 45}ms`;
+      el.classList.add('in');
     });
-  } else {
-    reveals.forEach(el => el.classList.add('in'));
-  }
+  });
 }
