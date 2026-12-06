@@ -5,6 +5,7 @@ import { renderHome } from './home.js';
 import { renderPractice, refreshPractice, nextQuestion, settings, wanted } from './practice.js';
 import { renderTests, testRunning, refreshTests } from './tests.js';
 import { renderPredictions, predictionRunning } from './predictions.js';
+import { renderHomework, homeworkRunning, setPendingHomeworkCode, resumeLockedHomeworkIfAny } from './homework.js';
 import { renderStats } from './stats.js';
 import { renderBrowse, bf } from './browse.js';
 import { renderPlan } from './plan.js';
@@ -14,13 +15,14 @@ import { $, $$, keys, toast, n, nav, closeModal, textScale, install, reportProbl
 
 onSave(scheduleCloudSync);
 
-const VIEWS = ['home', 'practice', 'tests', 'predictions', 'stats', 'browse', 'plan', 'data'];
+const VIEWS = ['home', 'practice', 'tests', 'predictions', 'homework', 'stats', 'browse', 'plan', 'data'];
 let current = null;
 
 function show(v) {
   if (!VIEWS.includes(v)) return;
+  if (homeworkRunning() && v !== current) return toast('Locked homework in progress. Submit your test to finish.');
   if ((testRunning() || predictionRunning()) && v !== current) return toast('Use "Save & exit" to leave the test first.');
-  if (!testRunning() && !predictionRunning()) document.body.classList.remove('testing');
+  if (!testRunning() && !predictionRunning() && !homeworkRunning()) document.body.classList.remove('testing');
   current = v;
   for (const name of VIEWS) {
     const el = $('#v-' + name);
@@ -43,6 +45,7 @@ function show(v) {
     else if (v === 'practice') renderPractice(view);
     else if (v === 'tests') renderTests(view);
     else if (v === 'predictions') renderPredictions(view);
+    else if (v === 'homework') renderHomework(view);
     else if (v === 'stats') renderStats(view, { browseSkill });
     else if (v === 'browse') renderBrowse(view);
     else if (v === 'plan') renderPlan(view, { applied: () => { show('practice'); nextQuestion(); } });
@@ -68,8 +71,13 @@ document.addEventListener('click', e => {
 $('#brand-home-btn')?.addEventListener('click', () => show('home'));
 nav.go = show;
 window.addEventListener('hashchange', () => {
-  const v = location.hash.slice(1);
-  if (VIEWS.includes(v) && v !== current) show(v);
+  const raw = location.hash.slice(1);
+  if (raw.startsWith('hw=')) {
+    setPendingHomeworkCode(raw.slice(3));
+    show('homework');
+    return;
+  }
+  if (VIEWS.includes(raw) && raw !== current) show(raw);
 });
 
 // ---------- question download ----------
@@ -218,8 +226,11 @@ installBtn.onclick = async () => { await install.prompt(); paintInstall(); };
       console.warn('Prediction questions pre-fetch warning:', url, err);
     }
   }
-  const start = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  const rawHash = location.hash.slice(1);
+  if (rawHash.startsWith('hw=')) setPendingHomeworkCode(rawHash.slice(3));
+  const start = rawHash.startsWith('hw=') ? 'homework' : (VIEWS.includes(rawHash) ? rawHash : 'home');
   show(start);
+  await resumeLockedHomeworkIfAny($('#v-homework'));
   setupAuthGate();
   initFirebase().then(() => updateAuthUI()).catch(() => {});
   const info = await metaGet('bankSynced');

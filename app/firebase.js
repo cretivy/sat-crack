@@ -67,6 +67,10 @@ export function getUser() {
   return currentUser;
 }
 
+export function getDb() {
+  return db;
+}
+
 // ---------- Authentication actions ----------
 export async function loginWithEmail(email, password) {
   if (!auth) throw new Error('Firebase service is not initialized');

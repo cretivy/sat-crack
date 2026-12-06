@@ -115,16 +115,20 @@ function dragify(panel) {
 // Countdown that survives reloads: the caller persists `remaining` (seconds) via onTick. onWarn fires once when 5
 // minutes are left (the timer is shown again if hidden). untimed: counts the time used upward instead and never ends
 // (then `remaining` is the elapsed time).
-export function countdown(el, remaining, { onTick = () => {}, onEnd = () => {}, onWarn = () => {}, untimed = false }) {
+export function countdown(el, remaining, { onTick = () => {}, onEnd = () => {}, onWarn = () => {}, untimed = false, canHide = true }) {
   let hidden = false, last = Date.now(), stopped = false, warned = untimed || remaining <= 300;
   const paint = () => {
     el.querySelector('.t').textContent = hidden ? '' : fmtSec(Math.max(0, remaining));
     el.classList.toggle('warn', !untimed && remaining <= 300);
-    el.querySelector('button').textContent = hidden ? 'Show' : 'Hide';
+    const btn = el.querySelector('button');
+    if (btn) {
+      btn.hidden = !canHide;
+      btn.textContent = hidden ? 'Show' : 'Hide';
+    }
   };
   el.innerHTML = `<span class="t"></span><button class="btn-lite small"></button>`;
   el.title = untimed ? 'Untimed: time used so far' : 'Time left in this module';
-  el.querySelector('button').onclick = () => { hidden = !hidden; paint(); };
+  el.querySelector('button').onclick = () => { if (canHide) { hidden = !hidden; paint(); } };
   const id = setInterval(() => {
     const now = Date.now(), dt = (now - last) / 1000; last = now;
     remaining += untimed ? dt : -dt;

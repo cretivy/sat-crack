@@ -233,14 +233,14 @@ function nextModule(t, i) {
       ans: {}, marks: {}, struck: {}, secs: {}, idx: 0,
       submitted: false,
       routed: false,
-      remaining: t.timing === 0 ? 0 : SPEC[fm.sec].minutes * 60 * (t.timing || 1)
+      remaining: t.timing === 0 ? 0 : (t.moduleMinutes ? t.moduleMinutes * 60 : SPEC[fm.sec].minutes * 60) * (t.timing || 1)
     };
   }
   const used = new Set(t.modules.flatMap(m => m.ids));
   let kind = step.kind;
   if (kind === 'adaptive') kind = routesHard(step.sec, responses(t.modules.find(m => m.sec === step.sec && m.kind === 'm1'))) ? 'hard' : 'easy';
   const m = buildModule(step.sec, kind, used, t.skipLive);
-  return { ...m, routed: step.kind === 'adaptive', remaining: t.timing === 0 ? 0 : SPEC[step.sec].minutes * 60 * (t.timing || 1) };
+  return { ...m, routed: step.kind === 'adaptive', remaining: t.timing === 0 ? 0 : (t.moduleMinutes ? t.moduleMinutes * 60 : SPEC[step.sec].minutes * 60) * (t.timing || 1) };
 }
 const persist = t => { t.u = Date.now(); save(); };
 
@@ -331,17 +331,20 @@ export function runTest(view, t, onExit, onFinish) {
   if (t.stage.phase === 'break') return showBreak(view, t, onExit, onFinish);
   const m = t.modules[t.stage.i];
   if (!m) return onExit();
-  const spec = SPEC[m.sec] || SPEC.rw, rw = m.sec === 'rw', untimed = t.timing === 0;
+  const spec = SPEC[m.sec] || SPEC.rw, rw = m.sec === 'rw', untimed = t.timing === 0, locked = !!t.locked;
   m.hl ||= {};
   m.ans ||= {};
   m.marks ||= {};
   m.struck ||= {};
   m.secs ||= {};
   m.idx = typeof m.idx === 'number' ? Math.max(0, Math.min(m.idx, (m.ids || []).length)) : 0;
-  view.innerHTML = `<div class="runner">
+  view.innerHTML = `<div class="runner${locked ? ' locked-mode' : ''}">
     <div class="run-top">
       <div class="run-title"><b>Section ${SECTION_NO[m.sec]}, Module ${m.kind === 'm1' ? 1 : 2}: ${spec.name}</b>
-        <button class="linkbtn" data-t="dir">Directions ▾</button></div>
+        <span style="display:flex;gap:8px;align-items:center;">
+          <button class="linkbtn" data-t="dir">Directions ▾</button>
+          ${locked ? '<span class="hw-lock-pill">LOCKED HOMEWORK</span>' : ''}
+        </span></div>
       <div class="timer"></div>
       <div class="run-tools">
         ${rw ? '<button class="tool-btn" data-t="hl" aria-pressed="false" title="Select passage text to highlight it; click a highlight to remove it"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg> Highlight</button>'
@@ -352,7 +355,7 @@ export function runTest(view, t, onExit, onFinish) {
             <b class="ts-val">${textScale.label(textScale.get())}</b><button data-t="ts+" aria-label="Larger text">A+</button></span></span>
             <button data-t="sound">${isSoundOn() ? 'Sound alerts: On' : 'Sound alerts: Off'}</button>
             <button data-t="keys">Keyboard shortcuts</button>
-            <button data-t="exit">Save and exit</button></span></span>
+            ${locked ? '' : '<button data-t="exit">Save and exit</button>'}</span></span>
       </div></div>
     <div class="run-main"></div>
     <div class="run-bottom"><span class="run-name">${esc(t.name)}${timingLabel(t) ? ` · ${timingLabel(t)}` : ''}</span>
@@ -391,9 +394,17 @@ export function runTest(view, t, onExit, onFinish) {
   view.querySelectorAll('.pop .close').forEach(b => b.onclick = () => b.closest('.pop').hidden = true);
   view.querySelector('.runner').addEventListener('click', e => { if (!e.target.closest('.menu-wrap')) menu.hidden = true; });
   if (!m.sawDirections) { m.sawDirections = true; pop('.dirpop', true); }
+  document.onvisibilitychange = () => {
+    if (locked && document.hidden && !t.finished) {
+      t.tabSwitches = (t.tabSwitches || 0) + 1;
+      persist(t);
+      toast('Warning: Leaving the exam tab is recorded for your teacher.');
+    }
+  };
   let tick = 0;
   timer = countdown($('.timer', view), m.remaining, {
     untimed,
+    canHide: !locked,
     onTick: r => { m.remaining = r; if (++tick % 5 === 0) persist(t); },
     onWarn: () => { playChime('warn'); toast('5 minutes left in this module.'); },
     onEnd: () => { playChime('end'); submit(true); },
@@ -534,6 +545,7 @@ export function runTest(view, t, onExit, onFinish) {
       persist(t);
       if (timeUp) toast('Time is up. That module was submitted.');
       if (t.finished) {
+        document.onvisibilitychange = null;
         exitExamFullscreen();
         onFinish();
       } else {
@@ -554,11 +566,11 @@ function showBreak(view, t, onExit, onFinish) {
   view.innerHTML = `<div class="runner center"><div class="break-card"><h2>Break</h2>
     <p>Stand up, stretch, get some water. ${SPEC[next.sec].name} starts when the break ends, or whenever you're ready.</p>
     <div class="timer big"></div><p class="muted small">Remaining break time</p>
-    <p><button class="btn resume">Resume testing</button> <button class="btn-lite exit">Save and exit</button></p></div></div>`;
+    <p><button class="btn resume">Resume testing</button> ${t.locked ? '' : '<button class="btn-lite exit">Save and exit</button>'}</p></div></div>`;
   const go = () => { playChime('break'); timer.stop(); t.stage.phase = 'module'; persist(t); runTest(view, t, onExit, onFinish); };
-  timer = countdown($('.timer', view), t.stage.breakLeft ?? BREAK_SECONDS, { onTick: r => { t.stage.breakLeft = r; }, onEnd: go });
+  timer = countdown($('.timer', view), t.stage.breakLeft ?? BREAK_SECONDS, { onTick: r => { t.stage.breakLeft = r; }, onEnd: go, canHide: !t.locked });
   $('.resume', view).onclick = go;
-  $('.exit', view).onclick = () => { timer.stop(); exitExamFullscreen(); persist(t); onExit(); };
+  $('.exit', view)?.addEventListener('click', () => { timer.stop(); exitExamFullscreen(); persist(t); onExit(); });
   keys.ctl = null;
 }
 
