@@ -8,7 +8,7 @@ import { bank, isLive } from './data.js';
 import { bodyHTML, wireBody } from './question.js';
 import { $, esc, uid, shuffle, isCorrect, weightedPick, keys, fixMath, toast, confirmBox, textScale, reportQuestionURL, reportProblemURL } from './util.js';
 import { CAL, itemParams, sectionScore, routesHard, bandMix, assumedModule1, solutionZ } from './scoring.js';
-import { countdown, toggleCalculator, toggleReference, closeTools, playChime, toggleExamFullscreen, exitExamFullscreen, isSoundOn, setSoundOn } from './tools.js';
+import { countdown, toggleCalculator, toggleReference, closeTools, playChime, enterExamFullscreen, toggleExamFullscreen, exitExamFullscreen, isSoundOn, setSoundOn } from './tools.js';
 
 export const SPEC = {
   rw: { name: 'Reading and Writing', section: 'Reading & Writing', op: 25, pretest: 2, minutes: 32,
@@ -362,7 +362,15 @@ export function runTest(view, t, onExit, onFinish) {
       <button class="navbtn"></button><span class="run-nav"><button class="btn-lite back">Back</button><button class="btn next">Next</button></span></div>
     <div class="navpop" hidden></div>
     <div class="pop dirpop" hidden><div class="pop-body">${DIRECTIONS[m.sec]}</div><p><button class="btn close">Close</button></p></div>
-    <div class="pop keypop" hidden><div class="pop-body">${SHORTCUTS}</div><p><button class="btn close">Close</button></p></div></div>`;
+    <div class="pop keypop" hidden><div class="pop-body">${SHORTCUTS}</div><p><button class="btn close">Close</button></p></div>
+    ${locked ? `<div id="hw-lock-shield" class="hw-lock-shield" hidden>
+      <div class="hw-shield-card">
+        <h3>Exam Paused — Security Warning</h3>
+        <p id="hw-shield-reason">You exited fullscreen or switched away from the exam window. This event has been recorded for your teacher.</p>
+        <p class="small muted">Violations recorded: <b id="hw-shield-count">${t.tabSwitches || 0}</b> · Timer continues running.</p>
+        <button class="btn" id="hw-shield-resume">Return to Fullscreen Exam</button>
+      </div>
+    </div>` : ''}</div>`;
   const main = $('.run-main', view), navpop = $('.navpop', view), menu = $('.menu', view);
   const pop = (sel, open) => { const p = $(sel, view); p.hidden = open === undefined ? !p.hidden : !open; };
   let hlMode = false;
@@ -388,19 +396,67 @@ export function runTest(view, t, onExit, onFinish) {
   });
   const fsBtn = $('.fs-btn', view);
   const fsIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
-  const syncFs = () => { if (fsBtn) fsBtn.innerHTML = `${fsIcon} ${document.fullscreenElement ? 'Exit Fullscreen' : 'Fullscreen'}`; };
+  const shield = $('#hw-lock-shield', view);
+  const triggerViolation = reason => {
+    if (!locked || t.finished || !shield) return;
+    if (shield.hidden) {
+      t.tabSwitches = (t.tabSwitches || 0) + 1;
+      persist(t);
+    }
+    const rEl = $('#hw-shield-reason', shield);
+    const cEl = $('#hw-shield-count', shield);
+    if (rEl) rEl.textContent = `${reason} This event has been recorded for your teacher.`;
+    if (cEl) cEl.textContent = String(t.tabSwitches || 0);
+    shield.hidden = false;
+  };
+  const lockEscKey = () => {
+    try {
+      if (locked && document.fullscreenElement && navigator.keyboard?.lock) {
+        navigator.keyboard.lock(['Escape']).catch(() => {});
+      }
+    } catch {}
+  };
+  const syncFs = () => {
+    if (fsBtn) fsBtn.innerHTML = `${fsIcon} ${document.fullscreenElement ? 'Exit Fullscreen' : 'Fullscreen'}`;
+    if (locked && !document.fullscreenElement && !t.finished) {
+      triggerViolation('You exited fullscreen mode.');
+    } else if (locked && document.fullscreenElement) {
+      lockEscKey();
+    }
+  };
   syncFs();
   document.onfullscreenchange = syncFs;
+  if (locked && shield) {
+    $('#hw-shield-resume', shield).onclick = () => {
+      enterExamFullscreen();
+      lockEscKey();
+      shield.hidden = true;
+    };
+    if (fsBtn) fsBtn.style.display = 'none';
+  }
   view.querySelectorAll('.pop .close').forEach(b => b.onclick = () => b.closest('.pop').hidden = true);
   view.querySelector('.runner').addEventListener('click', e => { if (!e.target.closest('.menu-wrap')) menu.hidden = true; });
   if (!m.sawDirections) { m.sawDirections = true; pop('.dirpop', true); }
   document.onvisibilitychange = () => {
     if (locked && document.hidden && !t.finished) {
-      t.tabSwitches = (t.tabSwitches || 0) + 1;
-      persist(t);
-      toast('Warning: Leaving the exam tab is recorded for your teacher.');
+      triggerViolation('You switched away from the exam tab.');
     }
   };
+  window.onblur = () => {
+    if (locked && !t.finished) {
+      triggerViolation('You left or minimized the exam window (e.g. Win+D / Alt+Tab).');
+    }
+  };
+  const runnerEl = $('.runner', view);
+  if (locked && runnerEl) {
+    runnerEl.oncontextmenu = e => e.preventDefault();
+    runnerEl.oncopy = e => e.preventDefault();
+    runnerEl.oncut = e => e.preventDefault();
+  }
+  document.onkeydown = locked ? e => {
+    if ((e.ctrlKey || e.metaKey) && ['c', 'u', 's', 'p', 'i', 'j'].includes(e.key.toLowerCase())) e.preventDefault();
+    if (e.key === 'F12') e.preventDefault();
+  } : null;
   let tick = 0;
   timer = countdown($('.timer', view), m.remaining, {
     untimed,
@@ -546,6 +602,10 @@ export function runTest(view, t, onExit, onFinish) {
       if (timeUp) toast('Time is up. That module was submitted.');
       if (t.finished) {
         document.onvisibilitychange = null;
+        document.onfullscreenchange = null;
+        window.onblur = null;
+        document.onkeydown = null;
+        try { navigator.keyboard?.unlock?.(); } catch {}
         exitExamFullscreen();
         onFinish();
       } else {

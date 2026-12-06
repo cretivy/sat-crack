@@ -874,6 +874,21 @@ body.gate-locked { overflow: hidden; }
   font-size: 10.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
   padding: 2px 8px; border-radius: 999px; background: var(--badbg); color: var(--bad); border: 1px solid #fecaca;
 }
+.runner.locked-mode .q-body, .runner.locked-mode .stimulus {
+  user-select: none; -webkit-user-select: none;
+}
+.hw-lock-shield {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.hw-shield-card {
+  max-width: 440px; width: 100%; background: #ffffff; border-radius: 16px;
+  padding: 28px; text-align: center; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  border-top: 4px solid var(--bad);
+}
+.hw-shield-card h3 { margin: 0 0 10px; color: var(--bad); font-size: 20px; }
+.hw-shield-card p { margin: 0 0 14px; font-size: 14.5px; line-height: 1.55; color: var(--text); }
 @media (max-width: 760px) {
   .hw-grid { grid-template-columns: 1fr; }
 }
