@@ -28,16 +28,21 @@ function show(v) {
     const el = $('#v-' + name);
     if (el) el.hidden = name !== v;
   }
-  $$('nav button[data-v]').forEach(b => {
+  const VIEW_LABELS = {
+    home: 'Dashboard', practice: 'Practice', tests: 'Mock Tests', predictions: 'Predictions',
+    homework: 'Homework', stats: 'Stats', browse: 'Question Bank', plan: 'Study Plan', data: 'Bank Data'
+  };
+  const crumb = $('#crumb-view');
+  if (crumb) crumb.textContent = VIEW_LABELS[v] || v;
+  $$('#app-sidebar button[data-v]').forEach(b => {
     const isTarget = b.dataset.v === v;
     b.classList.toggle('on', isTarget);
     if (isTarget) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   });
-  const moreMenu = $('#nav-more-menu');
-  if (moreMenu) moreMenu.hidden = true;
-  const moreBtn = $('#nav-more-btn');
-  if (moreBtn) moreBtn.classList.toggle('on', v === 'plan' || v === 'data');
+  $('#app-sidebar')?.classList.remove('open');
+  const bd = $('#sidebar-backdrop');
+  if (bd) bd.hidden = true;
   const view = $('#v-' + v);
   if (!view) return;
   try {
@@ -58,15 +63,16 @@ function show(v) {
   scrollTo(0, 0);
 }
 function browseSkill(section, domain, skill) { Object.assign(bf, { section, domain, skill, band: '', status: '', text: '' }); show('browse'); }
-$$('nav button[data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
-$('#nav-more-btn')?.addEventListener('click', e => {
-  e.stopPropagation();
-  const m = $('#nav-more-menu');
-  if (m) m.hidden = !m.hidden;
+$$('#app-sidebar button[data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
+$('#sidebar-toggle')?.addEventListener('click', () => {
+  const sb = $('#app-sidebar'), bd = $('#sidebar-backdrop');
+  const open = sb?.classList.toggle('open');
+  if (bd) bd.hidden = !open;
 });
-document.addEventListener('click', e => {
-  const m = $('#nav-more-menu');
-  if (m && !m.hidden && !e.target.closest('.nav-more-wrap')) m.hidden = true;
+$('#sidebar-backdrop')?.addEventListener('click', () => {
+  $('#app-sidebar')?.classList.remove('open');
+  const bd = $('#sidebar-backdrop');
+  if (bd) bd.hidden = true;
 });
 $('#brand-home-btn')?.addEventListener('click', () => show('home'));
 nav.go = show;

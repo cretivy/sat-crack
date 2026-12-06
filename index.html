@@ -173,56 +173,103 @@
   </div>
 </div>
 
-<header class="top">
-  <div class="wrap top-inner">
-    <h1 id="brand-home-btn" title="Go to Home"><img src="icons/sat-logo.jpg" alt="Logo" class="brand-logo"> SAT Crack</h1>
-    <nav>
-      <button data-v="home">Home</button>
-      <button data-v="practice">Practice</button>
-      <button data-v="tests">Tests</button>
-      <button data-v="predictions">Predictions</button>
-      <button data-v="homework">Homework</button>
-      <button data-v="stats">Stats</button>
-      <button data-v="browse">Browse</button>
-      <span class="nav-more-wrap">
-        <button type="button" id="nav-more-btn" aria-haspopup="true">More ▾</button>
-        <span id="nav-more-menu" class="nav-more-menu" hidden>
-          <button data-v="plan">Study Plan</button>
-          <button data-v="data">Question Bank Data</button>
-        </span>
-      </span>
+<div class="app-shell">
+  <aside class="sidebar" id="app-sidebar" aria-label="Primary Navigation">
+    <div class="sb-brand" id="brand-home-btn" title="Go to Home">
+      <img src="icons/sat-logo.jpg" alt="Logo" class="brand-logo">
+      <div>
+        <b>SAT Crack</b>
+        <span>Digital SAT Platform</span>
+      </div>
+    </div>
+
+    <nav class="sb-nav">
+      <div class="sb-group">
+        <span class="sb-label">Platform</span>
+        <button data-v="home">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          Home
+        </button>
+        <button data-v="practice">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          Practice
+        </button>
+        <button data-v="tests">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          Mock Tests
+        </button>
+        <button data-v="predictions">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+          Predictions
+        </button>
+        <button data-v="homework">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          Homework
+        </button>
+      </div>
+
+      <div class="sb-group">
+        <span class="sb-label">Analytics &amp; Bank</span>
+        <button data-v="stats">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          Stats
+        </button>
+        <button data-v="browse">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Question Bank
+        </button>
+        <button data-v="plan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Study Plan
+        </button>
+        <button data-v="data">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+          Bank Data
+        </button>
+      </div>
     </nav>
-    <div id="auth-user-bar"></div>
-    <span id="sync"></span>
-    <button id="install" class="btn-lite small" hidden>Install app</button>
+  </aside>
+  <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+  <div class="app-main">
+    <header class="top">
+      <div class="top-inner">
+        <button type="button" id="sidebar-toggle" class="sb-toggle" aria-label="Toggle Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="top-crumb">
+          <span class="muted">SAT Crack</span>
+          <span class="muted">/</span>
+          <b id="crumb-view">Home</b>
+        </div>
+        <div id="auth-user-bar"></div>
+        <span id="sync"></span>
+        <button id="install" class="btn-lite small" hidden>Install app</button>
+      </div>
+      <div id="dl" hidden><div class="dl-fill"></div><div class="wrap dl-text"></div></div>
+    </header>
+    <main class="wrap">
+      <section id="v-home" hidden></section>
+      <section id="v-practice" hidden></section>
+      <section id="v-tests" hidden></section>
+      <section id="v-predictions" hidden></section>
+      <section id="v-homework" hidden></section>
+      <section id="v-stats" hidden></section>
+      <section id="v-browse" hidden></section>
+      <section id="v-plan" hidden></section>
+      <section id="v-data" hidden></section>
+    </main>
+    <section class="wrap about" aria-labelledby="about-h">
+      <h2 id="about-h">Digital SAT Practice &amp; Mock Tests</h2>
+      <p>Practice College Board SAT Suite questions sorted into seven difficulty bands, take full adaptive Bluebook mock tests with Desmos and IRT scoring, or complete teacher-assigned homework.</p>
+      <p>Guides: <a href="guides/digital-sat-practice-test.html">free digital SAT practice test</a> ·
+        <a href="guides/harder-math-module-2.html">harder Math module 2 practice</a> ·
+        <a href="guides/sat-question-bank-practice.html">question bank practice by difficulty</a> ·
+        <a href="guides/how-digital-sat-scoring-works.html">how digital SAT scoring works</a></p>
+    </section>
+    <footer class="wrap foot">SAT Crack. Not affiliated with or endorsed by College Board. SAT is a registered trademark of College Board.</footer>
   </div>
-  <div id="dl" hidden><div class="dl-fill"></div><div class="wrap dl-text"></div></div>
-</header>
-<main class="wrap">
-  <section id="v-home" hidden></section>
-  <section id="v-practice" hidden></section>
-  <section id="v-tests" hidden></section>
-  <section id="v-predictions" hidden></section>
-  <section id="v-homework" hidden></section>
-  <section id="v-stats" hidden></section>
-  <section id="v-browse" hidden></section>
-  <section id="v-plan" hidden></section>
-  <section id="v-data" hidden></section>
-</main>
-<section class="wrap about" aria-labelledby="about-h">
-  <h2 id="about-h">Free Digital SAT Practice & Mock Tests</h2>
-  <p>SAT Crack is a free platform for the digital SAT. Practice every question in the College Board's SAT Suite Question
-    Bank, sorted into seven difficulty bands, by section, domain, skill
-    and difficulty, with official explanations. Take full practice tests in the Bluebook format: Reading and
-    Writing modules and Math modules, with adaptive routing depending on the first module, Desmos, the
-    reference sheet and a timer, then get a comprehensive score report with your results by skill and time spent on every
-    question. All your progress is securely saved to your account.</p>
-  <p>Guides: <a href="guides/digital-sat-practice-test.html">free digital SAT practice test</a> ·
-    <a href="guides/harder-math-module-2.html">harder Math module 2 practice</a> ·
-    <a href="guides/sat-question-bank-practice.html">question bank practice by difficulty</a> ·
-    <a href="guides/how-digital-sat-scoring-works.html">how digital SAT scoring works</a></p>
-</section>
-<footer class="wrap foot">SAT Crack. Not affiliated with or endorsed by College Board. SAT is a registered trademark of College Board.</footer>
+</div>
 <noscript><p class="wrap">SAT Crack needs JavaScript. Turn it on to practice and take tests.</p></noscript>
 <script type="module" src="app/main.js"></script>
 </body>
