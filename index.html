@@ -136,6 +136,12 @@
         <div id="gate-name-field" style="display: none;">
           <label for="gate-name">Full Name</label>
           <input type="text" id="gate-name" placeholder="John Doe" autocomplete="name">
+          <label for="gate-role" style="margin-top: 10px;">Account Role</label>
+          <div class="auth-tabs" id="gate-role-tabs" style="margin-bottom: 0;">
+            <button type="button" class="tab-btn on" data-role="student">Student</button>
+            <button type="button" class="tab-btn" data-role="teacher">Teacher</button>
+          </div>
+          <input type="hidden" id="gate-role" value="student">
         </div>
 
         <div>

@@ -71,6 +71,24 @@ export function getDb() {
   return db;
 }
 
+export function getUserRole() {
+  const uid = currentUser?.uid || 'anon';
+  try { return localStorage.getItem(`sat-role_${uid}`) || 'student'; } catch { return 'student'; }
+}
+
+export async function setUserRole(role) {
+  const r = role === 'teacher' ? 'teacher' : 'student';
+  const uid = currentUser?.uid || 'anon';
+  try { localStorage.setItem(`sat-role_${uid}`, r); } catch {}
+  if (db && currentUser?.uid) {
+    try {
+      const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+      await setDoc(doc(db, 'users', currentUser.uid), { role: r }, { merge: true });
+    } catch {}
+  }
+  return r;
+}
+
 // ---------- Authentication actions ----------
 export async function loginWithEmail(email, password) {
   if (!auth) throw new Error('Firebase service is not initialized');
@@ -160,6 +178,9 @@ export async function syncFromCloud(uid) {
 
     if (snap.exists()) {
       const data = snap.data();
+      if (data.role && uid) {
+        try { localStorage.setItem(`sat-role_${uid}`, data.role); } catch {}
+      }
       let merged = false;
 
       // Merge tests
@@ -694,6 +715,14 @@ export function setupAuthGate() {
 
   if (tabSignIn) tabSignIn.onclick = () => setMode('signin');
   if (tabSignUp) tabSignUp.onclick = () => setMode('signup');
+  const roleInput = $('#gate-role');
+  gate.querySelectorAll('[data-role]').forEach(btn => {
+    btn.onclick = () => {
+      gate.querySelectorAll('[data-role]').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      if (roleInput) roleInput.value = btn.dataset.role;
+    };
+  });
   if (forgotBtn) forgotBtn.onclick = () => setMode('forgot');
   if (backBtn) backBtn.onclick = () => setMode('signin');
 
@@ -759,8 +788,10 @@ export function setupAuthGate() {
 
       try {
         if (mode === 'signup') {
+          const role = $('#gate-role')?.value || 'student';
           await registerWithEmail(email, pass, name);
-          toast('Account created and signed in successfully!');
+          await setUserRole(role);
+          toast('Account created! Please check your email to verify.');
         } else {
           await loginWithEmail(email, pass);
           toast('Welcome back! Signed in successfully.');

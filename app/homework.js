@@ -7,7 +7,7 @@ import { bank, addQuestions, sectionReady } from './data.js';
 import { startTest, startCustomFixedTest, runTest } from './digital.js';
 import { enterExamFullscreen, exitExamFullscreen } from './tools.js';
 import { renderReport } from './report.js';
-import { getUser, getDb } from './firebase.js';
+import { getUser, getDb, getUserRole, setUserRole } from './firebase.js';
 import { $, esc, fmtDate, toast, keys, uid } from './util.js';
 
 let view = null;
@@ -250,26 +250,32 @@ export async function renderHomework(v) {
   view = v;
   keys.ctl = null;
   const user = getUser();
+  const role = getUserRole();
+  const isTeacher = role === 'teacher';
   const defaultName = user?.displayName || '';
-  const assignments = await fetchTeacherAssignments();
+  const assignments = isTeacher ? await fetchTeacherAssignments() : [];
   if (!activeTeacherCode && assignments.length) activeTeacherCode = assignments[0].code;
 
   view.innerHTML = `
     <div class="page-head">
       <div>
-        <span class="page-kicker">Assignments &amp; Proctoring</span>
-        <h2>Homework &amp; Teacher Portal</h2>
-        <p>Assign restrictive timed mock tests to students, lock exam exit, and inspect every student's mistakes.</p>
+        <span class="page-kicker">${isTeacher ? 'Teacher Portal · Assignments & Proctoring' : 'Student Portal · Assigned Homework'}</span>
+        <h2>${isTeacher ? 'Teacher Homework Dashboard' : 'Join Assigned Homework'}</h2>
+        <p>${isTeacher
+          ? 'Create locked mock test assignments, share the 6-character code or link with students, and inspect every mistake.'
+          : 'Enter the 6-character homework code from your teacher and your full name to begin.'}</p>
+      </div>
+      <div>
+        <button class="btn-lite small" id="hw-switch-role">${isTeacher ? 'Switch to Student View' : 'I am a Teacher'}</button>
       </div>
     </div>
 
-    <div class="hw-grid">
-      <!-- Student Join Card -->
-      <div class="panel hw-card">
+    ${!isTeacher ? `
+      <div class="panel hw-card" style="max-width: 560px;">
         <div class="hw-card-head">
-          <span class="pexam-tag blue">For Students</span>
-          <h3>Join Assigned Homework</h3>
-          <p class="muted small">Enter the 6-character code from your teacher and your full name. Once started, you cannot exit until you submit.</p>
+          <span class="pexam-tag blue">Student Mode</span>
+          <h3>Enter Homework Code</h3>
+          <p class="muted small">Once you click Start Homework, the test enters strict locked mode and cannot be exited until submitted.</p>
         </div>
         <form id="hw-join-form" class="hw-form">
           <label>Homework Code
@@ -282,105 +288,125 @@ export async function renderHomework(v) {
           <button type="submit" class="btn" id="hw-start-btn">Find &amp; Start Homework</button>
         </form>
       </div>
-
-      <!-- Teacher Create Card -->
-      <div class="panel hw-card">
-        <div class="hw-card-head">
-          <span class="pexam-tag gold">For Teachers</span>
-          <h3>Create Locked Assignment</h3>
-          <p class="muted small">Generate a shareable link or code with strict timing. Students cannot exit or hide the timer.</p>
+    ` : `
+      <div class="hw-grid">
+        <div class="panel hw-card">
+          <div class="hw-card-head">
+            <span class="pexam-tag gold">Create Assignment</span>
+            <h3>Assign a Locked Mock Test</h3>
+            <p class="muted small">Generate a shareable link or 6-character code with strict timing. Students cannot exit or hide the timer.</p>
+          </div>
+          <form id="hw-create-form" class="hw-form">
+            <label>Assignment Title
+              <input type="text" id="hw-title" placeholder="e.g. Week 4 Math Mock Homework" required>
+            </label>
+            <label>Select Mock Test
+              <select id="hw-mock">
+                ${MOCK_OPTIONS.map(o => `<option value="${o.id}">${o.label}</option>`).join('')}
+              </select>
+            </label>
+            <label>Restrictive Time per Module
+              <select id="hw-time">
+                <option value="0">Official Standard Time (32 min R&amp;W / 35 min Math)</option>
+                <option value="30">Strict 30 min per module</option>
+                <option value="25">Strict 25 min per module</option>
+                <option value="20">Strict 20 min per module</option>
+                <option value="15">Strict 15 min per module</option>
+              </select>
+            </label>
+            <button type="submit" class="btn">Create Homework Code</button>
+          </form>
         </div>
-        <form id="hw-create-form" class="hw-form">
-          <label>Assignment Title
-            <input type="text" id="hw-title" placeholder="e.g. Week 4 Math Mock Homework" required>
-          </label>
-          <label>Select Mock Test
-            <select id="hw-mock">
-              ${MOCK_OPTIONS.map(o => `<option value="${o.id}">${o.label}</option>`).join('')}
-            </select>
-          </label>
-          <label>Restrictive Time per Module
-            <select id="hw-time">
-              <option value="0">Official Standard Time (32 min R&amp;W / 35 min Math)</option>
-              <option value="30">Strict 30 min per module</option>
-              <option value="25">Strict 25 min per module</option>
-              <option value="20">Strict 20 min per module</option>
-              <option value="15">Strict 15 min per module</option>
-            </select>
-          </label>
-          <button type="submit" class="btn">Create Homework Code</button>
-        </form>
+
+        <div class="panel hw-card">
+          <div class="hw-card-head">
+            <span class="pexam-tag blue">How It Connects</span>
+            <h3>3-Step Teacher–Student Flow</h3>
+            <p class="muted small">No manual student pairing required — everything links automatically via the homework code:</p>
+          </div>
+          <ol class="small" style="padding-left:18px;line-height:1.7;margin:4px 0 0;color:var(--muted);">
+            <li>Create an assignment on the left to get a <b>6-character code</b> and <b>Student Link</b>.</li>
+            <li>Send that link or code to your students (e.g. in Telegram).</li>
+            <li>When each student finishes, their <b>Full Name</b>, <b>timestamp</b>, <b>score</b>, and <b>every wrong answer</b> appear in your dashboard below.</li>
+          </ol>
+        </div>
       </div>
-    </div>
 
-    <!-- Teacher Dashboard -->
-    <div class="panel" style="margin-top: 22px;">
-      <div class="dash-col-head">
-        <div>
-          <h3 style="margin:0;">Teacher Results Dashboard</h3>
-          <span class="muted small">Select an assignment to view student names, submission timestamps, and question-by-question mistakes.</span>
+      <div class="panel" style="margin-top: 22px;">
+        <div class="dash-col-head">
+          <div>
+            <h3 style="margin:0;">Teacher Results Dashboard</h3>
+            <span class="muted small">Select an assignment to view student names, submission timestamps, and question-by-question mistakes.</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="text" id="hw-lookup-code" placeholder="Inspect code..." style="width:130px;text-transform:uppercase;">
+            <button class="btn-lite small" id="hw-lookup-btn">Load Code</button>
+          </div>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <input type="text" id="hw-lookup-code" placeholder="Inspect code..." style="width:130px;text-transform:uppercase;">
-          <button class="btn-lite small" id="hw-lookup-btn">Load Code</button>
-        </div>
+
+        ${assignments.length ? `
+          <div class="hw-asgn-tabs">
+            ${assignments.map(a => `
+              <button class="chip${a.code === activeTeacherCode ? ' on' : ''}" data-asgn="${a.code}">
+                ${esc(a.title)} <span class="muted">(${a.code})</span>
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        <div id="hw-results-body"></div>
       </div>
-
-      ${assignments.length ? `
-        <div class="hw-asgn-tabs">
-          ${assignments.map(a => `
-            <button class="chip${a.code === activeTeacherCode ? ' on' : ''}" data-asgn="${a.code}">
-              ${esc(a.title)} <span class="muted">(${a.code})</span>
-            </button>
-          `).join('')}
-        </div>
-      ` : ''}
-
-      <div id="hw-results-body"></div>
-    </div>
+    `}
   `;
 
-  // Student Join Handler
-  const codeInput = $('#hw-join-code', view);
-  const previewBox = $('#hw-preview-box', view);
-  let loadedAsgn = null;
-
-  const loadPreview = async code => {
-    const c = code.trim().toUpperCase();
-    if (c.length < 4) { previewBox.hidden = true; loadedAsgn = null; return; }
-    const a = await fetchAssignment(c);
-    if (a) {
-      loadedAsgn = a;
-      const opt = MOCK_OPTIONS.find(o => o.id === a.mockId);
-      previewBox.hidden = false;
-      previewBox.innerHTML = `
-        <b>${esc(a.title)}</b>
-        <div class="small muted">${esc(opt?.label || a.mockId)}</div>
-        <div class="small" style="color:var(--bad);font-weight:600;margin-top:4px;">
-          Strict Timed Mode (${a.moduleMinutes ? `${a.moduleMinutes} min/module` : 'Official Time'}) · Exit disabled until submitted
-        </div>`;
-    } else {
-      loadedAsgn = null;
-      previewBox.hidden = true;
-    }
+  $('#hw-switch-role', view).onclick = async () => {
+    await setUserRole(isTeacher ? 'student' : 'teacher');
+    renderHomework(view);
   };
-  if (pendingCode) loadPreview(pendingCode);
-  codeInput.oninput = () => loadPreview(codeInput.value);
 
-  $('#hw-join-form', view).onsubmit = async e => {
-    e.preventDefault();
-    const code = codeInput.value.trim().toUpperCase();
-    const studentName = $('#hw-student-name', view).value.trim();
-    if (!code || !studentName) return;
-    const btn = $('#hw-start-btn', view);
-    btn.disabled = true;
-    btn.textContent = 'Loading...';
-    const asgn = loadedAsgn || await fetchAssignment(code);
-    btn.disabled = false;
-    btn.textContent = 'Find & Start Homework';
-    if (!asgn) return toast(`Homework code "${code}" not found.`);
-    await startAssignmentTest(asgn, studentName);
-  };
+  if (!isTeacher) {
+    const codeInput = $('#hw-join-code', view);
+    const previewBox = $('#hw-preview-box', view);
+    let loadedAsgn = null;
+
+    const loadPreview = async code => {
+      const c = code.trim().toUpperCase();
+      if (c.length < 4) { previewBox.hidden = true; loadedAsgn = null; return; }
+      const a = await fetchAssignment(c);
+      if (a) {
+        loadedAsgn = a;
+        const opt = MOCK_OPTIONS.find(o => o.id === a.mockId);
+        previewBox.hidden = false;
+        previewBox.innerHTML = `
+          <b>${esc(a.title)}</b>
+          <div class="small muted">${esc(opt?.label || a.mockId)}</div>
+          <div class="small" style="color:var(--bad);font-weight:600;margin-top:4px;">
+            Strict Timed Mode (${a.moduleMinutes ? `${a.moduleMinutes} min/module` : 'Official Time'}) · Exit disabled until submitted
+          </div>`;
+      } else {
+        loadedAsgn = null;
+        previewBox.hidden = true;
+      }
+    };
+    if (pendingCode) loadPreview(pendingCode);
+    codeInput.oninput = () => loadPreview(codeInput.value);
+
+    $('#hw-join-form', view).onsubmit = async e => {
+      e.preventDefault();
+      const code = codeInput.value.trim().toUpperCase();
+      const studentName = $('#hw-student-name', view).value.trim();
+      if (!code || !studentName) return;
+      const btn = $('#hw-start-btn', view);
+      btn.disabled = true;
+      btn.textContent = 'Loading...';
+      const asgn = loadedAsgn || await fetchAssignment(code);
+      btn.disabled = false;
+      btn.textContent = 'Find & Start Homework';
+      if (!asgn) return toast(`Homework code "${code}" not found.`);
+      await startAssignmentTest(asgn, studentName);
+    };
+    return;
+  }
 
   // Teacher Create Handler
   $('#hw-create-form', view).onsubmit = async e => {
