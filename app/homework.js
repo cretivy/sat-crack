@@ -8,10 +8,12 @@ import { startTest, startCustomFixedTest, runTest } from './digital.js';
 import { enterExamFullscreen, exitExamFullscreen } from './tools.js';
 import { renderReport } from './report.js';
 import { getUser, getDb, getUserRole, setUserRole } from './firebase.js';
-import { $, esc, fmtDate, toast, keys, uid } from './util.js';
+import { $, esc, fmtDate, toast, keys, uid, openModal, closeModal, confirmBox } from './util.js';
 
 let view = null;
 let pendingCode = '';
+let lastCloudError = '';
+const TEACHER_PIN = 'SAT2026';
 export const homeworkRunning = () => !!view?.querySelector('.runner');
 
 const HW_LOCAL_ASGN = 'sat-hw-assignments';
@@ -65,8 +67,26 @@ async function saveAssignment(asgn) {
     try {
       const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
       await setDoc(doc(db, 'assignments', asgn.code), asgn);
+      lastCloudError = '';
     } catch (e) {
       console.warn('Firestore save assignment warning:', e);
+      lastCloudError = 'Cloud sync unavailable (Firestore permission/network). Assignment saved locally only.';
+    }
+  }
+}
+
+async function deleteAssignment(code) {
+  const local = readLocal(HW_LOCAL_ASGN, {});
+  delete local[code];
+  writeLocal(HW_LOCAL_ASGN, local);
+
+  const db = getDb();
+  if (db) {
+    try {
+      const { doc, deleteDoc } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+      await deleteDoc(doc(db, 'assignments', code));
+    } catch (e) {
+      console.warn('Firestore delete assignment warning:', e);
     }
   }
 }
@@ -119,8 +139,10 @@ async function saveSubmission(code, sub) {
     try {
       const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
       await setDoc(doc(db, 'assignments', code, 'submissions', sub.subId), sub);
+      lastCloudError = '';
     } catch (e) {
       console.warn('Firestore save submission warning:', e);
+      lastCloudError = 'Cloud submission sync failed. Check Firestore rules or internet connection.';
     }
   }
 }
@@ -135,11 +157,13 @@ async function fetchSubmissions(code) {
       const { collection, getDocs } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
       const snap = await getDocs(collection(db, 'assignments', code, 'submissions'));
       snap.forEach(d => map.set(d.id, d.data()));
+      lastCloudError = '';
     } catch (e) {
       console.warn('Firestore fetch submissions warning:', e);
+      lastCloudError = 'Could not load cloud submissions (Firestore permission/network). Showing local cache only.';
     }
   }
-  return [...map.values()].sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
+  return [...map.values()].sort((a, b) => (b.submittedAt || b.startedAt || 0) - (a.submittedAt || a.startedAt || 0));
 }
 
 export function setPendingHomeworkCode(code) {
@@ -175,6 +199,8 @@ function launchLockedRunner(t) {
         studentName: t.studentName || user?.displayName || 'Student',
         studentEmail: user?.email || '',
         studentUid: user?.uid || 'anon',
+        status: 'submitted',
+        startedAt: t.started,
         submittedAt: t.finished || Date.now(),
         tabSwitches: t.tabSwitches || 0,
         score: t.score || {},
@@ -241,6 +267,17 @@ async function startAssignmentTest(asgn, studentName) {
     if (t.modules[0]) t.modules[0].remaining = asgn.moduleMinutes * 60;
   }
   save();
+  const user = getUser();
+  await saveSubmission(asgn.code, {
+    subId: t.uid,
+    hwCode: asgn.code,
+    studentName,
+    studentEmail: user?.email || '',
+    studentUid: user?.uid || 'anon',
+    status: 'in_progress',
+    startedAt: t.started,
+    tabSwitches: 0,
+  });
   launchLockedRunner(t);
 }
 
@@ -314,6 +351,9 @@ export async function renderHomework(v) {
                 <option value="15">Strict 15 min per module</option>
               </select>
             </label>
+            <label>Deadline (Optional)
+              <input type="datetime-local" id="hw-deadline">
+            </label>
             <button type="submit" class="btn">Create Homework Code</button>
           </form>
         </div>
@@ -360,8 +400,34 @@ export async function renderHomework(v) {
   `;
 
   $('#hw-switch-role', view).onclick = async () => {
-    await setUserRole(isTeacher ? 'student' : 'teacher');
-    renderHomework(view);
+    if (isTeacher) {
+      await setUserRole('student');
+      renderHomework(view);
+      return;
+    }
+    openModal(card => {
+      card.innerHTML = `
+        <h3 style="margin:0 0 6px;">Teacher Access Required</h3>
+        <p class="muted small" style="margin:0 0 14px;">Enter your Teacher PIN to access assignment creation and student proctoring results.</p>
+        <form id="hw-pin-form" style="display:grid;gap:10px;">
+          <input type="password" id="hw-pin-input" placeholder="Enter Teacher PIN" autocomplete="off" required>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn-lite small" id="hw-pin-cancel">Cancel</button>
+            <button type="submit" class="btn small">Unlock Teacher View</button>
+          </div>
+        </form>
+      `;
+      $('#hw-pin-cancel', card).onclick = closeModal;
+      $('#hw-pin-input', card).focus();
+      $('#hw-pin-form', card).onsubmit = async e => {
+        e.preventDefault();
+        const pin = $('#hw-pin-input', card).value.trim();
+        if (pin !== TEACHER_PIN) return toast('Incorrect Teacher PIN.');
+        closeModal();
+        await setUserRole('teacher');
+        renderHomework(view);
+      };
+    }, { small: true });
   };
 
   if (!isTeacher) {
@@ -376,13 +442,17 @@ export async function renderHomework(v) {
       if (a) {
         loadedAsgn = a;
         const opt = MOCK_OPTIONS.find(o => o.id === a.mockId);
+        const expired = a.deadline && Date.now() > a.deadline;
         previewBox.hidden = false;
         previewBox.innerHTML = `
           <b>${esc(a.title)}</b>
           <div class="small muted">${esc(opt?.label || a.mockId)}</div>
           <div class="small" style="color:var(--bad);font-weight:600;margin-top:4px;">
             Strict Timed Mode (${a.moduleMinutes ? `${a.moduleMinutes} min/module` : 'Official Time'}) · Exit disabled until submitted
-          </div>`;
+          </div>
+          ${a.deadline ? `<div class="small" style="margin-top:4px;color:${expired ? 'var(--bad)' : 'var(--muted)'};">
+            ${expired ? `Deadline passed (${fmtDate(a.deadline)})` : `Due by ${fmtDate(a.deadline)}`}
+          </div>` : ''}`;
       } else {
         loadedAsgn = null;
         previewBox.hidden = true;
@@ -400,9 +470,27 @@ export async function renderHomework(v) {
       btn.disabled = true;
       btn.textContent = 'Loading...';
       const asgn = loadedAsgn || await fetchAssignment(code);
+      if (!asgn) {
+        btn.disabled = false;
+        btn.textContent = 'Find & Start Homework';
+        return toast(`Homework code "${code}" not found.`);
+      }
+      if (asgn.deadline && Date.now() > asgn.deadline) {
+        btn.disabled = false;
+        btn.textContent = 'Find & Start Homework';
+        return toast('This homework assignment has passed its deadline.');
+      }
+      const alreadyLocal = (state.tests || []).some(t => t && t.hwCode === asgn.code && t.finished && !t.deleted);
+      let alreadyCloud = false;
+      if (!alreadyLocal && user?.uid) {
+        const subs = await fetchSubmissions(asgn.code);
+        alreadyCloud = subs.some(s => s.studentUid === user.uid && s.status === 'submitted');
+      }
       btn.disabled = false;
       btn.textContent = 'Find & Start Homework';
-      if (!asgn) return toast(`Homework code "${code}" not found.`);
+      if (alreadyLocal || alreadyCloud) {
+        return toast('You have already submitted this homework. Duplicate attempts are disabled.');
+      }
       await startAssignmentTest(asgn, studentName);
     };
     return;
@@ -414,6 +502,8 @@ export async function renderHomework(v) {
     const title = $('#hw-title', view).value.trim();
     const mockId = $('#hw-mock', view).value;
     const moduleMinutes = +$('#hw-time', view).value;
+    const deadlineRaw = $('#hw-deadline', view)?.value;
+    const deadline = deadlineRaw ? new Date(deadlineRaw).getTime() : null;
     if (!title) return;
     const code = genCode();
     const asgn = {
@@ -421,6 +511,7 @@ export async function renderHomework(v) {
       title,
       mockId,
       moduleMinutes,
+      deadline: Number.isFinite(deadline) ? deadline : null,
       teacherUid: user?.uid || 'local',
       teacherName: user?.displayName || user?.email || 'Teacher',
       createdAt: Date.now(),
@@ -447,12 +538,19 @@ export async function renderHomework(v) {
     const shareUrl = `${location.origin}${location.pathname}#hw=${code}`;
 
     box.innerHTML = `
+      ${lastCloudError ? `<div class="hw-warn-banner">${esc(lastCloudError)}</div>` : ''}
       <div class="hw-share-bar">
         <div>
           <b>${esc(asgn?.title || code)}</b>
           <span class="chip small" style="margin-left:8px;">Code: ${esc(code)}</span>
+          ${asgn?.deadline ? `<span class="muted small" style="margin-left:8px;">Due ${fmtDate(asgn.deadline)}</span>` : ''}
         </div>
-        <button class="btn-lite small" id="hw-copy-link">Copy Student Link</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-lite small" id="hw-refresh-results">Refresh</button>
+          <button class="btn-lite small" id="hw-export-csv"${subs.length ? '' : ' disabled'}>Export CSV</button>
+          <button class="btn-lite small" id="hw-copy-link">Copy Student Link</button>
+          <button class="btn-lite small" id="hw-delete-asgn" style="color:var(--bad);border-color:#fecaca;">Delete</button>
+        </div>
       </div>
       ${subs.length ? `
         <div class="table-wrap">
@@ -460,7 +558,8 @@ export async function renderHomework(v) {
             <thead>
               <tr>
                 <th>Student Name</th>
-                <th>Submitted At</th>
+                <th>Status</th>
+                <th>Timestamp</th>
                 <th>R&amp;W</th>
                 <th>Math</th>
                 <th>Total</th>
@@ -469,27 +568,62 @@ export async function renderHomework(v) {
               </tr>
             </thead>
             <tbody>
-              ${subs.map(s => `
+              ${subs.map(s => {
+                const inProg = s.status === 'in_progress';
+                return `
                 <tr>
                   <td><b>${esc(s.studentName)}</b><div class="muted small">${esc(s.studentEmail || '')}</div></td>
-                  <td>${fmtDate(s.submittedAt)}</td>
+                  <td>${inProg
+                    ? '<span class="hw-status-badge prog">In Progress</span>'
+                    : '<span class="hw-status-badge done">Submitted</span>'}</td>
+                  <td>${fmtDate(s.submittedAt || s.startedAt)}</td>
                   <td>${s.score?.rw?.scaled ?? '—'}</td>
                   <td>${s.score?.math?.scaled ?? '—'}</td>
                   <td><b>${s.score?.total ?? '—'}</b></td>
                   <td>${s.tabSwitches > 0
                     ? `<span class="score-badge" style="background:var(--badbg);color:var(--bad);border-color:#fecaca;">${s.tabSwitches} tab exit${s.tabSwitches === 1 ? '' : 's'}</span>`
                     : '<span class="score-badge">Clean</span>'}</td>
-                  <td class="num"><button class="btn-lite small" data-inspect="${s.subId}">Inspect Mistakes</button></td>
-                </tr>
-              `).join('')}
+                  <td class="num">${inProg
+                    ? '<span class="muted small">Testing...</span>'
+                    : `<button class="btn-lite small" data-inspect="${s.subId}">Inspect Mistakes</button>`}</td>
+                </tr>`;
+              }).join('')}
             </tbody>
           </table>
         </div>
-      ` : '<p class="muted small">No students have submitted this homework yet. Share the link above with your class.</p>'}
+      ` : '<p class="muted small">No students have started or submitted this homework yet. Share the link above with your class.</p>'}
     `;
 
     $('#hw-copy-link', box)?.addEventListener('click', () => {
       navigator.clipboard?.writeText(shareUrl).then(() => toast('Student link copied!')).catch(() => toast(shareUrl));
+    });
+    $('#hw-refresh-results', box)?.addEventListener('click', () => renderResults(code));
+    $('#hw-export-csv', box)?.addEventListener('click', () => {
+      const rows = [['Student Name', 'Email', 'Status', 'Timestamp', 'R&W', 'Math', 'Total', 'Tab Exits']];
+      for (const s of subs) {
+        rows.push([
+          s.studentName || '',
+          s.studentEmail || '',
+          s.status === 'in_progress' ? 'In Progress' : 'Submitted',
+          new Date(s.submittedAt || s.startedAt || Date.now()).toISOString(),
+          s.score?.rw?.scaled ?? '',
+          s.score?.math?.scaled ?? '',
+          s.score?.total ?? '',
+          s.tabSwitches || 0,
+        ]);
+      }
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = `homework-${code}-results.csv`;
+      a.click();
+    });
+    $('#hw-delete-asgn', box)?.addEventListener('click', async () => {
+      if (!await confirmBox(`Delete assignment "${asgn?.title || code}" (${code})?`, { ok: 'Delete', danger: true })) return;
+      await deleteAssignment(code);
+      activeTeacherCode = '';
+      toast('Assignment deleted.');
+      renderHomework(view);
     });
 
     box.querySelectorAll('[data-inspect]').forEach(btn => {

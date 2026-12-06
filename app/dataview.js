@@ -1,7 +1,7 @@
 // Data tab: question bank status, progress export/import, storage, reset, installing elsewhere.
 import { state, onServer, onWebsite, linked, wantsLink, setWantsLink, exportState, importState, resetProgress, idbClear, idbCount, metaGet } from './store.js';
 import { bank } from './data.js';
-import { $, esc, fmtDate, toast, n, install, reportProblemURL } from './util.js';
+import { $, esc, fmtDate, toast, n, install, reportProblemURL, confirmBox } from './util.js';
 import { exportBank, importBank } from './bank.js';
 import { addQuestions } from './data.js';
 
@@ -66,7 +66,7 @@ export async function renderData(view, { resync, reload }) {
   };
   $('#d-pdfs', view)?.addEventListener('click', async () => { await idbClear('files'); toast('Stored PDFs removed.'); renderData(view, { resync, reload }); });
   $('#d-reset', view).onclick = async () => {
-    if (!confirm('Erase all answers, notes, flags and tests on this device?')) return;
+    if (!await confirmBox('Erase all answers, notes, flags and tests on this device?', { ok: 'Erase all', danger: true })) return;
     try { await resetProgress(); toast('Progress reset.'); reload(); } catch (err) { toast(err.message); }
   };
 }
