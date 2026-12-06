@@ -41,13 +41,20 @@ export async function initFirebase() {
       currentUser = user;
       if (user) {
         switchUserState(user.uid);
-        await syncFromCloud(user.uid);
       } else {
         clearUserState();
       }
-      authListeners.forEach(fn => fn(currentUser));
       updateAuthUI();
       syncGateVisibility();
+      authListeners.forEach(fn => { try { fn(currentUser); } catch (e) { console.warn(e); } });
+      if (user) {
+        try {
+          await syncFromCloud(user.uid);
+          authListeners.forEach(fn => { try { fn(currentUser); } catch (e) { console.warn(e); } });
+        } catch (e) {
+          console.warn('Cloud sync warning:', e);
+        }
+      }
     });
 
     return true;
@@ -731,7 +738,13 @@ export function setupAuthGate() {
       try {
         if (errorBox) errorBox.style.display = 'none';
         googleBtn.disabled = true;
-        await loginWithGoogle();
+        const cred = await loginWithGoogle();
+        if (cred?.user) {
+          currentUser = cred.user;
+          switchUserState(cred.user.uid);
+          updateAuthUI();
+          syncGateVisibility();
+        }
         toast('Signed in with Google successfully!');
       } catch (err) {
         if (errorBox) {
@@ -789,11 +802,20 @@ export function setupAuthGate() {
       try {
         if (mode === 'signup') {
           const role = $('#gate-role')?.value || 'student';
-          await registerWithEmail(email, pass, name);
+          const cred = await registerWithEmail(email, pass, name);
+          if (cred?.user) currentUser = cred.user;
           await setUserRole(role);
+          updateAuthUI();
+          syncGateVisibility();
           toast('Account created! Please check your email to verify.');
         } else {
-          await loginWithEmail(email, pass);
+          const cred = await loginWithEmail(email, pass);
+          if (cred?.user) {
+            currentUser = cred.user;
+            switchUserState(cred.user.uid);
+          }
+          updateAuthUI();
+          syncGateVisibility();
           toast('Welcome back! Signed in successfully.');
         }
       } catch (err) {

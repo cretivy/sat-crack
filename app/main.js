@@ -207,6 +207,8 @@ installBtn.onclick = async () => { await install.prompt(); paintInstall(); };
 
 // ---------- boot ----------
 (async () => {
+  setupAuthGate();
+  initFirebase().then(() => updateAuthUI()).catch(() => {});
   await detectServer();
   if (onWebsite && new URLSearchParams(location.search).has('link')) { setWantsLink(true); history.replaceState(null, '', location.pathname); }
   if (onWebsite) await findLocalApp();
@@ -237,8 +239,6 @@ installBtn.onclick = async () => { await install.prompt(); paintInstall(); };
   const start = rawHash.startsWith('hw=') ? 'homework' : (VIEWS.includes(rawHash) ? rawHash : 'home');
   show(start);
   await resumeLockedHomeworkIfAny($('#v-homework'));
-  setupAuthGate();
-  initFirebase().then(() => updateAuthUI()).catch(() => {});
   const info = await metaGet('bankSynced');
   if (!info && !bank.Q.length) resync();
   else if (linked) fetch(api('api/seed-info')).then(r => r.json()).then(i => { if (!i.exists) saveSeed(); }).catch(() => {});
