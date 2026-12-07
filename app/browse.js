@@ -53,7 +53,22 @@ export function renderBrowse(view) {
       <div class="qb-pager" id="qb-pager"></div>
     </div>
 
-    <ol class="list blist qb-list"></ol>
+    <div class="panel qb-table-panel">
+      <div class="table-wrap">
+        <table class="data qb-table">
+          <thead>
+            <tr>
+              <th style="width:70px;">Status</th>
+              <th style="width:62px;">Band</th>
+              <th style="width:240px;">Skill &amp; Domain</th>
+              <th>Question</th>
+              <th class="num" style="width:110px;"></th>
+            </tr>
+          </thead>
+          <tbody class="blist"></tbody>
+        </table>
+      </div>
+    </div>
     <div class="qb-toolbar qb-toolbar-bottom">
       <span class="bcount-foot muted small"></span>
       <div class="qb-pager" id="qb-pager-bottom"></div>
@@ -109,9 +124,9 @@ export function renderBrowse(view) {
   };
 
   $('.blist', view).onclick = e => {
-    const li = e.target.closest('li[data-id]');
-    if (!li) return;
-    const q = bank.byId.get(li.dataset.id);
+    const tr = e.target.closest('tr[data-id]');
+    if (!tr) return;
+    const q = bank.byId.get(tr.dataset.id);
     if (!q) return;
     const a = attemptsById().get(q.id) || [];
     openModal(card => mountPractice(card, q, {
@@ -208,23 +223,23 @@ function list(view) {
     const badge = last
       ? `<span class="qb-badge ${last.correct ? 'ok' : 'bad'}">${last.correct ? '✓' : '✗'}</span>`
       : '<span class="qb-badge new">New</span>';
-    return `<li class="qb-row" data-id="${q.id}">
-      ${badge}
-      <span class="bandtag b${q.band}">B${q.band}</span>
-      <div class="qb-main">
-        <div class="qb-meta">
-          <span class="qb-sec">${esc(SHORT[q.section] || q.section)}</span>
-          <span class="qb-dot">·</span>
-          <span class="qb-dom">${esc(q.domain)}</span>
-          <span class="qb-dot">›</span>
-          <span class="qb-sk">${esc(q.skill)}</span>
+    const icons = `${isFlagged(q.id) ? '<span class="qb-flag" title="Flagged">⚑</span>' : ''}${a.some(x => x.note) ? '<span class="qb-note" title="Has notes">✎</span>' : ''}`;
+    return `<tr class="qb-tr" data-id="${q.id}">
+      <td>${badge}</td>
+      <td><span class="bandtag b${q.band}">B${q.band}</span></td>
+      <td>
+        <div class="qb-skill-cell">
+          <b>${esc(q.skill)}</b>
+          <span>${esc(SHORT[q.section] || q.section)} · ${esc(q.domain)}</span>
         </div>
-        <div class="qb-snip">${esc(snippet(q))}</div>
-      </div>
-      <div class="qb-icons">
-        ${isFlagged(q.id) ? '<span class="qb-flag" title="Flagged">⚑</span>' : ''}
-        ${a.some(x => x.note) ? '<span class="qb-note" title="Has notes">✎</span>' : ''}
-      </div>
-    </li>`;
-  }).join('') || '<div class="empty-state" style="border:0;padding:36px 16px;"><b>No matching questions</b><p>Try clearing some filters or changing your search keyword.</p></div>';
+      </td>
+      <td class="qb-snip-cell"><div class="qb-snip">${esc(snippet(q))}</div></td>
+      <td class="num">
+        <div class="qb-act">
+          ${icons}
+          <button type="button" class="btn-lite small">Open</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5"><div class="empty-state" style="border:0;padding:36px 16px;"><b>No matching questions</b><p>Try clearing some filters or changing your search keyword.</p></div></td></tr>';
 }

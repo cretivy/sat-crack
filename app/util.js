@@ -75,10 +75,14 @@ export const answerText = q => !q ? '—' : q.type === 'mcq' ? (q.answer?.[0] ??
 
 // ---------- one-line text preview (MathSpeak alt text compacted to symbols) ----------
 const SPEAK = [[/StartFraction (.+?) Over (.+?) EndFraction/g, '($1)/($2)'], [/RootIndex (\S+) StartRoot/g, '$1√('],
-  [/StartRoot/g, '√('], [/EndRoot/g, ')'], [/ ?Superscript ?/g, '^'], [/ ?Subscript ?/g, '_'], [/ ?Baseline ?/g, ' '],
-  [/left parenthesis ?/g, '('], [/ ?right parenthesis/g, ')'], [/greater than or equal to/g, '≥'], [/less than or equal to/g, '≤'],
+  [/StartRoot/g, '√('], [/EndRoot/g, ')'], [/StartAbsoluteValue\s*/g, '|'], [/\s*EndAbsoluteValue/g, '|'],
+  [/ ?Superscript ?/g, '^'], [/ ?Subscript ?/g, '_'], [/ ?Baseline ?/g, ' '],
+  [/(?:left|open) parenthesis,?\s*/gi, '('], [/,?\s*(?:right|close) parenthesis/gi, ')'],
+  [/greater than or equal to/g, '≥'], [/less than or equal to/g, '≤'],
   [/greater than/g, '>'], [/less than/g, '<'], [/\bequals\b/g, '='], [/\bplus\b/g, '+'], [/\bminus\b/g, '−'],
-  [/\bnegative /g, '−'], [/\btimes\b/g, '·'], [/ squared/g, '²'], [/ cubed/g, '³'], [/\bpi\b/g, 'π'], [/\(([\w.]+)\)/g, '$1']];
+  [/\bnegative /g, '−'], [/\btimes\b/g, '·'], [/ squared/g, '²'], [/ cubed/g, '³'], [/\bpi\b/g, 'π'],
+  [/\\\(|\\\)/g, ''], [/\\sqrt\{([^}]+)\}/g, '√($1)'], [/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)'],
+  [/\\cdot/g, '·'], [/\(([\w.]+)\)/g, '$1']];
 const compact = t => { for (let i = 0; i < 3; i++) for (const [re, r] of SPEAK) t = t.replace(re, r); return t; };
 const snipCache = new Map(), decoder = document.createElement('textarea');
 export function snippet(q) {
