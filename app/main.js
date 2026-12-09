@@ -59,8 +59,11 @@ function show(v) {
     console.error(`Error rendering view ${v}:`, err);
   }
   if (v !== 'tests' && v !== 'predictions') keys.ctl = null;
+  view.classList.remove('view-enter');
+  void view.offsetWidth;
+  view.classList.add('view-enter');
   history.replaceState(null, '', '#' + v);
-  scrollTo(0, 0);
+  scrollTo({ top: 0, behavior: 'smooth' });
 }
 function browseSkill(section, domain, skill) { Object.assign(bf, { section, domain, skill, band: '', status: '', text: '' }); show('browse'); }
 $$('#app-sidebar button[data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
@@ -115,7 +118,7 @@ async function resync() {
     $('#dl').hidden = false; $('#dl .dl-text').textContent = 'Questions are downloading in another tab of this app.';
     // if that tab is closed before it finishes, carry on here
     takeover = new AbortController();
-    navigator.locks.request('sat-practice-download', { signal: takeover.signal }, () => download()).catch(() => {});
+    navigator.locks.request('sat-practice-download', { signal: takeover.signal }, () => download()).catch(() => { });
   });
 }
 let takeover = null;
@@ -157,8 +160,10 @@ async function download() {
 // Local app: the first browser to download the bank leaves a copy with the server for other browsers here.
 async function saveSeed() {
   const questions = await idbGetAll('questions');
-  await fetch(api('api/seed'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ kind: 'sat-practice-questions', exported: Date.now(), questions }) }).catch(() => {});
+  await fetch(api('api/seed'), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ kind: 'sat-practice-questions', exported: Date.now(), questions })
+  }).catch(() => { });
 }
 async function loadSeed() {
   try {
@@ -208,7 +213,7 @@ installBtn.onclick = async () => { await install.prompt(); paintInstall(); };
 // ---------- boot ----------
 (async () => {
   setupAuthGate();
-  initFirebase().then(() => updateAuthUI()).catch(() => {});
+  initFirebase().then(() => updateAuthUI()).catch(() => { });
   await detectServer();
   if (onWebsite && new URLSearchParams(location.search).has('link')) { setWantsLink(true); history.replaceState(null, '', location.pathname); }
   if (onWebsite) await findLocalApp();
@@ -227,7 +232,7 @@ installBtn.onclick = async () => { await install.prompt(); paintInstall(); };
         const pred = await pr.json();
         if (pred?.questions?.length) {
           addQuestions(pred.questions);
-          idbPutMany('questions', pred.questions).catch(() => {});
+          idbPutMany('questions', pred.questions).catch(() => { });
         }
       }
     } catch (err) {
@@ -241,6 +246,6 @@ installBtn.onclick = async () => { await install.prompt(); paintInstall(); };
   await resumeLockedHomeworkIfAny($('#v-homework'));
   const info = await metaGet('bankSynced');
   if (!info && !bank.Q.length) resync();
-  else if (linked) fetch(api('api/seed-info')).then(r => r.json()).then(i => { if (!i.exists) saveSeed(); }).catch(() => {});
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  else if (linked) fetch(api('api/seed-info')).then(r => r.json()).then(i => { if (!i.exists) saveSeed(); }).catch(() => { });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
 })();
