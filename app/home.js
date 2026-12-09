@@ -4,7 +4,8 @@ import { bank, attemptsById } from './data.js';
 import { estimateFromPractice } from './scoring.js';
 import { progressText, timingLabel } from './digital.js';
 import { getUser } from './firebase.js';
-import { esc, pct, n, nav, fmtDate } from './util.js';
+import { getDailyStats, getMockStudyPath, launchDailyHomework } from './plan.js';
+import { $, esc, pct, n, nav, fmtDate } from './util.js';
 
 export function renderHome(view) {
   const user = getUser();
@@ -28,6 +29,8 @@ export function renderHome(view) {
   const currentScore = latestTest?.score?.total ?? estTotal;
   const firstName = user?.displayName ? user.displayName.split(' ')[0] : (user?.email ? user.email.split('@')[0] : null);
   const totalBank = bank.Q.length || 2000;
+  const daily = getDailyStats();
+  const studyPath = getMockStudyPath();
 
   // Build 8-day practice activity bar chart data
   const days = [];
@@ -67,6 +70,27 @@ export function renderHome(view) {
         `).join('')}
       </div>
     ` : ''}
+
+    <!-- Daily Homework & Mock Study Path Habit Card -->
+    <div class="panel sp-home-banner${daily.doneToday ? ' done' : ''}">
+      <div class="sp-home-left">
+        <div class="sp-home-badges">
+          <span class="pexam-tag ${daily.doneToday ? 'blue' : 'gold'}">${daily.doneToday ? 'Daily Goal Met ✓' : 'Daily Homework Due'}</span>
+          <span class="chip small">🔥 ${daily.streakDays}-day streak</span>
+          ${studyPath?.weak?.[0] ? `<span class="muted small">Focus: <b>${esc(studyPath.weak[0].domain)}</b></span>` : ''}
+        </div>
+        <div class="sp-home-prog">
+          <b>${daily.todayCount} / ${daily.goal} questions today</b>
+          <div class="qb-prog-bar"><span style="width:${daily.pct}%"></span></div>
+        </div>
+      </div>
+      <div class="sp-home-actions">
+        <button type="button" class="btn-lite small" data-go="plan">View 7-Day Path</button>
+        <button type="button" class="sh-btn-dark small" id="home-daily-hw">
+          ${daily.doneToday ? 'Bonus Practice' : 'Do Today’s Homework'}
+        </button>
+      </div>
+    </div>
 
     <!-- 4 Shadcn KPI Cards -->
     <div class="sh-kpis">
@@ -196,5 +220,15 @@ export function renderHome(view) {
 
   view.querySelectorAll('[data-go]').forEach(el => {
     el.onclick = () => nav.go(el.dataset.go);
+  });
+  $('#home-daily-hw', view)?.addEventListener('click', () => {
+    const remaining = Math.min(15, Math.max(5, daily.goal - daily.todayCount));
+    launchDailyHomework({
+      domains: studyPath?.weak?.map(w => w.domain) || null,
+      count: daily.doneToday ? 15 : remaining,
+      bandMin: studyPath?.bandMin || 1,
+      bandMax: studyPath?.bandMax || 7,
+      onComplete: () => renderHome(view),
+    });
   });
 }
