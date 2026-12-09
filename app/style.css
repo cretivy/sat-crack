@@ -969,7 +969,7 @@ main.wrap > section.view-enter {
 .leo-mascot {
   position: fixed; left: 0; top: 0; z-index: 45;
   width: 46px; height: 38px; cursor: pointer;
-  filter: drop-shadow(0 4px 8px rgba(37, 99, 235, 0.28));
+  filter: drop-shadow(0 4px 8px rgba(24, 24, 27, 0.24));
   transform-origin: bottom center;
   transition: transform .11s var(--ease);
   will-change: transform;

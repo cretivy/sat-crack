@@ -1,49 +1,49 @@
-// Fierce Electric-Blue Leopard mascot: always perches on real headings/cards (never floats in mid-air) and leaps immediately on page switch.
+// Fierce Silver-Gray Leopard mascot: always perches on real headings/cards (never floats in mid-air) and leaps immediately on page switch.
 
 const LEOPARD_SVG = `
 <svg viewBox="0 0 72 54" width="52" height="39" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <linearGradient id="leoBodyGrad" x1="14" y1="16" x2="58" y2="44" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#2563eb"/>
-      <stop offset="100%" stop-color="#1e40af"/>
+      <stop offset="0%" stop-color="#a1a1aa"/>
+      <stop offset="50%" stop-color="#71717a"/>
+      <stop offset="100%" stop-color="#3f3f46"/>
     </linearGradient>
     <linearGradient id="leoHeadGrad" x1="40" y1="8" x2="60" y2="28" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#60a5fa"/>
-      <stop offset="100%" stop-color="#1d4ed8"/>
+      <stop offset="0%" stop-color="#d4d4d8"/>
+      <stop offset="100%" stop-color="#52525b"/>
     </linearGradient>
   </defs>
   <!-- Sleek whipped tail -->
-  <path class="leo-tail" d="M14 33C6 30 3 21 9 15" stroke="#1d4ed8" stroke-width="4.5" stroke-linecap="round"/>
-  <circle cx="9" cy="15" r="2.3" fill="#0f172a"/>
+  <path class="leo-tail" d="M14 33C6 30 3 21 9 15" stroke="#52525b" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="9" cy="15" r="2.3" fill="#18181b"/>
   <!-- Back legs -->
-  <path class="leo-leg-b" d="M16 34L13 47C13 48.5 17 49 18.5 47.5L22 36Z" fill="#1e3a8a"/>
-  <path class="leo-leg-b2" d="M23 35L21 47.5C21 49 25 49 26.5 47.5L29 36Z" fill="#1d4ed8"/>
+  <path class="leo-leg-b" d="M16 34L13 47C13 48.5 17 49 18.5 47.5L22 36Z" fill="#3f3f46"/>
+  <path class="leo-leg-b2" d="M23 35L21 47.5C21 49 25 49 26.5 47.5L29 36Z" fill="#52525b"/>
   <!-- Athletic Body -->
   <path d="M14 31C14 23 23 20 33 21C41 21.5 45 25 45 31C45 36.5 38 39 28 39C19 39 14 36 14 31Z" fill="url(#leoBodyGrad)"/>
   <!-- Leopard Rosette Spots -->
-  <circle cx="22" cy="28" r="2.3" fill="#0f172a" opacity="0.82"/>
-  <circle cx="29" cy="25" r="2.6" fill="#0f172a" opacity="0.82"/>
-  <circle cx="35" cy="30" r="2.1" fill="#0f172a" opacity="0.82"/>
-  <circle cx="26" cy="34" r="1.9" fill="#0f172a" opacity="0.82"/>
-  <circle cx="19" cy="33" r="1.6" fill="#0f172a" opacity="0.75"/>
+  <circle cx="22" cy="28" r="2.3" fill="#18181b" opacity="0.82"/>
+  <circle cx="29" cy="25" r="2.6" fill="#18181b" opacity="0.82"/>
+  <circle cx="35" cy="30" r="2.1" fill="#18181b" opacity="0.82"/>
+  <circle cx="26" cy="34" r="1.9" fill="#18181b" opacity="0.82"/>
+  <circle cx="19" cy="33" r="1.6" fill="#18181b" opacity="0.75"/>
   <!-- Front legs -->
-  <path class="leo-leg-f" d="M36 33L35 47.5C35 49 39 49 40 47.5L42 34Z" fill="#2563eb"/>
-  <path class="leo-leg-f2" d="M41 33L42 47.5C42 49 46 49 46.5 47.5L46 32Z" fill="#1e3a8a"/>
+  <path class="leo-leg-f" d="M36 33L35 47.5C35 49 39 49 40 47.5L42 34Z" fill="#52525b"/>
+  <path class="leo-leg-f2" d="M41 33L42 47.5C42 49 46 49 46.5 47.5L46 32Z" fill="#3f3f46"/>
   <!-- Pointed fierce ears -->
   <g class="leo-ears">
-    <path d="M39 15L36 6L45 11Z" fill="#1d4ed8"/>
-    <path d="M52 11L58 5L57 15Z" fill="#1d4ed8"/>
-    <path d="M39.5 13L38 8.5L43 11.5Z" fill="#7dd3fc"/>
-    <path d="M53 11.5L56.5 7.8L55.8 13Z" fill="#7dd3fc"/>
+    <path d="M39 15L36 6L45 11Z" fill="#52525b"/>
+    <path d="M52 11L58 5L57 15Z" fill="#52525b"/>
+    <path d="M39.5 13L38 8.5L43 11.5Z" fill="#e4e4e7"/>
+    <path d="M53 11.5L56.5 7.8L55.8 13Z" fill="#e4e4e7"/>
   </g>
   <!-- Head -->
   <ellipse cx="49" cy="19" rx="11" ry="9.2" fill="url(#leoHeadGrad)"/>
   <!-- Cheek fur spikes -->
-  <path d="M39 20L36 22L40 24Z" fill="#2563eb"/>
-  <path d="M59 20L62 22L58 24Z" fill="#1d4ed8"/>
+  <path d="M39 20L36 22L40 24Z" fill="#71717a"/>
+  <path d="M59 20L62 22L58 24Z" fill="#52525b"/>
   <!-- Forehead markings -->
-  <path d="M45 11.5L47 15M53 11.5L51 15" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M45 11.5L47 15M53 11.5L51 15" stroke="#18181b" stroke-width="1.6" stroke-linecap="round"/>
   <!-- Fierce glowing eyes + angry brows -->
   <g class="leo-eyes">
     <ellipse cx="45" cy="19" rx="2.4" ry="1.8" fill="#fef08a"/>
@@ -52,12 +52,12 @@ const LEOPARD_SVG = `
     <ellipse cx="53.9" cy="19" rx="1.1" ry="1.5" fill="#09090b"/>
   </g>
   <!-- Sharp angry eyebrows -->
-  <path d="M41.5 15.6L47.5 17.5" stroke="#0f172a" stroke-width="2.1" stroke-linecap="round"/>
-  <path d="M57 15.6L51 17.5" stroke="#0f172a" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M41.5 15.6L47.5 17.5" stroke="#18181b" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M57 15.6L51 17.5" stroke="#18181b" stroke-width="2.1" stroke-linecap="round"/>
   <!-- Muzzle & fierce snarl -->
-  <ellipse cx="49.5" cy="24" rx="4.8" ry="3.2" fill="#bae6fd"/>
-  <path d="M48 22.4L51 22.4L49.5 24.2Z" fill="#0f172a"/>
-  <path d="M46.5 25.6Q49.5 24.2 52.5 25.6" stroke="#0f172a" stroke-width="1.3" stroke-linecap="round"/>
+  <ellipse cx="49.5" cy="24" rx="4.8" ry="3.2" fill="#e4e4e7"/>
+  <path d="M48 22.4L51 22.4L49.5 24.2Z" fill="#18181b"/>
+  <path d="M46.5 25.6Q49.5 24.2 52.5 25.6" stroke="#18181b" stroke-width="1.3" stroke-linecap="round"/>
   <path d="M47.3 25.4L47.9 26.8L48.6 25.3Z" fill="#ffffff"/>
   <path d="M50.4 25.3L51.1 26.8L51.7 25.4Z" fill="#ffffff"/>
 </svg>`;
