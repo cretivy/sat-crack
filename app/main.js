@@ -11,6 +11,7 @@ import { renderBrowse, bf } from './browse.js';
 import { renderPlan } from './plan.js';
 import { renderData } from './dataview.js';
 import { initFirebase, updateAuthUI, scheduleCloudSync, setupAuthGate, onAuth } from './firebase.js';
+import { initMascot, nudgeMascot } from './mascot.js';
 import { $, $$, keys, toast, n, nav, closeModal, textScale, install, reportProblemURL } from './util.js';
 
 onSave(scheduleCloudSync);
@@ -64,6 +65,7 @@ function show(v) {
   view.classList.add('view-enter');
   history.replaceState(null, '', '#' + v);
   scrollTo({ top: 0, behavior: 'smooth' });
+  nudgeMascot();
 }
 function browseSkill(section, domain, skill) { Object.assign(bf, { section, domain, skill, band: '', status: '', text: '' }); show('browse'); }
 $$('#app-sidebar button[data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
@@ -243,6 +245,7 @@ installBtn.onclick = async () => { await install.prompt(); paintInstall(); };
   if (rawHash.startsWith('hw=')) setPendingHomeworkCode(rawHash.slice(3));
   const start = rawHash.startsWith('hw=') ? 'homework' : (VIEWS.includes(rawHash) ? rawHash : 'home');
   show(start);
+  initMascot();
   await resumeLockedHomeworkIfAny($('#v-homework'));
   const info = await metaGet('bankSynced');
   if (!info && !bank.Q.length) resync();

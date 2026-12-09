@@ -964,3 +964,30 @@ main.wrap > section.view-enter {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Cute Blue Leopard Mascot */
+.leo-mascot {
+  position: fixed; left: 0; top: 0; z-index: 45;
+  width: 44px; height: 36px; cursor: pointer;
+  filter: drop-shadow(0 4px 8px rgba(37, 99, 235, 0.28));
+  will-change: transform;
+  user-select: none; -webkit-user-select: none;
+}
+.leo-mascot svg { display: block; animation: leoBreathe 2.2s ease-in-out infinite; transform-origin: bottom center; }
+.leo-mascot.is-jumping svg { animation: none; transform: scale(1.06, 0.94); }
+.leo-mascot .leo-tail { transform-origin: 13px 33px; animation: leoTail 1.8s ease-in-out infinite; }
+.leo-bubble {
+  position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+  margin-bottom: 4px; white-space: nowrap; pointer-events: none;
+  background: #09090b; color: #ffffff; font-size: 11px; font-weight: 600;
+  padding: 4px 9px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+@keyframes leoBreathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.95) translateY(1px); }
+}
+@keyframes leoTail {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(10deg); }
+}
+body.testing .leo-mascot { display: none !important; }
