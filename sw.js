@@ -1,6 +1,6 @@
 // Network-first cache for the app shell so it opens offline after the first visit.
 // Questions and PDFs live in IndexedDB; College Board requests are never cached here.
-const CACHE = 'sat-practice-v8';
+const CACHE = 'sat-practice-v9';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))

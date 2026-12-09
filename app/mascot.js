@@ -1,16 +1,16 @@
-// Cute Blue Leopard mascot that hops smoothly between headings & cards (hidden during tests & auth gate).
+// Lively Blue Leopard mascot with cat-like pounce anticipation, mid-air stretch, landing bounce, and double-hops.
 
 const LEOPARD_SVG = `
-<svg viewBox="0 0 64 52" width="44" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<svg viewBox="0 0 64 52" width="46" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <!-- Tail -->
   <path class="leo-tail" d="M13 33C6 31 4 23 9 19" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
-  <circle cx="9" cy="19" r="2.2" fill="#1e3a8a"/>
+  <circle class="leo-tail-tip" cx="9" cy="19" r="2.2" fill="#1e3a8a"/>
   <!-- Back legs -->
   <rect class="leo-leg-b" x="15" y="34" width="6" height="12" rx="3" fill="#1d4ed8"/>
   <rect class="leo-leg-b2" x="23" y="35" width="6" height="11" rx="3" fill="#2563eb"/>
   <!-- Body -->
   <ellipse cx="29" cy="31" rx="15" ry="10" fill="#3b82f6"/>
-  <!-- Spots on body -->
+  <!-- Spots -->
   <circle cx="22" cy="29" r="2.1" fill="#1e3a8a" opacity="0.85"/>
   <circle cx="29" cy="26" r="2.4" fill="#1e3a8a" opacity="0.85"/>
   <circle cx="34" cy="32" r="1.9" fill="#1e3a8a" opacity="0.85"/>
@@ -19,37 +19,35 @@ const LEOPARD_SVG = `
   <rect class="leo-leg-f" x="34" y="34" width="6" height="12" rx="3" fill="#2563eb"/>
   <rect class="leo-leg-f2" x="40" y="34" width="5.5" height="12" rx="3" fill="#1d4ed8"/>
   <!-- Ears -->
-  <circle cx="40" cy="12" r="4.2" fill="#2563eb"/>
-  <circle cx="51" cy="12" r="4.2" fill="#2563eb"/>
-  <circle cx="40" cy="12" r="2" fill="#93c5fd"/>
-  <circle cx="51" cy="12" r="2" fill="#93c5fd"/>
+  <g class="leo-ears">
+    <circle cx="40" cy="12" r="4.2" fill="#2563eb"/>
+    <circle cx="51" cy="12" r="4.2" fill="#2563eb"/>
+    <circle cx="40" cy="12" r="2" fill="#93c5fd"/>
+    <circle cx="51" cy="12" r="2" fill="#93c5fd"/>
+  </g>
   <!-- Head -->
   <ellipse cx="46" cy="20" rx="10.5" ry="9" fill="#3b82f6"/>
-  <!-- Forehead spots -->
   <circle cx="43" cy="14.5" r="1.4" fill="#1e3a8a" opacity="0.8"/>
   <circle cx="48.5" cy="14.5" r="1.4" fill="#1e3a8a" opacity="0.8"/>
-  <!-- Eyes -->
-  <circle cx="43" cy="19.5" r="2.1" fill="#ffffff"/>
-  <circle cx="50" cy="19.5" r="2.1" fill="#ffffff"/>
-  <circle cx="43.5" cy="19.5" r="1.15" fill="#09090b"/>
-  <circle cx="50.5" cy="19.5" r="1.15" fill="#09090b"/>
+  <!-- Eyes (blinking) -->
+  <g class="leo-eyes">
+    <circle cx="43" cy="19.5" r="2.1" fill="#ffffff"/>
+    <circle cx="50" cy="19.5" r="2.1" fill="#ffffff"/>
+    <circle cx="43.5" cy="19.5" r="1.15" fill="#09090b"/>
+    <circle cx="50.5" cy="19.5" r="1.15" fill="#09090b"/>
+  </g>
   <!-- Muzzle & Nose -->
   <ellipse cx="47" cy="24" rx="4.5" ry="3" fill="#bfdbfe"/>
   <path d="M45.5 22.8L48.5 22.8L47 24.4Z" fill="#1e3a8a"/>
 </svg>`;
 
-const QUOTES = [
-  '1600 mode!',
-  'Keep going!',
-  'SAT Crack!',
-  'Stay sharp!',
-  'You got this!',
-];
+const QUOTES = ['1600 mode!', 'Keep going!', 'SAT Crack!', 'Stay sharp!', 'You got this!'];
 
 let el = null;
 let bubble = null;
 let curX = 180;
 let curY = 120;
+let curFlip = false;
 let jumping = false;
 let hopTimer = null;
 let started = false;
@@ -67,6 +65,7 @@ function pickTarget() {
     'main.wrap > section:not([hidden]) h2',
     'main.wrap > section:not([hidden]) .sh-card',
     'main.wrap > section:not([hidden]) .qb-sec-card h3',
+    'main.wrap > section:not([hidden]) .qb-dom-head b',
     'main.wrap > section:not([hidden]) .panel h3',
     '.sb-nav button.on',
     '.sb-nav button[data-v="browse"]',
@@ -76,7 +75,7 @@ function pickTarget() {
   for (const sel of selectors) {
     for (const node of document.querySelectorAll(sel)) {
       const r = node.getBoundingClientRect();
-      if (r.width > 30 && r.height > 12 && r.top > 64 && r.bottom < window.innerHeight - 30 && r.left > 0 && r.right < window.innerWidth) {
+      if (r.width > 30 && r.height > 12 && r.top > 62 && r.bottom < window.innerHeight - 34 && r.left > 0 && r.right < window.innerWidth) {
         candidates.push(r);
       }
     }
@@ -88,60 +87,99 @@ function pickTarget() {
     };
   }
   const r = candidates[Math.floor(Math.random() * candidates.length)];
-  const offsetX = Math.min(r.width - 48, Math.max(8, Math.random() * Math.min(r.width * 0.6, 140)));
+  const offsetX = Math.min(r.width - 48, Math.max(6, Math.random() * Math.min(r.width * 0.7, 160)));
   return {
     x: Math.round(r.left + offsetX),
-    y: Math.round(r.top - 31),
+    y: Math.round(r.top - 32),
   };
 }
 
-function place(x, y, rot = 0, flip = false) {
+function setTransform(x, y, rot = 0, flip = false, sx = 1, sy = 1) {
   if (!el) return;
-  el.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${flip ? -1 : 1}) rotate(${rot}deg)`;
+  el.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${flip ? -sx : sx}) scaleY(${sy}) rotate(${rot}deg)`;
 }
 
-function jumpTo(tx, ty) {
+function jumpTo(tx, ty, onDone) {
   if (!el || jumping) return;
   jumping = true;
-  el.classList.add('is-jumping');
   const sx = curX;
   const sy = curY;
   const dx = tx - sx;
   const dy = ty - sy;
   const dist = Math.hypot(dx, dy);
-  const dur = Math.min(820, Math.max(420, dist * 1.15));
-  const arcH = Math.min(130, Math.max(42, dist * 0.28));
-  const flip = dx < -8;
-  const t0 = performance.now();
+  const flip = Math.abs(dx) > 6 ? dx < 0 : curFlip;
+  curFlip = flip;
 
-  function frame(now) {
+  // 1. Brief cat-like crouch anticipation before pouncing
+  el.classList.add('is-crouching');
+  setTransform(sx, sy + 2, 0, flip, 1.12, 0.82);
+
+  setTimeout(() => {
     if (!el || isBlocked()) {
       jumping = false;
-      el?.classList.remove('is-jumping');
+      el?.classList.remove('is-crouching', 'is-jumping');
       return;
     }
-    const p = Math.min(1, (now - t0) / dur);
-    const ease = 1 - Math.pow(1 - p, 2.2);
-    const x = sx + dx * ease;
-    const arc = 4 * arcH * p * (1 - p);
-    const y = sy + dy * ease - arc;
-    const tilt = Math.sin(p * Math.PI) * (flip ? 10 : -10);
-    place(x, y, tilt, flip);
+    el.classList.remove('is-crouching');
+    el.classList.add('is-jumping');
 
-    if (p < 1) {
-      requestAnimationFrame(frame);
-    } else {
-      curX = tx;
-      curY = ty;
-      place(curX, curY, 0, flip);
-      el.classList.remove('is-jumping');
-      jumping = false;
+    const dur = Math.min(540, Math.max(290, dist * 0.72));
+    const arcH = Math.min(115, Math.max(36, dist * 0.25));
+    const t0 = performance.now();
+
+    function frame(now) {
+      if (!el || isBlocked()) {
+        jumping = false;
+        el?.classList.remove('is-jumping');
+        return;
+      }
+      const p = Math.min(1, (now - t0) / dur);
+      // Smooth horizontal momentum + lively parabolic arc
+      const easeX = 1 - Math.pow(1 - p, 1.75);
+      const x = sx + dx * easeX;
+      const arc = 4 * arcH * p * (1 - p);
+      const y = sy + dy * p - arc;
+
+      // Tilt upward on takeoff, level at peak, nose down on landing
+      const tilt = (0.5 - p) * -28;
+      const stretch = 1 + Math.sin(p * Math.PI) * 0.14;
+      const squash = 1 - Math.sin(p * Math.PI) * 0.1;
+      setTransform(x, y, tilt, flip, stretch, squash);
+
+      if (p < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        curX = tx;
+        curY = ty;
+        el.classList.remove('is-jumping');
+        // 2. Soft landing squish + spring back
+        setTransform(curX, curY + 2, 0, flip, 1.15, 0.82);
+        setTimeout(() => {
+          if (el) setTransform(curX, curY, 0, flip, 1, 1);
+          jumping = false;
+          onDone?.();
+        }, 110);
+      }
     }
-  }
-  requestAnimationFrame(frame);
+    requestAnimationFrame(frame);
+  }, 95);
 }
 
-function scheduleHop(delay = 4200) {
+function doPlayfulHop() {
+  if (!el || isBlocked()) return;
+  const target = pickTarget();
+  const doubleHop = Math.random() < 0.35;
+  jumpTo(target.x, target.y, () => {
+    if (doubleHop && !isBlocked()) {
+      setTimeout(() => {
+        const next = pickTarget();
+        jumpTo(next.x, next.y);
+      }, 120);
+    }
+  });
+}
+
+function scheduleHop(delay = 1400) {
   clearTimeout(hopTimer);
   hopTimer = setTimeout(() => {
     if (!el) return;
@@ -149,10 +187,10 @@ function scheduleHop(delay = 4200) {
       el.hidden = true;
     } else {
       el.hidden = false;
-      const target = pickTarget();
-      jumpTo(target.x, target.y);
+      doPlayfulHop();
     }
-    scheduleHop(3800 + Math.random() * 2800);
+    // Lively fast rhythm: 1.1s to 2.2s between leaps
+    scheduleHop(1100 + Math.random() * 1100);
   }, delay);
 }
 
@@ -162,12 +200,9 @@ export function nudgeMascot() {
   el.hidden = false;
   clearTimeout(hopTimer);
   setTimeout(() => {
-    if (!isBlocked()) {
-      const target = pickTarget();
-      jumpTo(target.x, target.y);
-    }
-    scheduleHop(4200);
-  }, 260);
+    if (!isBlocked()) doPlayfulHop();
+    scheduleHop(1300 + Math.random() * 900);
+  }, 180);
 }
 
 export function initMascot() {
@@ -186,20 +221,18 @@ export function initMascot() {
   curX = initPos.x;
   curY = initPos.y;
   el.hidden = isBlocked();
-  place(curX, curY, 0, false);
+  setTransform(curX, curY, 0, false, 1, 1);
 
   el.onclick = () => {
     if (bubble) {
       bubble.textContent = QUOTES[Math.floor(Math.random() * QUOTES.length)];
       bubble.hidden = false;
       clearTimeout(bubble._t);
-      bubble._t = setTimeout(() => { if (bubble) bubble.hidden = true; }, 1800);
+      bubble._t = setTimeout(() => { if (bubble) bubble.hidden = true; }, 1400);
     }
-    const target = pickTarget();
-    jumpTo(target.x, target.y);
+    doPlayfulHop();
   };
 
-  // Watch for test mode / auth gate changes so the leopard never appears during tests
   const obs = new MutationObserver(() => {
     if (!el) return;
     el.hidden = isBlocked();
@@ -208,5 +241,5 @@ export function initMascot() {
   const gate = document.getElementById('auth-gate');
   if (gate) obs.observe(gate, { attributes: true, attributeFilter: ['hidden'] });
 
-  scheduleHop(2500);
+  scheduleHop(900);
 }

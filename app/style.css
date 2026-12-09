@@ -968,14 +968,23 @@ main.wrap > section.view-enter {
 /* Cute Blue Leopard Mascot */
 .leo-mascot {
   position: fixed; left: 0; top: 0; z-index: 45;
-  width: 44px; height: 36px; cursor: pointer;
+  width: 46px; height: 38px; cursor: pointer;
   filter: drop-shadow(0 4px 8px rgba(37, 99, 235, 0.28));
+  transform-origin: bottom center;
+  transition: transform .11s var(--ease);
   will-change: transform;
   user-select: none; -webkit-user-select: none;
 }
-.leo-mascot svg { display: block; animation: leoBreathe 2.2s ease-in-out infinite; transform-origin: bottom center; }
-.leo-mascot.is-jumping svg { animation: none; transform: scale(1.06, 0.94); }
-.leo-mascot .leo-tail { transform-origin: 13px 33px; animation: leoTail 1.8s ease-in-out infinite; }
+.leo-mascot.is-jumping { transition: none; }
+.leo-mascot svg { display: block; animation: leoBreathe 1.4s ease-in-out infinite; transform-origin: bottom center; }
+.leo-mascot.is-jumping svg, .leo-mascot.is-crouching svg { animation: none; }
+.leo-mascot .leo-tail { transform-origin: 13px 33px; animation: leoTail 0.9s ease-in-out infinite; }
+.leo-mascot .leo-ears { transform-origin: 45px 14px; animation: leoEars 3.2s ease-in-out infinite; }
+.leo-mascot .leo-eyes { transform-origin: 46px 19.5px; animation: leoBlink 4.2s ease-in-out infinite; }
+.leo-mascot .leo-leg-f, .leo-mascot .leo-leg-f2 { transform-origin: 39px 34px; }
+.leo-mascot .leo-leg-b, .leo-mascot .leo-leg-b2 { transform-origin: 20px 34px; }
+.leo-mascot.is-jumping .leo-leg-f, .leo-mascot.is-jumping .leo-leg-f2 { transform: rotate(-28deg); }
+.leo-mascot.is-jumping .leo-leg-b, .leo-mascot.is-jumping .leo-leg-b2 { transform: rotate(28deg); }
 .leo-bubble {
   position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
   margin-bottom: 4px; white-space: nowrap; pointer-events: none;
@@ -984,10 +993,19 @@ main.wrap > section.view-enter {
 }
 @keyframes leoBreathe {
   0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(0.95) translateY(1px); }
+  50% { transform: scaleY(0.94) translateY(1px); }
 }
 @keyframes leoTail {
-  0%, 100% { transform: rotate(-6deg); }
-  50% { transform: rotate(10deg); }
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(14deg); }
+}
+@keyframes leoEars {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  92% { transform: rotate(-6deg); }
+  96% { transform: rotate(4deg); }
+}
+@keyframes leoBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
 }
 body.testing .leo-mascot { display: none !important; }
