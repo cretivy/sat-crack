@@ -1,270 +1,358 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SAT Crack | Digital SAT Mock Platform</title>
-<meta name="description" content="SAT Crack - Free Digital SAT Mock Test platform replicating the official College Board Bluebook environment: adaptive modules, built-in Desmos calculator, timers, official scoring, and full analytics.">
-<meta name="theme-color" content="#0052cc">
-<meta name="color-scheme" content="light">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="SAT Crack">
-<meta property="og:title" content="SAT Crack | Digital SAT Mock Platform">
-<meta property="og:description" content="SAT Crack - Digital SAT Mock Test platform replicating the official Bluebook environment: adaptive modules, Desmos, timers, and official scoring.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="SAT Crack | Digital SAT Mock Platform">
-<meta name="twitter:description" content="SAT Crack - Digital SAT Mock Test platform replicating the official Bluebook environment: adaptive modules, Desmos, timers, and official scoring.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/sat-logo.jpg" type="image/jpeg">
-<link rel="apple-touch-icon" href="icons/sat-logo.jpg">
-<meta name="apple-mobile-web-app-title" content="SAT Crack">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAT Crack | Digital SAT Mock Platform</title>
+  <meta name="description"
+    content="SAT Crack - Free Digital SAT Mock Test platform replicating the official College Board Bluebook environment: adaptive modules, built-in Desmos calculator, timers, official scoring, and full analytics.">
+  <meta name="theme-color" content="#0052cc">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SAT Crack">
+  <meta property="og:title" content="SAT Crack | Digital SAT Mock Platform">
+  <meta property="og:description"
+    content="SAT Crack - Digital SAT Mock Test platform replicating the official Bluebook environment: adaptive modules, Desmos, timers, and official scoring.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SAT Crack | Digital SAT Mock Platform">
+  <meta name="twitter:description"
+    content="SAT Crack - Digital SAT Mock Test platform replicating the official Bluebook environment: adaptive modules, Desmos, timers, and official scoring.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/sat-logo.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="icons/sat-logo.jpg">
+  <meta name="apple-mobile-web-app-title" content="SAT Crack">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js">
+  <link rel="stylesheet" href="app/style.css">
 </head>
+
 <body>
-<!-- Split-Screen Mandatory Auth Gate -->
-<div id="auth-gate" class="auth-gate" hidden>
-  <div class="auth-gate-modal">
-    <div class="auth-gate-brand">
-      <div>
-        <span class="brand-badge">Official Digital SAT Prep</span>
-        <div class="brand-hero-logo">
-          <img src="icons/sat-logo.jpg" alt="SAT Crack Logo">
+  <!-- Split-Screen Mandatory Auth Gate -->
+  <div id="auth-gate" class="auth-gate" hidden>
+    <div class="auth-gate-modal">
+      <div class="auth-gate-brand">
+        <div>
+          <span class="brand-badge">Official Digital SAT Prep</span>
+          <div class="brand-hero-logo">
+            <img src="icons/sat-logo.jpg" alt="SAT Crack Logo">
+          </div>
+          <h2>SAT Crack</h2>
+          <p class="brand-tagline">The most authentic digital SAT practice platform. Full-length adaptive mock tests,
+            College Board question bank, and real-time score tracking.</p>
         </div>
-        <h2>SAT Crack</h2>
-        <p class="brand-tagline">The most authentic digital SAT practice platform. Full-length adaptive mock tests, College Board question bank, and real-time score tracking.</p>
+
+        <div class="brand-perks">
+          <div class="perk-item">
+            <span class="perk-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </span>
+            <div>
+              <b>100% Bluebook Replica</b>
+              <span>Identical layout, timers, tools, and College Board scoring scale.</span>
+            </div>
+          </div>
+          <div class="perk-item">
+            <span class="perk-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="6"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+              </svg>
+            </span>
+            <div>
+              <b>December 19 &amp; 5 Predictions</b>
+              <span>Curated high-yield Math &amp; Reading &amp; Writing questions for upcoming test dates.</span>
+            </div>
+          </div>
+          <div class="perk-item">
+            <span class="perk-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+              </svg>
+            </span>
+            <div>
+              <b>Cloud Progress & Score Analytics</b>
+              <span>Persistent score tracking and skill breakdown saved directly to your account.</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="brand-perks">
-        <div class="perk-item">
-          <span class="perk-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+      <div class="auth-gate-form-panel">
+        <div class="form-header">
+          <h3>Get Started</h3>
+          <p>Sign in or create a student account to unlock full access and track your progress.</p>
+        </div>
+
+        <button type="button" id="gate-google-btn" class="btn-google-auth">
+          <svg width="18" height="18" viewBox="0 0 18 18">
+            <path fill="#4285F4"
+              d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z" />
+            <path fill="#34A853"
+              d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" />
+            <path fill="#FBBC05"
+              d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.347 2.825.957 4.039l3.007-2.332z" />
+            <path fill="#EA4335"
+              d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z" />
+          </svg>
+          Continue with Google
+        </button>
+
+        <div class="auth-divider">
+          <span>or use email</span>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" id="gate-tab-signin" class="tab-btn on">Sign In</button>
+          <button type="button" id="gate-tab-signup" class="tab-btn">Create Account</button>
+        </div>
+
+        <div id="gate-verify-panel" style="display: none;">
+          <div class="form-header" style="text-align: left;">
+            <div
+              style="width: 48px; height: 48px; border-radius: 12px; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.25); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; color: #60a5fa;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <h3 style="margin-bottom: 8px;">Check Your Email</h3>
+            <p style="margin-bottom: 16px; line-height: 1.5;">We sent a verification link to <b
+                id="verify-email-display" style="color: #60a5fa;">your email</b>. Please open your Gmail or inbox, click
+              the confirmation link, then return here.</p>
+          </div>
+
+          <div id="verify-status-msg"
+            style="display: none; padding: 12px 14px; border-radius: 8px; font-size: 13px; line-height: 1.45; margin-bottom: 18px;">
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+            <button type="button" id="verify-check-btn" class="btn primary-submit-btn"
+              style="background: #2563eb; color: #ffffff; font-weight: 600; padding: 11px 16px;">
+              I've Verified My Email
+            </button>
+            <button type="button" id="verify-resend-btn" class="btn-lite"
+              style="border: 1px solid rgba(255, 255, 255, 0.15); color: #e4e4e7; font-weight: 500; padding: 9px 16px;">
+              Resend Verification Link
+            </button>
+            <button type="button" id="verify-signout-btn" class="btn-lite"
+              style="border: none; color: #a1a1aa; font-size: 12.5px; text-decoration: underline; background: transparent; padding: 6px;">
+              Sign Out / Use Another Email
+            </button>
+          </div>
+        </div>
+
+        <form id="gate-auth-form">
+          <div id="gate-name-field" style="display: none;">
+            <label for="gate-name">Full Name</label>
+            <input type="text" id="gate-name" placeholder="John Doe" autocomplete="name">
+            <label for="gate-role" style="margin-top: 10px;">Account Role</label>
+            <div class="auth-tabs" id="gate-role-tabs" style="margin-bottom: 0;">
+              <button type="button" class="tab-btn on" data-role="student">Student</button>
+              <button type="button" class="tab-btn" data-role="teacher">Teacher</button>
+            </div>
+            <input type="hidden" id="gate-role" value="student">
+          </div>
+
+          <div>
+            <label for="gate-email">Email Address</label>
+            <input type="email" id="gate-email" placeholder="student@example.com" required autocomplete="email">
+          </div>
+
+          <div id="gate-password-field">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+              <label for="gate-password" style="margin-bottom: 0;">Password</label>
+              <button type="button" id="gate-forgot-btn"
+                style="background: none; border: none; color: #a1a1aa; font-size: 11.5px; cursor: pointer; padding: 0; text-decoration: underline;">Forgot
+                password?</button>
+            </div>
+            <input type="password" id="gate-password" placeholder="At least 6 characters" required
+              autocomplete="current-password">
+          </div>
+
+          <div id="gate-error-box" class="auth-error-box" style="display: none;"></div>
+
+          <button type="submit" id="gate-submit-btn" class="btn primary-submit-btn">Sign In</button>
+
+          <div id="gate-forgot-back" style="display: none; text-align: center; margin-top: 8px;">
+            <button type="button" id="gate-back-btn"
+              style="background: none; border: none; color: #d4d4d8; font-size: 12.5px; cursor: pointer; text-decoration: underline;">Back
+              to Sign In</button>
+          </div>
+        </form>
+
+        <div class="auth-footer-note">
+          Your progress and test results are automatically synced to your account.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar" aria-label="Primary Navigation">
+      <div class="sb-brand" id="brand-home-btn" title="Go to Home">
+        <div class="sb-logo-wrap">
+          <img src="icons/sat-logo.jpg" alt="SAT Crack" class="brand-logo">
+        </div>
+        <div class="sb-brand-text">
+          <b>SAT CRACK</b>
+          <span>Digital SAT Prep</span>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <div class="sb-group">
+          <span class="sb-label">Platform</span>
+          <button data-v="home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            Home
+          </button>
+          <button data-v="practice">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            Practice
+          </button>
+          <button data-v="tests">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
               <line x1="8" y1="21" x2="16" y2="21"></line>
               <line x1="12" y1="17" x2="12" y2="21"></line>
             </svg>
-          </span>
-          <div>
-            <b>100% Bluebook Replica</b>
-            <span>Identical layout, timers, tools, and College Board scoring scale.</span>
-          </div>
-        </div>
-        <div class="perk-item">
-          <span class="perk-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            Mock Tests
+          </button>
+          <button data-v="predictions">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <circle cx="12" cy="12" r="6"></circle>
               <circle cx="12" cy="12" r="2"></circle>
             </svg>
-          </span>
-          <div>
-            <b>December 19 &amp; 5 Predictions</b>
-            <span>Curated high-yield Math &amp; Reading &amp; Writing questions for upcoming test dates.</span>
-          </div>
-        </div>
-        <div class="perk-item">
-          <span class="perk-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+            Predictions
+          </button>
+          <button data-v="homework">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
             </svg>
-          </span>
-          <div>
-            <b>Cloud Progress & Score Analytics</b>
-            <span>Persistent score tracking and skill breakdown saved directly to your account.</span>
-          </div>
+            Homework
+          </button>
         </div>
-      </div>
-    </div>
 
-    <div class="auth-gate-form-panel">
-      <div class="form-header">
-        <h3>Get Started</h3>
-        <p>Sign in or create a student account to unlock full access and track your progress.</p>
-      </div>
-
-      <button type="button" id="gate-google-btn" class="btn-google-auth">
-        <svg width="18" height="18" viewBox="0 0 18 18">
-          <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/>
-          <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
-          <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.347 2.825.957 4.039l3.007-2.332z"/>
-          <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/>
-        </svg>
-        Continue with Google
-      </button>
-
-      <div class="auth-divider">
-        <span>or use email</span>
-      </div>
-
-      <div class="auth-tabs">
-        <button type="button" id="gate-tab-signin" class="tab-btn on">Sign In</button>
-        <button type="button" id="gate-tab-signup" class="tab-btn">Create Account</button>
-      </div>
-
-      <div id="gate-verify-panel" style="display: none;">
-        <div class="form-header" style="text-align: left;">
-          <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.25); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; color: #60a5fa;">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
+        <div class="sb-group">
+          <span class="sb-label">Analytics &amp; Bank</span>
+          <button data-v="stats">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
             </svg>
-          </div>
-          <h3 style="margin-bottom: 8px;">Check Your Email</h3>
-          <p style="margin-bottom: 16px; line-height: 1.5;">We sent a verification link to <b id="verify-email-display" style="color: #60a5fa;">your email</b>. Please open your Gmail or inbox, click the confirmation link, then return here.</p>
-        </div>
-
-        <div id="verify-status-msg" style="display: none; padding: 12px 14px; border-radius: 8px; font-size: 13px; line-height: 1.45; margin-bottom: 18px;"></div>
-
-        <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
-          <button type="button" id="verify-check-btn" class="btn primary-submit-btn" style="background: #2563eb; color: #ffffff; font-weight: 600; padding: 11px 16px;">
-            I've Verified My Email
+            Stats
           </button>
-          <button type="button" id="verify-resend-btn" class="btn-lite" style="border: 1px solid rgba(255, 255, 255, 0.15); color: #e4e4e7; font-weight: 500; padding: 9px 16px;">
-            Resend Verification Link
+          <button data-v="browse">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Question Bank
           </button>
-          <button type="button" id="verify-signout-btn" class="btn-lite" style="border: none; color: #a1a1aa; font-size: 12.5px; text-decoration: underline; background: transparent; padding: 6px;">
-            Sign Out / Use Another Email
+          <button data-v="plan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Study Plan
+          </button>
+          <button data-v="data">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+            Bank Data
           </button>
         </div>
-      </div>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
 
-      <form id="gate-auth-form">
-        <div id="gate-name-field" style="display: none;">
-          <label for="gate-name">Full Name</label>
-          <input type="text" id="gate-name" placeholder="John Doe" autocomplete="name">
-          <label for="gate-role" style="margin-top: 10px;">Account Role</label>
-          <div class="auth-tabs" id="gate-role-tabs" style="margin-bottom: 0;">
-            <button type="button" class="tab-btn on" data-role="student">Student</button>
-            <button type="button" class="tab-btn" data-role="teacher">Teacher</button>
+    <div class="app-main">
+      <header class="top">
+        <div class="top-inner">
+          <button type="button" id="sidebar-toggle" class="sb-toggle" aria-label="Toggle Menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="top-crumb">
+            <span class="muted">SAT Crack</span>
+            <span class="muted">/</span>
+            <b id="crumb-view">Home</b>
           </div>
-          <input type="hidden" id="gate-role" value="student">
+          <div id="auth-user-bar"></div>
+          <span id="sync"></span>
+          <button id="install" class="btn-lite small" hidden>Install app</button>
         </div>
-
-        <div>
-          <label for="gate-email">Email Address</label>
-          <input type="email" id="gate-email" placeholder="student@example.com" required autocomplete="email">
+        <div id="dl" hidden>
+          <div class="dl-fill"></div>
+          <div class="wrap dl-text"></div>
         </div>
-
-        <div id="gate-password-field">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <label for="gate-password" style="margin-bottom: 0;">Password</label>
-            <button type="button" id="gate-forgot-btn" style="background: none; border: none; color: #a1a1aa; font-size: 11.5px; cursor: pointer; padding: 0; text-decoration: underline;">Forgot password?</button>
-          </div>
-          <input type="password" id="gate-password" placeholder="At least 6 characters" required autocomplete="current-password">
-        </div>
-
-        <div id="gate-error-box" class="auth-error-box" style="display: none;"></div>
-
-        <button type="submit" id="gate-submit-btn" class="btn primary-submit-btn">Sign In</button>
-
-        <div id="gate-forgot-back" style="display: none; text-align: center; margin-top: 8px;">
-          <button type="button" id="gate-back-btn" style="background: none; border: none; color: #d4d4d8; font-size: 12.5px; cursor: pointer; text-decoration: underline;">Back to Sign In</button>
-        </div>
-      </form>
-
-      <div class="auth-footer-note">
-        Your progress and test results are automatically synced to your account.
-      </div>
+      </header>
+      <main class="wrap">
+        <section id="v-home" hidden></section>
+        <section id="v-practice" hidden></section>
+        <section id="v-tests" hidden></section>
+        <section id="v-predictions" hidden></section>
+        <section id="v-homework" hidden></section>
+        <section id="v-stats" hidden></section>
+        <section id="v-browse" hidden></section>
+        <section id="v-plan" hidden></section>
+        <section id="v-data" hidden></section>
+      </main>
+      <footer class="wrap foot">SAT Crack · Digital SAT Practice &amp; Proctoring. Not affiliated with or endorsed by
+        College Board.</footer>
     </div>
   </div>
-</div>
-
-<div class="app-shell">
-  <aside class="sidebar" id="app-sidebar" aria-label="Primary Navigation">
-    <div class="sb-brand" id="brand-home-btn" title="Go to Home">
-      <div class="sb-logo-wrap">
-        <img src="icons/sat-logo.jpg" alt="SAT Crack" class="brand-logo">
-      </div>
-      <div class="sb-brand-text">
-        <b>SAT CRACK</b>
-        <span>Digital SAT Prep</span>
-      </div>
-    </div>
-
-    <nav class="sb-nav">
-      <div class="sb-group">
-        <span class="sb-label">Platform</span>
-        <button data-v="home">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-          Home
-        </button>
-        <button data-v="practice">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-          Practice
-        </button>
-        <button data-v="tests">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-          Mock Tests
-        </button>
-        <button data-v="predictions">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
-          Predictions
-        </button>
-        <button data-v="homework">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-          Homework
-        </button>
-      </div>
-
-      <div class="sb-group">
-        <span class="sb-label">Analytics &amp; Bank</span>
-        <button data-v="stats">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-          Stats
-        </button>
-        <button data-v="browse">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          Question Bank
-        </button>
-        <button data-v="plan">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          Study Plan
-        </button>
-        <button data-v="data">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
-          Bank Data
-        </button>
-      </div>
-    </nav>
-  </aside>
-  <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
-
-  <div class="app-main">
-    <header class="top">
-      <div class="top-inner">
-        <button type="button" id="sidebar-toggle" class="sb-toggle" aria-label="Toggle Menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        </button>
-        <div class="top-crumb">
-          <span class="muted">SAT Crack</span>
-          <span class="muted">/</span>
-          <b id="crumb-view">Home</b>
-        </div>
-        <div id="auth-user-bar"></div>
-        <span id="sync"></span>
-        <button id="install" class="btn-lite small" hidden>Install app</button>
-      </div>
-      <div id="dl" hidden><div class="dl-fill"></div><div class="wrap dl-text"></div></div>
-    </header>
-    <main class="wrap">
-      <section id="v-home" hidden></section>
-      <section id="v-practice" hidden></section>
-      <section id="v-tests" hidden></section>
-      <section id="v-predictions" hidden></section>
-      <section id="v-homework" hidden></section>
-      <section id="v-stats" hidden></section>
-      <section id="v-browse" hidden></section>
-      <section id="v-plan" hidden></section>
-      <section id="v-data" hidden></section>
-    </main>
-    <footer class="wrap foot">SAT Crack · Digital SAT Practice &amp; Proctoring. Not affiliated with or endorsed by College Board.</footer>
-  </div>
-</div>
-<noscript><p class="wrap">SAT Crack needs JavaScript. Turn it on to practice and take tests.</p></noscript>
-<script type="module" src="app/main.js"></script>
+  <noscript>
+    <p class="wrap">SAT Crack needs JavaScript. Turn it on to practice and take tests.</p>
+  </noscript>
+  <script type="module" src="app/main.js"></script>
 </body>
+
 </html>

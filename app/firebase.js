@@ -18,19 +18,27 @@ let db = null;
 let currentUser = null;
 const authListeners = new Set();
 
-// Initialize Firebase via Google CDN
+// Initialize Firebase via Google CDN (parallel load + cached module references)
 let fbApp = null;
 let googleProvider = null;
+let authMod = null;
+let fsMod = null;
+let suppressNextSync = false;
+let lastSyncSig = '';
+
+const getAuthMod = async () => authMod ||= await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+const getFsMod = async () => fsMod ||= await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
 
 export async function initFirebase() {
   try {
-    const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
-    const { 
-      getAuth, 
-      onAuthStateChanged, 
-      GoogleAuthProvider 
-    } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
-    const { getFirestore } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+    const [appM, aM, fM] = await Promise.all([
+      import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'),
+      getAuthMod(),
+      getFsMod(),
+    ]);
+    const { initializeApp } = appM;
+    const { getAuth, onAuthStateChanged, GoogleAuthProvider } = aM;
+    const { getFirestore } = fM;
 
     fbApp = initializeApp(firebaseConfig);
     auth = getAuth(fbApp);
@@ -89,7 +97,7 @@ export async function setUserRole(role) {
   try { localStorage.setItem(`sat-role_${uid}`, r); } catch {}
   if (db && currentUser?.uid) {
     try {
-      const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+      const { doc, setDoc } = await getFsMod();
       await setDoc(doc(db, 'users', currentUser.uid), { role: r }, { merge: true });
     } catch {}
   }
@@ -99,13 +107,13 @@ export async function setUserRole(role) {
 // ---------- Authentication actions ----------
 export async function loginWithEmail(email, password) {
   if (!auth) throw new Error('Firebase service is not initialized');
-  const { signInWithEmailAndPassword } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+  const { signInWithEmailAndPassword } = await getAuthMod();
   return await signInWithEmailAndPassword(auth, email, password);
 }
 
 export async function registerWithEmail(email, password, displayName) {
   if (!auth) throw new Error('Firebase service is not initialized');
-  const { createUserWithEmailAndPassword, updateProfile, sendEmailVerification } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+  const { createUserWithEmailAndPassword, updateProfile, sendEmailVerification } = await getAuthMod();
   const cred = await createUserWithEmailAndPassword(auth, email, password);
   if (displayName && cred.user) {
     await updateProfile(cred.user, { displayName });
@@ -118,120 +126,115 @@ export async function registerWithEmail(email, password, displayName) {
 
 export async function resendVerificationEmail() {
   if (!auth?.currentUser) throw new Error('No user currently signed in');
-  const { sendEmailVerification } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+  const { sendEmailVerification } = await getAuthMod();
   return await sendEmailVerification(auth.currentUser);
 }
 
 export async function loginWithGoogle() {
   if (!auth || !googleProvider) throw new Error('Firebase service is not initialized');
-  const { signInWithPopup } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+  const { signInWithPopup } = await getAuthMod();
   return await signInWithPopup(auth, googleProvider);
 }
 
 export async function resetPassword(email) {
   if (!auth) throw new Error('Firebase service is not initialized');
-  const { sendPasswordResetEmail } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+  const { sendPasswordResetEmail } = await getAuthMod();
   return await sendPasswordResetEmail(auth, email);
 }
 
 export async function logoutUser() {
   if (!auth) return;
-  const { signOut } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+  const { signOut } = await getAuthMod();
   await signOut(auth);
   clearUserState();
   toast('Signed out successfully');
   syncGateVisibility();
 }
 
-// ---------- Cloud Sync with Firestore ----------
+// ---------- Cloud Sync with Firestore & Supabase (parallel + non-blocking) ----------
+const withTimeout = (p, ms = 4500) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+
 export async function syncFromCloud(uid) {
   if (!uid) return;
 
-  // 1. First sync from Supabase (PostgreSQL)
-  try {
-    const sData = await fetchProgressFromSupabase(uid);
-    if (sData) {
-      let merged = false;
-      if (Array.isArray(sData.tests)) {
-        const localUids = new Set(state.tests.map(t => t.uid));
-        for (const t of sData.tests) {
-          if (!localUids.has(t.uid)) {
-            state.tests.push(t);
-            merged = true;
-          }
-        }
-      }
-      if (Array.isArray(sData.history)) {
-        const localKeys = new Set(state.history.map(h => `${h.id}_${h.t}`));
-        for (const h of sData.history) {
-          if (!localKeys.has(`${h.id}_${h.t}`)) {
-            state.history.push(h);
-            merged = true;
-          }
-        }
-      }
-      if (merged) save();
+  const mergeCloudData = data => {
+    if (!data) return false;
+    let merged = false;
+    if (data.role && uid) {
+      try { localStorage.setItem(`sat-role_${uid}`, data.role); } catch {}
     }
-  } catch (err) {
-    console.warn('Supabase sync warning:', err);
+    if (Array.isArray(data.tests)) {
+      const localUids = new Set(state.tests.map(t => t.uid));
+      for (const t of data.tests) {
+        if (t?.uid && !localUids.has(t.uid)) {
+          state.tests.push(t);
+          localUids.add(t.uid);
+          merged = true;
+        }
+      }
+    }
+    if (Array.isArray(data.history)) {
+      const localKeys = new Set(state.history.map(h => `${h.id}_${h.t}`));
+      for (const h of data.history) {
+        if (h?.id && !localKeys.has(`${h.id}_${h.t}`)) {
+          state.history.push(h);
+          localKeys.add(`${h.id}_${h.t}`);
+          merged = true;
+        }
+      }
+    }
+    return merged;
+  };
+
+  const tasks = [withTimeout(fetchProgressFromSupabase(uid)).catch(() => null)];
+  if (db) {
+    tasks.push(withTimeout((async () => {
+      const { doc, getDoc } = await getFsMod();
+      const snap = await getDoc(doc(db, 'users', uid));
+      return snap.exists() ? snap.data() : null;
+    })()).catch(() => null));
   }
 
-  // 2. Also sync from Firebase Firestore
-  if (!db) return;
-  try {
-    const { doc, getDoc } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
-    const userRef = doc(db, 'users', uid);
-    const snap = await getDoc(userRef);
-
-    if (snap.exists()) {
-      const data = snap.data();
-      if (data.role && uid) {
-        try { localStorage.setItem(`sat-role_${uid}`, data.role); } catch {}
-      }
-      let merged = false;
-
-      // Merge tests
-      if (Array.isArray(data.tests)) {
-        const localUids = new Set(state.tests.map(t => t.uid));
-        for (const t of data.tests) {
-          if (!localUids.has(t.uid)) {
-            state.tests.push(t);
-            merged = true;
-          }
-        }
-      }
-
-      // Merge history (questions answered)
-      if (Array.isArray(data.history)) {
-        const localKeys = new Set(state.history.map(h => `${h.id}_${h.t}`));
-        for (const h of data.history) {
-          if (!localKeys.has(`${h.id}_${h.t}`)) {
-            state.history.push(h);
-            merged = true;
-          }
-        }
-      }
-
-      if (merged) {
-        save();
-      }
-    }
-  } catch (err) {
-    console.warn('Firestore sync warning:', err);
+  const results = await Promise.allSettled(tasks);
+  let anyMerged = false;
+  for (const r of results) {
+    if (r.status === 'fulfilled' && mergeCloudData(r.value)) anyMerged = true;
+  }
+  if (anyMerged) {
+    suppressNextSync = true;
+    try { save(); } finally { suppressNextSync = false; }
   }
 }
 
 let syncTimeout = null;
 export function scheduleCloudSync() {
-  if (!currentUser) return;
+  if (!currentUser || suppressNextSync) return;
   clearTimeout(syncTimeout);
   syncTimeout = setTimeout(() => {
+    syncTimeout = null;
     pushToCloud(currentUser.uid).catch(() => {});
-  }, 2000);
+  }, 8000);
+}
+
+export function flushCloudSync() {
+  if (!currentUser || !syncTimeout) return;
+  clearTimeout(syncTimeout);
+  syncTimeout = null;
+  pushToCloud(currentUser.uid).catch(() => {});
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', flushCloudSync);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) flushCloudSync();
+  });
 }
 
 export async function pushToCloud(uid) {
   if (!uid) return;
+  const sig = `${(state.tests || []).length}:${(state.history || []).length}:${(state.tests || []).reduce((s, t) => s + (t.finished || 0) + (t.u || 0), 0)}`;
+  if (sig === lastSyncSig) return;
+  lastSyncSig = sig;
 
   // Filter tests to store essential finished & in-progress data
   const cleanTests = (state.tests || []).slice(-50).map(t => ({
@@ -285,7 +288,7 @@ export async function pushToCloud(uid) {
   // 2. Push to Firestore
   if (!db) return;
   try {
-    const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+    const { doc, setDoc } = await getFsMod();
     const userRef = doc(db, 'users', uid);
 
     await setDoc(userRef, {
