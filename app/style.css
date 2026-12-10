@@ -1107,6 +1107,38 @@ body.testing .leo-mascot { display: none !important; }
   background: #fafafa; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px;
 }
 .vt-formula code { font-size: 13px; color: var(--text); font-weight: 600; overflow-x: auto; }
+.vt-mode-bar {
+  display: inline-flex; gap: 4px; padding: 4px; background: var(--soft);
+  border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; flex-wrap: wrap;
+}
+.vt-mode-btn {
+  border: 0; background: transparent; border-radius: 7px; padding: 6px 12px;
+  font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+  transition: background-color .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.vt-mode-btn:hover { color: var(--text); }
+.vt-mode-btn.on { background: #ffffff; color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.vt-rush-hud { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.vt-hud-pill {
+  background: var(--soft); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 11px; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.vt-hud-pill.combo.hot { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+.vt-hud-pill.timer { background: #fef2f2; border-color: #fecaca; color: var(--bad); font-weight: 800; }
+.vt-rush-flash {
+  padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 8px; text-align: center;
+}
+.vt-rush-flash.ok { background: #ecfdf5; color: #059669; }
+.vt-rush-flash.bad { background: #fef2f2; color: #dc2626; }
+.vt-context-box {
+  background: #fafafa; border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 14px;
+}
+.vt-context-sent { margin: 8px 0 0; font-size: 16.5px; line-height: 1.55; color: var(--text); font-weight: 500; }
+.vt-choices-2col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vt-context-explain {
+  margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+  background: var(--accent-soft); border: 1px solid #bfdbfe; font-size: 13.5px;
+}
 @media (max-width: 760px) {
-  .vt-tricks-grid { grid-template-columns: 1fr; }
+  .vt-tricks-grid, .vt-choices-2col { grid-template-columns: 1fr; }
 }

@@ -1,4 +1,4 @@
-// SAT Vocab Trainer, 5-Minute Speed Sprint (Blitz), and Desmos Speed Tricks.
+// SAT Vocab Trainer (Flashcards, 60s Combo Rush, SAT Context Battle), 5-Min Speed Sprint, and Desmos Tricks.
 import { state, save } from './store.js';
 import { bank, attemptsById } from './data.js';
 import { mountPractice } from './question.js';
@@ -11,17 +11,17 @@ const VOCAB = [
   ['corroborate', 'verb', 'To confirm or give support to a statement or finding.', 'The fossils corroborate the geologist’s timeline.'],
   ['ambiguous', 'adj.', 'Open to more than one interpretation; unclear.', 'The treaty’s wording was deliberately ambiguous.'],
   ['disparate', 'adj.', 'Essentially different in kind; not able to be compared.', 'The researcher combined disparate datasets into one model.'],
-  ['bolster', 'verb', 'To support or strengthen.', 'New evidence bolstered the defense’s argument.'],
+  ['bolster', 'verb', 'To support or strengthen.', 'New evidence helped bolster the defense’s argument.'],
   ['pragmatic', 'adj.', 'Dealing with things sensibly and realistically.', 'She took a pragmatic approach to budgeting.'],
   ['equivocal', 'adj.', 'Open to more than one interpretation; uncertain.', 'His equivocal response left the committee confused.'],
   ['tenacious', 'adj.', 'Tending to keep a firm hold; persistent.', 'A tenacious investigator never drops a cold case.'],
   ['nuanced', 'adj.', 'Characterized by subtle shades of meaning.', 'The essay offers a nuanced view of urbanization.'],
-  ['refute', 'verb', 'To prove a statement or theory to be wrong.', 'The experiment refuted the century-old hypothesis.'],
+  ['refute', 'verb', 'To prove a statement or theory to be wrong.', 'The experiment helped refute the century-old hypothesis.'],
   ['substantiate', 'verb', 'To provide evidence to support or prove the truth of.', 'Data from three trials substantiate the claim.'],
   ['esoteric', 'adj.', 'Intended for or likely to be understood by only a small group.', 'The paper was full of esoteric mathematical jargon.'],
   ['prolific', 'adj.', 'Producing much fruit, work, or results.', 'She was a prolific novelist who published thirty books.'],
   ['alleviate', 'verb', 'To make suffering, deficiency, or a problem less severe.', 'Subsidies helped alleviate the housing shortage.'],
-  ['exacerbate', 'verb', 'To make a problem, bad situation, or negative feeling worse.', 'Drought exacerbated the region’s water crisis.'],
+  ['exacerbate', 'verb', 'To make a problem, bad situation, or negative feeling worse.', 'Drought can exacerbate the region’s water crisis.'],
   ['anomalous', 'adj.', 'Deviating from what is standard, normal, or expected.', 'Astronomers noticed an anomalous spike in brightness.'],
   ['conjecture', 'noun', 'An opinion or conclusion formed on incomplete information.', 'Without lab results, any diagnosis is pure conjecture.'],
   ['candid', 'adj.', 'Truthful and straightforward; frank.', 'The CEO gave a candid assessment of the quarter.'],
@@ -81,9 +81,16 @@ const DESMOS_TRICKS = [
 ];
 
 let activeTab = 'vocab'; // 'vocab' | 'sprint' | 'desmos'
+let vocabMode = 'cards'; // 'cards' | 'rush' | 'context'
 let cardIdx = 0;
 let flipped = false;
-let quizState = null;
+let rushState = null;
+let rushInterval = null;
+let contextState = null;
+
+function stopRushTimer() {
+  if (rushInterval) { clearInterval(rushInterval); rushInterval = null; }
+}
 
 function getMastered() {
   return new Set(state.profile?.vocabMastered || []);
@@ -95,17 +102,44 @@ function toggleMastered(word) {
   state.profile = { ...(state.profile || {}), vocabMastered: [...m], u: Date.now() };
   save();
 }
+function addVocabXp(pts, bestRush = null) {
+  const curXp = state.profile?.vocabXp || 0;
+  const curBest = state.profile?.vocabBestRush || 0;
+  state.profile = {
+    ...(state.profile || {}),
+    vocabXp: curXp + pts,
+    vocabBestRush: bestRush !== null ? Math.max(curBest, bestRush) : curBest,
+    u: Date.now(),
+  };
+  save();
+}
+function speakWord(w) {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(w);
+    u.lang = 'en-US';
+    u.rate = 0.95;
+    speechSynthesis.speak(u);
+  } catch {}
+}
 
 export function renderVocab(view) {
+  stopRushTimer();
   const mastered = getMastered();
+  const xp = state.profile?.vocabXp || 0;
+  const bestRush = state.profile?.vocabBestRush || 0;
+
   view.innerHTML = `
     <div class="sh-header">
       <div>
         <h2>Vocab, Sprint &amp; Desmos</h2>
-        <p class="muted">Master high-yield SAT words, race 5-minute Blitz sprints, and learn Desmos shortcuts.</p>
+        <p class="muted">Play 60s Combo Rush, SAT Context Battle, Flashcards, 5-Min Sprint &amp; Desmos shortcuts.</p>
       </div>
       <div class="sh-header-actions">
-        <span class="chip small">${mastered.size}/${VOCAB.length} words mastered</span>
+        <span class="chip small">⚡ ${xp} XP</span>
+        ${bestRush ? `<span class="chip small">🏆 Best Rush: ${bestRush}</span>` : ''}
+        <span class="chip small">${mastered.size}/${VOCAB.length} mastered</span>
       </div>
     </div>
 
@@ -119,8 +153,10 @@ export function renderVocab(view) {
   `;
 
   view.querySelectorAll('[data-vtab]').forEach(b => b.onclick = () => {
+    stopRushTimer();
     activeTab = b.dataset.vtab;
-    quizState = null;
+    rushState = null;
+    contextState = null;
     renderVocab(view);
   });
 
@@ -130,19 +166,42 @@ export function renderVocab(view) {
   else renderDesmosTab(body);
 }
 
+function renderModeSwitch(current) {
+  return `
+    <div class="vt-mode-bar">
+      <button type="button" class="vt-mode-btn${current === 'cards' ? ' on' : ''}" data-vmode="cards">Flashcards</button>
+      <button type="button" class="vt-mode-btn${current === 'rush' ? ' on' : ''}" data-vmode="rush">🔥 60s Combo Rush</button>
+      <button type="button" class="vt-mode-btn${current === 'context' ? ' on' : ''}" data-vmode="context">🎯 SAT Context Battle</button>
+    </div>
+  `;
+}
+
+function wireModeSwitch(container, body, rootView) {
+  container.querySelectorAll('[data-vmode]').forEach(b => b.onclick = () => {
+    stopRushTimer();
+    vocabMode = b.dataset.vmode;
+    rushState = null;
+    contextState = null;
+    renderVocabTab(body, rootView);
+  });
+}
+
 function renderVocabTab(body, rootView) {
-  if (quizState) return renderVocabQuiz(body, rootView);
+  if (vocabMode === 'rush') return renderComboRush(body, rootView);
+  if (vocabMode === 'context') return renderContextBattle(body, rootView);
+
   const mastered = getMastered();
   const [word, pos, def, ex] = VOCAB[cardIdx % VOCAB.length];
   const isM = mastered.has(word);
 
   body.innerHTML = `
+    ${renderModeSwitch('cards')}
     <div class="panel vt-card-wrap">
       <div class="vt-top-bar">
         <span class="muted small">Card ${(cardIdx % VOCAB.length) + 1} of ${VOCAB.length}</span>
         <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-lite small" id="vt-speak" title="Listen">🔊 Listen</button>
           <button type="button" class="btn-lite small" id="vt-shuffle">Shuffle</button>
-          <button type="button" class="sh-btn-dark small" id="vt-start-quiz">10-Word Quiz</button>
         </div>
       </div>
 
@@ -168,77 +227,196 @@ function renderVocabTab(body, rootView) {
     </div>
   `;
 
-  const doFlip = () => { flipped = !flipped; renderVocabTab(body, rootView); };
-  $('#vt-flip', body).onclick = doFlip;
+  wireModeSwitch(body, body, rootView);
+  $('#vt-speak', body).onclick = () => speakWord(word);
+  $('#vt-flip', body).onclick = () => { flipped = !flipped; renderVocabTab(body, rootView); };
   $('#vt-prev', body).onclick = () => { cardIdx = (cardIdx - 1 + VOCAB.length) % VOCAB.length; flipped = false; renderVocabTab(body, rootView); };
   $('#vt-next', body).onclick = () => { cardIdx = (cardIdx + 1) % VOCAB.length; flipped = false; renderVocabTab(body, rootView); };
   $('#vt-master', body).onclick = () => { toggleMastered(word); renderVocab(rootView); };
   $('#vt-shuffle', body).onclick = () => { cardIdx = Math.floor(Math.random() * VOCAB.length); flipped = false; renderVocabTab(body, rootView); };
-  $('#vt-start-quiz', body).onclick = () => {
-    const items = shuffle(VOCAB.slice()).slice(0, 10).map(item => {
-      const distractors = shuffle(VOCAB.filter(v => v[0] !== item[0])).slice(0, 3).map(v => v[2]);
-      return { word: item[0], pos: item[1], answer: item[2], choices: shuffle([item[2], ...distractors]) };
-    });
-    quizState = { items, idx: 0, right: 0, picked: null };
-    renderVocabTab(body, rootView);
-  };
 }
 
-function renderVocabQuiz(body, rootView) {
-  const { items, idx, right, picked } = quizState;
-  if (idx >= items.length) {
+function nextRushQuestion() {
+  const item = VOCAB[Math.floor(Math.random() * VOCAB.length)];
+  const distractors = shuffle(VOCAB.filter(v => v[0] !== item[0])).slice(0, 3).map(v => v[2]);
+  return { word: item[0], pos: item[1], answer: item[2], choices: shuffle([item[2], ...distractors]) };
+}
+
+function renderComboRush(body, rootView) {
+  if (!rushState) {
     body.innerHTML = `
-      <div class="panel" style="text-align:center;padding:34px 20px;">
-        <span class="pexam-tag blue">Quiz Complete</span>
-        <h2 style="margin:10px 0 6px;">${right} / ${items.length} Correct</h2>
-        <p class="muted">${right >= 8 ? 'Strong SAT vocabulary!' : 'Review the missed words in Flashcards.'}</p>
+      ${renderModeSwitch('rush')}
+      <div class="panel vt-card-wrap" style="text-align:center;padding:34px 24px;">
+        <span class="pexam-tag gold">60-Second Survival</span>
+        <h3 style="margin:10px 0 6px;font-size:22px;">🔥 60s Combo Rush</h3>
+        <p class="muted" style="max-width:440px;margin:0 auto 18px;">
+          Answer as many SAT words as you can in 60 seconds. Every streak multiplies your combo (x2, x3, x5) and earns XP! Wrong answer resets your combo.
+        </p>
+        <button type="button" class="sh-btn-dark" id="vr-start">Start 60s Rush</button>
+      </div>
+    `;
+    wireModeSwitch(body, body, rootView);
+    $('#vr-start', body).onclick = () => {
+      rushState = { time: 60, score: 0, combo: 0, maxCombo: 0, xp: 0, done: false, q: nextRushQuestion(), flash: '' };
+      stopRushTimer();
+      rushInterval = setInterval(() => {
+        if (!rushState || rushState.done) return stopRushTimer();
+        rushState.time--;
+        const tEl = document.getElementById('vr-timer');
+        if (tEl) tEl.textContent = `${rushState.time}s`;
+        if (rushState.time <= 0) {
+          rushState.done = true;
+          stopRushTimer();
+          addVocabXp(rushState.xp, rushState.score);
+          renderComboRush(body, rootView);
+        }
+      }, 1000);
+      renderComboRush(body, rootView);
+    };
+    return;
+  }
+
+  if (rushState.done) {
+    body.innerHTML = `
+      ${renderModeSwitch('rush')}
+      <div class="panel vt-card-wrap" style="text-align:center;padding:34px 24px;">
+        <span class="pexam-tag blue">Time’s Up!</span>
+        <h2 style="margin:10px 0 6px;">${rushState.score} Correct · +${rushState.xp} XP</h2>
+        <p class="muted">Max Combo: <b>🔥 x${Math.min(5, Math.max(1, rushState.maxCombo))}</b> · Best Rush: <b>${state.profile?.vocabBestRush || rushState.score}</b></p>
         <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;">
-          <button type="button" class="btn-lite" id="vq-back">Back to Flashcards</button>
-          <button type="button" class="sh-btn-dark" id="vq-retry">Play Again</button>
+          <button type="button" class="sh-btn-dark" id="vr-again">Play Again</button>
         </div>
       </div>
     `;
-    $('#vq-back', body).onclick = () => { quizState = null; renderVocabTab(body, rootView); };
-    $('#vq-retry', body).onclick = () => { quizState = null; renderVocabTab(body, rootView); $('#vt-start-quiz', body)?.click(); };
+    wireModeSwitch(body, body, rootView);
+    $('#vr-again', body).onclick = () => { rushState = null; renderComboRush(body, rootView); $('#vr-start', body)?.click(); };
+    return;
+  }
+
+  const mult = Math.min(5, Math.max(1, Math.floor(rushState.combo / 2) + 1));
+  const q = rushState.q;
+  body.innerHTML = `
+    ${renderModeSwitch('rush')}
+    <div class="panel vt-card-wrap">
+      <div class="vt-rush-hud">
+        <span class="vt-hud-pill">Score: <b>${rushState.score}</b></span>
+        <span class="vt-hud-pill combo${rushState.combo >= 2 ? ' hot' : ''}">🔥 Combo x${mult} (${rushState.combo})</span>
+        <span class="vt-hud-pill">⚡ +${rushState.xp} XP</span>
+        <span class="vt-hud-pill timer" id="vr-timer">${rushState.time}s</span>
+      </div>
+      ${rushState.flash ? `<div class="vt-rush-flash ${rushState.flash.ok ? 'ok' : 'bad'}">${esc(rushState.flash.msg)}</div>` : ''}
+      <div class="vt-quiz-word">
+        <span class="vt-pos">${esc(q.pos)}</span>
+        <h3><b>${esc(q.word)}</b></h3>
+      </div>
+      <div class="vt-choices">
+        ${q.choices.map((c, i) => `<button type="button" class="vt-choice" data-ri="${i}">${esc(c)}</button>`).join('')}
+      </div>
+    </div>
+  `;
+
+  wireModeSwitch(body, body, rootView);
+  body.querySelectorAll('[data-ri]').forEach(btn => btn.onclick = () => {
+    if (!rushState || rushState.done) return;
+    const picked = q.choices[+btn.dataset.ri];
+    if (picked === q.answer) {
+      rushState.combo++;
+      rushState.maxCombo = Math.max(rushState.maxCombo, rushState.combo);
+      const m = Math.min(5, Math.max(1, Math.floor(rushState.combo / 2) + 1));
+      const gained = 10 * m;
+      rushState.score++;
+      rushState.xp += gained;
+      rushState.flash = { ok: true, msg: `Correct! +${gained} XP (x${m})` };
+    } else {
+      rushState.combo = 0;
+      rushState.flash = { ok: false, msg: `Oops! "${q.word}" = ${q.answer}` };
+    }
+    rushState.q = nextRushQuestion();
+    renderComboRush(body, rootView);
+  });
+}
+
+function makeContextQuestion(item) {
+  const [word, pos, def, ex] = item;
+  const re = new RegExp(`\\b${word}\\w*\\b`, 'i');
+  const blanked = ex.replace(re, '________');
+  const distractors = shuffle(VOCAB.filter(v => v[0] !== word)).slice(0, 3).map(v => v[0]);
+  return { word, pos, def, ex, blanked, choices: shuffle([word, ...distractors]) };
+}
+
+function renderContextBattle(body, rootView) {
+  if (!contextState) {
+    const items = shuffle(VOCAB.slice()).slice(0, 10).map(makeContextQuestion);
+    contextState = { items, idx: 0, right: 0, xp: 0, picked: null };
+  }
+
+  const { items, idx, right, xp, picked } = contextState;
+  if (idx >= items.length) {
+    body.innerHTML = `
+      ${renderModeSwitch('context')}
+      <div class="panel vt-card-wrap" style="text-align:center;padding:34px 24px;">
+        <span class="pexam-tag blue">SAT Context Battle Complete</span>
+        <h2 style="margin:10px 0 6px;">${right} / ${items.length} Correct · +${xp} XP</h2>
+        <p class="muted">${right >= 8 ? 'Ready for SAT Words in Context!' : 'Keep practicing context clues!'}</p>
+        <button type="button" class="sh-btn-dark" id="vc-again" style="margin-top:12px;">New 10-Sentence Battle</button>
+      </div>
+    `;
+    wireModeSwitch(body, body, rootView);
+    $('#vc-again', body).onclick = () => { contextState = null; renderContextBattle(body, rootView); };
     return;
   }
 
   const cur = items[idx];
   body.innerHTML = `
+    ${renderModeSwitch('context')}
     <div class="panel vt-card-wrap">
       <div class="vt-top-bar">
-        <span class="muted small">Question ${idx + 1} of ${items.length} · Score: ${right}</span>
-        <button type="button" class="btn-lite small" id="vq-quit">Exit Quiz</button>
+        <span class="muted small">Sentence ${idx + 1} of ${items.length} · Score: ${right}</span>
+        <span class="chip small">⚡ +${xp} XP</span>
       </div>
-      <div class="vt-quiz-word">
-        <span class="vt-pos">${esc(cur.pos)}</span>
-        <h3>What does <b>${esc(cur.word)}</b> mean?</h3>
+
+      <div class="vt-context-box">
+        <div class="vt-pos">Which choice completes the text with the most logical and precise word?</div>
+        <p class="vt-context-sent">${esc(cur.blanked)}</p>
       </div>
-      <div class="vt-choices">
+
+      <div class="vt-choices vt-choices-2col">
         ${cur.choices.map((c, i) => {
           let cls = 'vt-choice';
           if (picked !== null) {
-            if (c === cur.answer) cls += ' ok';
+            if (c === cur.word) cls += ' ok';
             else if (i === picked) cls += ' bad';
           }
           return `<button type="button" class="${cls}" data-ci="${i}"${picked !== null ? ' disabled' : ''}>${esc(c)}</button>`;
         }).join('')}
       </div>
-      ${picked !== null ? `<div style="text-align:right;margin-top:14px;"><button type="button" class="sh-btn-dark small" id="vq-next">${idx + 1 < items.length ? 'Next Word →' : 'See Results'}</button></div>` : ''}
+
+      ${picked !== null ? `
+        <div class="vt-context-explain">
+          <b>${esc(cur.word)}</b> <span class="muted">(${esc(cur.pos)})</span> — ${esc(cur.def)}
+        </div>
+        <div style="text-align:right;margin-top:12px;">
+          <button type="button" class="sh-btn-dark small" id="vc-next">${idx + 1 < items.length ? 'Next Sentence →' : 'See Results'}</button>
+        </div>
+      ` : ''}
     </div>
   `;
 
-  $('#vq-quit', body).onclick = () => { quizState = null; renderVocabTab(body, rootView); };
+  wireModeSwitch(body, body, rootView);
   body.querySelectorAll('[data-ci]').forEach(btn => btn.onclick = () => {
     const i = +btn.dataset.ci;
-    quizState.picked = i;
-    if (cur.choices[i] === cur.answer) quizState.right++;
-    renderVocabQuiz(body, rootView);
+    contextState.picked = i;
+    if (cur.choices[i] === cur.word) {
+      contextState.right++;
+      contextState.xp += 15;
+      addVocabXp(15);
+    }
+    renderContextBattle(body, rootView);
   });
-  $('#vq-next', body)?.addEventListener('click', () => {
-    quizState.idx++;
-    quizState.picked = null;
-    renderVocabQuiz(body, rootView);
+  $('#vc-next', body)?.addEventListener('click', () => {
+    contextState.idx++;
+    contextState.picked = null;
+    renderContextBattle(body, rootView);
   });
 }
 
@@ -277,8 +455,7 @@ function renderSprintTab(body) {
     const picked = pool.slice(0, 10);
     if (!picked.length) return toast('Question bank is still loading.');
 
-    let idx = 0;
-    let remaining = 300; // 5 minutes
+    let remaining = 300;
     const startedAt = Date.now();
     let timerId = null;
 
