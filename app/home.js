@@ -97,7 +97,7 @@ export function renderHome(view) {
       <div class="sh-card">
         <div class="sh-card-top">
           <span>${latestTest?.score?.total ? 'Latest Mock Score' : 'Estimated Score'}</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+          <span class="sh-kpi-icon blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></span>
         </div>
         <div class="sh-kpi-val">${currentScore ?? '—'}</div>
         <div class="sh-kpi-sub">${latestTest?.score?.rw?.scaled || estRw?.scaled ? `R&W ${latestTest?.score?.rw?.scaled ?? estRw?.scaled ?? '—'} · Math ${latestTest?.score?.math?.scaled ?? estMath?.scaled ?? '—'}` : 'Complete 20+ questions per section'}</div>
@@ -106,7 +106,7 @@ export function renderHome(view) {
       <div class="sh-card">
         <div class="sh-card-top">
           <span>Questions Solved</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          <span class="sh-kpi-icon violet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></span>
         </div>
         <div class="sh-kpi-val">${n(H.length)}</div>
         <div class="sh-kpi-sub">${n(A.size)} of ${n(totalBank)} unique seen</div>
@@ -115,7 +115,7 @@ export function renderHome(view) {
       <div class="sh-card">
         <div class="sh-card-top">
           <span>Accuracy</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="sh-kpi-icon emerald"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
         </div>
         <div class="sh-kpi-val">${H.length ? acc + '%' : '—'}</div>
         <div class="sh-kpi-sub">${right} correct · ${streak} current streak</div>
@@ -124,7 +124,7 @@ export function renderHome(view) {
       <div class="sh-card">
         <div class="sh-card-top">
           <span>Mocks Completed</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          <span class="sh-kpi-icon amber"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
         </div>
         <div class="sh-kpi-val">${doneTests.length}</div>
         <div class="sh-kpi-sub">${doneTests.length ? `Last: ${fmtDate(doneTests[0].finished)}` : 'No mock tests finished yet'}</div>
