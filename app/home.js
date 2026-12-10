@@ -1,11 +1,11 @@
 // Shadcn Dashboard Home: pure white surface, crisp Zinc borders, 4 KPI cards, overview bar chart & recent tests.
-import { state } from './store.js';
+import { state, save } from './store.js';
 import { bank, attemptsById } from './data.js';
 import { estimateFromPractice } from './scoring.js';
 import { progressText, timingLabel } from './digital.js';
 import { getUser } from './firebase.js';
 import { getDailyStats, getMockStudyPath, launchDailyHomework } from './plan.js';
-import { $, esc, pct, n, nav, fmtDate } from './util.js';
+import { $, esc, pct, n, nav, fmtDate, openModal, closeModal } from './util.js';
 
 export function renderHome(view) {
   const user = getUser();
@@ -31,6 +31,9 @@ export function renderHome(view) {
   const totalBank = bank.Q.length || 2000;
   const daily = getDailyStats();
   const studyPath = getMockStudyPath();
+  const targetScore = state.profile?.targetScore || null;
+  const examDate = state.profile?.examDate || '';
+  const daysLeft = examDate ? Math.max(0, Math.ceil((new Date(examDate + 'T09:00:00').getTime() - Date.now()) / 86400000)) : null;
 
   // Build 8-day practice activity bar chart data
   const days = [];
@@ -52,6 +55,11 @@ export function renderHome(view) {
         <p class="muted">Track your SAT readiness, launch mock exams, and review recent scores.</p>
       </div>
       <div class="sh-header-actions">
+        <button type="button" class="btn-lite small" id="home-set-goal">
+          ${targetScore || daysLeft !== null
+            ? `🎯 ${targetScore ? `Goal ${targetScore}` : 'Goal'}${daysLeft !== null ? ` · ${daysLeft}d left` : ''}`
+            : '🎯 Set Exam Goal'}
+        </button>
         <button class="btn-lite" data-go="predictions">Dec 19 Predictions</button>
         <button class="sh-btn-dark" data-go="tests">Start Mock Test</button>
       </div>
@@ -230,5 +238,35 @@ export function renderHome(view) {
       bandMax: studyPath?.bandMax || 7,
       onComplete: () => renderHome(view),
     });
+  });
+  $('#home-set-goal', view)?.addEventListener('click', () => {
+    openModal(card => {
+      card.innerHTML = `
+        <h3 style="margin:0 0 6px;">Set Your SAT Goal</h3>
+        <p class="muted small" style="margin:0 0 14px;">Track your target score and countdown to test day on your Dashboard.</p>
+        <form id="goal-form" style="display:grid;gap:12px;">
+          <label style="display:grid;gap:4px;font-size:13px;font-weight:600;">Target Score (400–1600)
+            <input type="number" id="goal-score" min="400" max="1600" step="10" placeholder="e.g. 1520" value="${esc(targetScore ?? '')}">
+          </label>
+          <label style="display:grid;gap:4px;font-size:13px;font-weight:600;">SAT Exam Date
+            <input type="date" id="goal-date" value="${esc(examDate)}">
+          </label>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn-lite small" id="goal-cancel">Cancel</button>
+            <button type="submit" class="sh-btn-dark small">Save Goal</button>
+          </div>
+        </form>
+      `;
+      $('#goal-cancel', card).onclick = closeModal;
+      $('#goal-form', card).onsubmit = e => {
+        e.preventDefault();
+        const ts = +$('#goal-score', card).value || null;
+        const ed = $('#goal-date', card).value || '';
+        state.profile = { ...(state.profile || {}), targetScore: ts, examDate: ed, u: Date.now() };
+        save();
+        closeModal();
+        renderHome(view);
+      };
+    }, { small: true });
   });
 }

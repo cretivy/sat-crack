@@ -6,6 +6,7 @@ import { renderPractice, refreshPractice, nextQuestion, settings, wanted } from 
 import { renderTests, testRunning, refreshTests } from './tests.js';
 import { renderPredictions, predictionRunning } from './predictions.js';
 import { renderHomework, homeworkRunning, setPendingHomeworkCode, resumeLockedHomeworkIfAny } from './homework.js';
+import { renderVocab } from './vocab.js';
 import { renderStats } from './stats.js';
 import { renderBrowse, bf } from './browse.js';
 import { renderPlan } from './plan.js';
@@ -16,7 +17,7 @@ import { $, $$, keys, toast, n, nav, closeModal, textScale, install, reportProbl
 
 onSave(scheduleCloudSync);
 
-const VIEWS = ['home', 'practice', 'tests', 'predictions', 'homework', 'stats', 'browse', 'plan', 'data'];
+const VIEWS = ['home', 'practice', 'tests', 'predictions', 'homework', 'vocab', 'stats', 'browse', 'plan', 'data'];
 let current = null;
 
 function show(v) {
@@ -31,7 +32,7 @@ function show(v) {
   }
   const VIEW_LABELS = {
     home: 'Dashboard', practice: 'Practice', tests: 'Mock Tests', predictions: 'Predictions',
-    homework: 'Homework', stats: 'Stats', browse: 'Question Bank', plan: 'Study Plan', data: 'Bank Data'
+    homework: 'Homework', vocab: 'Vocab & Sprint', stats: 'Stats', browse: 'Question Bank', plan: 'Study Plan', data: 'Bank Data'
   };
   const crumb = $('#crumb-view');
   if (crumb) crumb.textContent = VIEW_LABELS[v] || v;
@@ -52,6 +53,7 @@ function show(v) {
     else if (v === 'tests') renderTests(view);
     else if (v === 'predictions') renderPredictions(view);
     else if (v === 'homework') renderHomework(view);
+    else if (v === 'vocab') renderVocab(view);
     else if (v === 'stats') renderStats(view, { browseSkill });
     else if (v === 'browse') renderBrowse(view);
     else if (v === 'plan') renderPlan(view, { applied: () => { show('practice'); nextQuestion(); } });
