@@ -6,15 +6,15 @@
     "march2023a": {
       "id": "march2023a",
       "name": "2023 March A",
-      "subtitle": "Reading & Writing — Module 1 (31 Qs, 37 min) & Module 2 (21 Qs, 25 min)",
+      "subtitle": "Reading & Writing — Module 1 (27 Qs, 32 min) & Module 2 (27 Qs, 32 min)",
       "badge": "2023 March",
-      "totalQuestions": 52,
+      "totalQuestions": 54,
       "modules": [
         {
           "sec": "rw",
           "kind": "m1",
           "name": "Reading & Writing Module 1",
-          "minutes": 37,
+          "minutes": 32,
           "ids": [
             "pp-2023ma-rw1-01", "pp-2023ma-rw1-02", "pp-2023ma-rw1-03", "pp-2023ma-rw1-04",
             "pp-2023ma-rw1-05", "pp-2023ma-rw1-06", "pp-2023ma-rw1-07", "pp-2023ma-rw1-08",
@@ -22,8 +22,7 @@
             "pp-2023ma-rw1-13", "pp-2023ma-rw1-14", "pp-2023ma-rw1-15", "pp-2023ma-rw1-16",
             "pp-2023ma-rw1-17", "pp-2023ma-rw1-18", "pp-2023ma-rw1-19", "pp-2023ma-rw1-20",
             "pp-2023ma-rw1-21", "pp-2023ma-rw1-22", "pp-2023ma-rw1-23", "pp-2023ma-rw1-24",
-            "pp-2023ma-rw1-25", "pp-2023ma-rw1-26", "pp-2023ma-rw1-27", "pp-2023ma-rw1-28",
-            "pp-2023ma-rw1-29", "pp-2023ma-rw1-30", "pp-2023ma-rw1-31"
+            "pp-2023ma-rw1-25", "pp-2023ma-rw1-26", "pp-2023ma-rw1-27"
           ],
           "pretest": [],
           "extreme": []
@@ -32,7 +31,7 @@
           "sec": "rw",
           "kind": "m2",
           "name": "Reading & Writing Module 2",
-          "minutes": 25,
+          "minutes": 32,
           "ids": [
             "pp-2023ma-rw2-01", "pp-2023ma-rw2-02", "pp-2023ma-rw2-03", "pp-2023ma-rw2-04",
             "pp-2023ma-rw2-05", "pp-2023ma-rw2-06", "pp-2023ma-rw2-07", "pp-2023ma-rw2-08",

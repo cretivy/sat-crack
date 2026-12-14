@@ -1,7 +1,7 @@
 // Past Papers tab: curated archive of Digital SAT past-paper style mocks
 // starting with 2023 March A (Module 1: 31 Qs / 37 min, Module 2: 21 Qs / 25 min).
 import { state, save, idbPutMany } from './store.js';
-import { addQuestions } from './data.js';
+import { addQuestions, bank } from './data.js';
 import { startCustomFixedTest, runTest, progressText, timingLabel } from './digital.js';
 import { enterExamFullscreen, exitExamFullscreen } from './tools.js';
 import { renderReport } from './report.js';
@@ -95,10 +95,31 @@ export async function renderPastPapers(v) {
   const m1 = mock?.modules?.[0];
   const m2 = mock?.modules?.[1];
 
-  const m1Mins = m1?.minutes || 37;
-  const m2Mins = m2?.minutes || 25;
+  const m1Mins = m1?.minutes || 32;
+  const m2Mins = m2?.minutes || 32;
   const totalMins = m1Mins + m2Mins;
   const fmtMins = mins => timing === 0 ? 'untimed' : `${Math.round(mins * timing)} min`;
+
+  const fillModuleFromBank = (mod, usedIds, target = 27) => {
+    const ids = [...(mod.ids || [])].slice(0, target);
+    for (const id of ids) usedIds.add(id);
+    if (ids.length < target) {
+      const need = target - ids.length;
+      const rwPool = (bank.Q || []).filter(q => q.section === 'Reading & Writing' && !usedIds.has(q.id));
+      // Prefer Writing domains (Standard English Conventions / Expression of Ideas) for Module 2
+      const writingFirst = mod.kind === 'm2'
+        ? [
+            ...rwPool.filter(q => q.domain === 'Standard English Conventions' || q.domain === 'Expression of Ideas'),
+            ...rwPool.filter(q => q.domain !== 'Standard English Conventions' && q.domain !== 'Expression of Ideas')
+          ]
+        : rwPool;
+      for (const q of writingFirst.slice(0, need)) {
+        ids.push(q.id);
+        usedIds.add(q.id);
+      }
+    }
+    return { ...mod, ids, minutes: mod.minutes || 32 };
+  };
 
   const best2023A = (() => {
     const ms = done.filter(t => (t.name || '').includes('2023 March A') && t.score?.total);
@@ -133,14 +154,14 @@ export async function renderPastPapers(v) {
           <span class="pred-banner-tag">2023 March · Reading &amp; Writing</span>
           <h2>2023 March A</h2>
           <p>
-            Full Reading &amp; Writing past-paper mock structured with <b>Module 1 (31 questions · 37 min)</b> and <b>Module 2 (21 questions · 25 min)</b>.
-            Ordered with Words in Context first (Q1–4), Reading passages through Q16, and Writing &amp; Rhetorical Synthesis in Module 2.
+            Full Reading &amp; Writing past-paper mock structured with <b>Module 1 (27 questions · 32 min)</b> and <b>Module 2 (27 questions · 32 min)</b>.
+            Ordered with Words in Context first (Q1–4), Reading passages through Q16, and Writing &amp; Rhetorical Synthesis in Module 2 (missing slots auto-filled from Question Bank).
           </p>
         </div>
         <button class="btn-lite small" id="pp-view-qs">Browse ${ppData?.questions?.length || 52} Questions</button>
       </div>
       <div class="pred-meta-row">
-        <span><b>Format:</b> 52 Questions (M1: 31 Qs · M2: 21 Qs)</span>
+        <span><b>Format:</b> 54 Questions (M1: 27 Qs · M2: 27 Qs)</span>
         <span><b>Interface:</b> Bluebook Mock + Highlighter</span>
         <span><b>Question Bank:</b> All 52 Qs included</span>
       </div>
@@ -150,16 +171,16 @@ export async function renderPastPapers(v) {
       <div class="test-cards">
         <button class="test-card primary" data-launch="march2023a">
           <div class="test-card-top"><b>2023 March A (Reading &amp; Writing)</b>${best2023A ? `<span class="score-badge">Best: ${best2023A}</span>` : ''}</div>
-          <span class="len">52 questions · ${fmtMins(totalMins)}</span>
-          <span class="about">Complete 2-module Reading &amp; Writing mock: Module 1 (31 Qs, ${fmtMins(m1Mins)}) followed by Module 2 (21 Qs, ${fmtMins(m2Mins)}).</span>
+          <span class="len">54 questions · ${fmtMins(totalMins)}</span>
+          <span class="about">Complete 2-module Reading &amp; Writing mock: Module 1 (27 Qs, ${fmtMins(m1Mins)}) followed by Module 2 (27 Qs, ${fmtMins(m2Mins)}).</span>
         </button>
       </div>
 
       <h4>Practice Individual Modules</h4>
       <p class="small muted">Take either module separately with its exact section timer:</p>
       <div class="single" style="margin-bottom: 20px;">
-        <button class="chip" data-launch="march2023a-m1">Module 1 · Reading &amp; Words in Context (31 Qs · ${fmtMins(m1Mins)})</button>
-        <button class="chip" data-launch="march2023a-m2">Module 2 · Writing &amp; Synthesis (21 Qs · ${fmtMins(m2Mins)})</button>
+        <button class="chip" data-launch="march2023a-m1">Module 1 · Reading &amp; Words in Context (27 Qs · ${fmtMins(m1Mins)})</button>
+        <button class="chip" data-launch="march2023a-m2">Module 2 · Writing &amp; Synthesis (27 Qs · ${fmtMins(m2Mins)})</button>
       </div>
 
       <div class="test-opts">
@@ -252,15 +273,16 @@ export async function renderPastPapers(v) {
       }
       const mode = btn.dataset.launch;
       const tVal = getTiming();
+      const usedIds = new Set();
       let mods = [];
       let name = mock.name;
       if (mode === 'march2023a') {
-        mods = [m1, m2];
+        mods = [fillModuleFromBank(m1, usedIds, 27), fillModuleFromBank(m2, usedIds, 27)];
       } else if (mode === 'march2023a-m1') {
-        mods = [m1];
+        mods = [fillModuleFromBank(m1, usedIds, 27)];
         name = `${mock.name} — Module 1`;
       } else if (mode === 'march2023a-m2') {
-        mods = [m2];
+        mods = [fillModuleFromBank(m2, usedIds, 27)];
         name = `${mock.name} — Module 2`;
       }
       const test = startCustomFixedTest(name, mods, tVal);
