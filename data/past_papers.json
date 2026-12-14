@@ -19,10 +19,10 @@
             "pp-2023ma-rw1-01", "pp-2023ma-rw1-02", "pp-2023ma-rw1-03", "pp-2023ma-rw1-04",
             "pp-2023ma-rw1-05", "pp-2023ma-rw1-06", "pp-2023ma-rw1-07", "pp-2023ma-rw1-08",
             "pp-2023ma-rw1-09", "pp-2023ma-rw1-10", "pp-2023ma-rw1-11", "pp-2023ma-rw1-12",
-            "pp-2023ma-rw1-13", "pp-2023ma-rw1-14", "pp-2023ma-rw1-15", "pp-2023ma-rw1-16",
-            "pp-2023ma-rw1-17", "pp-2023ma-rw1-18", "pp-2023ma-rw1-19", "pp-2023ma-rw1-20",
-            "pp-2023ma-rw1-21", "pp-2023ma-rw1-22", "pp-2023ma-rw1-23", "pp-2023ma-rw1-24",
-            "pp-2023ma-rw1-25", "pp-2023ma-rw1-26", "pp-2023ma-rw1-27"
+            "pp-2023ma-rw1-13", "pp-2023ma-rw1-19", "pp-2023ma-rw1-20", "pp-2023ma-rw1-21",
+            "pp-2023ma-rw2-01", "pp-2023ma-rw2-02", "pp-2023ma-rw2-03", "pp-2023ma-rw2-04",
+            "pp-2023ma-rw2-05", "pp-2023ma-rw2-06", "pp-2023ma-rw2-08", "pp-2023ma-rw2-09",
+            "pp-2023ma-rw2-12", "pp-2023ma-rw2-13", "pp-2023ma-rw2-14"
           ],
           "pretest": [],
           "extreme": []
@@ -33,12 +33,13 @@
           "name": "Reading & Writing Module 2",
           "minutes": 32,
           "ids": [
-            "pp-2023ma-rw2-01", "pp-2023ma-rw2-02", "pp-2023ma-rw2-03", "pp-2023ma-rw2-04",
-            "pp-2023ma-rw2-05", "pp-2023ma-rw2-06", "pp-2023ma-rw2-07", "pp-2023ma-rw2-08",
-            "pp-2023ma-rw2-09", "pp-2023ma-rw2-10", "pp-2023ma-rw2-11", "pp-2023ma-rw2-12",
-            "pp-2023ma-rw2-13", "pp-2023ma-rw2-14", "pp-2023ma-rw2-15", "pp-2023ma-rw2-16",
-            "pp-2023ma-rw2-17", "pp-2023ma-rw2-18", "pp-2023ma-rw2-19", "pp-2023ma-rw2-20",
-            "pp-2023ma-rw2-21"
+            "pp-2023ma-rw1-14", "pp-2023ma-rw1-15", "pp-2023ma-rw1-16", "pp-2023ma-rw1-17",
+            "pp-2023ma-rw1-18", "pp-2023ma-rw1-22", "pp-2023ma-rw1-23", "pp-2023ma-rw1-24",
+            "pp-2023ma-rw1-25", "pp-2023ma-rw1-26", "pp-2023ma-rw1-27", "pp-2023ma-rw1-28",
+            "pp-2023ma-rw1-29", "pp-2023ma-rw1-30", "pp-2023ma-rw1-31", "pp-2023ma-rw2-r16",
+            "pp-2023ma-rw2-07", "pp-2023ma-rw2-15", "pp-2023ma-rw2-16", "pp-2023ma-rw2-17",
+            "pp-2023ma-rw2-18", "pp-2023ma-rw2-19", "pp-2023ma-rw2-20", "pp-2023ma-rw2-10",
+            "pp-2023ma-rw2-11", "pp-2023ma-rw2-21", "pp-2023ma-rw2-n27"
           ],
           "pretest": [],
           "extreme": []
@@ -889,6 +890,44 @@
       ],
       "answer": ["B"],
       "rationale": "<p>Choice B is correct. It directly specifies the exact amount of vitamin C (21 mg per 100 g of blackberries).</p>"
+    },
+    {
+      "id": "pp-2023ma-rw2-r16",
+      "section": "Reading & Writing",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>In arid grasslands, deep-rooted shrubs often survive droughts better than shallow-rooted grasses. However, after sudden light rainfalls, grasses absorb surface moisture rapidly before it evaporates, allowing them to rebound faster than shrubs can.</p>",
+      "stem": "<p>Which choice best states the main idea of the text?</p>",
+      "choices": [
+        "Deep-rooted shrubs always outcompete shallow-rooted grasses regardless of rainfall.",
+        "Grasses and shrubs have distinct root adaptations that favor them under different moisture conditions.",
+        "Light rainfalls cause deep-rooted shrubs to lose their root systems.",
+        "Arid grasslands are gradually turning into dense shrublands."
+      ],
+      "answer": ["B"],
+      "rationale": "<p>Choice B is correct. The passage contrasts how deep-rooted shrubs thrive during drought while shallow-rooted grasses capitalize on brief surface rain.</p>"
+    },
+    {
+      "id": "pp-2023ma-rw2-n27",
+      "section": "Reading & Writing",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "Medium",
+      "band": 4,
+      "type": "mcq",
+      "stimulus": "<p>While researching a topic, a student has taken the following notes:</p><ul><li>The Voynich manuscript is an illustrated fifteenth-century codex written in an undeciphered script.</li><li>Radiocarbon dating places its vellum pages between 1404 and 1438.</li><li>For over a century, linguists and cryptographers have attempted to decode its text without consensus.</li></ul>",
+      "stem": "<p>The student wants to emphasize how long the Voynich manuscript has resisted decipherment. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+      "choices": [
+        "The Voynich manuscript is an illustrated fifteenth-century codex written on vellum.",
+        "Radiocarbon testing shows the Voynich manuscript's pages date from between 1404 and 1438.",
+        "For more than a hundred years, scholars have tried unsuccessfully to agree on a decoding of the Voynich manuscript.",
+        "Linguists and cryptographers study the illustrations inside the Voynich manuscript."
+      ],
+      "answer": ["C"],
+      "rationale": "<p>Choice C is correct. It directly highlights the duration (\"For more than a hundred years\") during which scholars have been unable to decode the manuscript.</p>"
     }
   ]
 }

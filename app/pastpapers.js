@@ -155,10 +155,10 @@ export async function renderPastPapers(v) {
           <h2>2023 March A</h2>
           <p>
             Full Reading &amp; Writing past-paper mock structured with <b>Module 1 (27 questions · 32 min)</b> and <b>Module 2 (27 questions · 32 min)</b>.
-            Ordered with Words in Context first (Q1–4), Reading passages through Q16, and Writing &amp; Rhetorical Synthesis in Module 2 (missing slots auto-filled from Question Bank).
+            Each module follows the official order: Words in Context (Q1–4), Reading (Q5–16), Writing (Q17–24), and Student Notes (Q25–27).
           </p>
         </div>
-        <button class="btn-lite small" id="pp-view-qs">Browse ${ppData?.questions?.length || 52} Questions</button>
+        <button class="btn-lite small" id="pp-view-qs">Browse ${ppData?.questions?.length || 54} Questions</button>
       </div>
       <div class="pred-meta-row">
         <span><b>Format:</b> 54 Questions (M1: 27 Qs · M2: 27 Qs)</span>
@@ -179,8 +179,8 @@ export async function renderPastPapers(v) {
       <h4>Practice Individual Modules</h4>
       <p class="small muted">Take either module separately with its exact section timer:</p>
       <div class="single" style="margin-bottom: 20px;">
-        <button class="chip" data-launch="march2023a-m1">Module 1 · Reading &amp; Words in Context (27 Qs · ${fmtMins(m1Mins)})</button>
-        <button class="chip" data-launch="march2023a-m2">Module 2 · Writing &amp; Synthesis (27 Qs · ${fmtMins(m2Mins)})</button>
+        <button class="chip" data-launch="march2023a-m1">Module 1 · Reading &amp; Writing (27 Qs · ${fmtMins(m1Mins)})</button>
+        <button class="chip" data-launch="march2023a-m2">Module 2 · Reading &amp; Writing (27 Qs · ${fmtMins(m2Mins)})</button>
       </div>
 
       <div class="test-opts">
@@ -296,7 +296,7 @@ export async function renderPastPapers(v) {
     await loadPastPaperData();
     const qs = ppData?.questions || [];
     if (!qs.length) return toast('No past paper questions loaded.');
-    openQuestionBrowser('2023 March A — All 52 Questions', qs);
+    openQuestionBrowser('2023 March A — All 54 Questions', qs);
   });
 }
 
