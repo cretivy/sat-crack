@@ -52,6 +52,12 @@ export function renderHome(view) {
     return 'tests';
   };
 
+  const maxScore = currentScore && currentScore <= 800 ? 800 : 1600;
+  const minScore = maxScore === 800 ? 200 : 400;
+  const scorePct = currentScore ? Math.max(0.06, Math.min(1, (currentScore - minScore) / (maxScore - minScore))) : 0;
+  const ringCirc = 289.03;
+  const ringOffset = +(ringCirc * (1 - scorePct)).toFixed(2);
+
   view.innerHTML = `
     <div class="sh-header">
       <div>
@@ -84,13 +90,35 @@ export function renderHome(view) {
 
     <!-- 4 Balanced KPI Cards -->
     <div class="sh-kpis">
-      <div class="sh-card">
+      <div class="sh-card sh-score-card">
         <div class="sh-card-top">
           <span>${latestTest?.score?.total ? 'Latest Score' : 'Estimated Score'}</span>
           <span class="sh-kpi-icon blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></span>
         </div>
-        <div class="sh-kpi-val">${currentScore ?? '—'}</div>
-        <div class="sh-kpi-sub">${latestTest?.score?.rw?.scaled || estRw?.scaled ? `R&W ${latestTest?.score?.rw?.scaled ?? estRw?.scaled ?? '—'} · Math ${latestTest?.score?.math?.scaled ?? estMath?.scaled ?? '—'}` : 'Solve 20+ questions to estimate'}</div>
+        <div class="sh-score-gauge-row">
+          <div class="sh-score-gauge-wrap">
+            <svg class="sh-score-ring" viewBox="0 0 110 110" width="96" height="96" aria-hidden="true">
+              <defs>
+                <linearGradient id="shScoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3b82f6"/>
+                  <stop offset="100%" stop-color="#1d4ed8"/>
+                </linearGradient>
+              </defs>
+              <circle class="sh-ring-bg" cx="55" cy="55" r="46"/>
+              <circle class="sh-ring-fg" cx="55" cy="55" r="46"
+                style="--circ:${ringCirc};--target:${ringOffset};"
+                stroke="url(#shScoreGrad)"/>
+            </svg>
+            <div class="sh-score-center">
+              <span class="sh-score-num" id="sh-score-num" data-target="${currentScore ?? ''}">${currentScore ? minScore : '—'}</span>
+              ${currentScore ? `<span class="sh-score-max">/ ${maxScore}</span>` : ''}
+            </div>
+          </div>
+          <div class="sh-score-breakdown">
+            <div class="sh-sb-row"><span>R&amp;W</span><b>${latestTest?.score?.rw?.scaled ?? estRw?.scaled ?? '—'}</b></div>
+            <div class="sh-sb-row"><span>Math</span><b>${latestTest?.score?.math?.scaled ?? estMath?.scaled ?? '—'}</b></div>
+          </div>
+        </div>
       </div>
 
       <div class="sh-card">
@@ -228,6 +256,21 @@ export function renderHome(view) {
       </button>
     </div>
   `;
+
+  const scoreEl = $('#sh-score-num', view);
+  if (scoreEl && currentScore) {
+    const startVal = minScore;
+    const endVal = currentScore;
+    const t0 = performance.now();
+    const dur = 950;
+    const tick = nowTs => {
+      const p = Math.min(1, (nowTs - t0) / dur);
+      const ease = 1 - Math.pow(1 - p, 3);
+      scoreEl.textContent = Math.round(startVal + (endVal - startVal) * ease);
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
 
   view.querySelectorAll('[data-go]').forEach(el => {
     el.onclick = () => nav.go(el.dataset.go);
