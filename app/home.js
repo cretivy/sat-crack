@@ -92,7 +92,7 @@ export function renderHome(view) {
     <div class="sh-kpis">
       <div class="sh-score-standalone">
         <div class="sh-score-gauge-wrap">
-          <svg class="sh-score-ring" viewBox="0 0 140 140" width="168" height="168" aria-hidden="true">
+          <svg class="sh-score-ring" viewBox="0 0 180 180" width="220" height="220" aria-hidden="true">
             <defs>
               <linearGradient id="shScoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#60a5fa"/>
@@ -100,9 +100,9 @@ export function renderHome(view) {
                 <stop offset="100%" stop-color="#1d4ed8"/>
               </linearGradient>
             </defs>
-            <circle class="sh-ring-bg" cx="70" cy="70" r="58"/>
-            <circle class="sh-ring-fg" cx="70" cy="70" r="58"
-              style="--circ:364.42;--target:${+(364.42 * (1 - scorePct)).toFixed(2)};"
+            <circle class="sh-ring-bg" cx="90" cy="90" r="76"/>
+            <circle class="sh-ring-fg" cx="90" cy="90" r="76"
+              style="--circ:477.52;--target:${+(477.52 * (1 - scorePct)).toFixed(2)};"
               stroke="url(#shScoreGrad)"/>
           </svg>
           <div class="sh-score-center">
