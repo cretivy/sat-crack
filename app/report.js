@@ -1,31 +1,101 @@
-// Score report for a finished test: scores, knowledge and skills, pacing, and a question-by-question review.
+// Score report for a finished test: Score Details view, question-by-question table, scaled scores, knowledge & skills, and pacing.
 import { state, save } from './store.js';
 import { bank, structure } from './data.js';
 import { mountReview, mountPractice } from './question.js';
 import { defaultSettings } from './practice.js';
 import { SPEC, MODULE_NAME, scoredIds, timingLabel } from './digital.js';
-import { $, esc, fmtDay, fmtDate, fmtSec, pct, isCorrect, answerText, openModal, closeModal, toast, confirmBox, nav, keys } from './util.js';
+import { $, esc, fmtDate, fmtSec, pct, isCorrect, answerText, openModal, closeModal, toast, confirmBox, nav, keys } from './util.js';
 
 const SECS = ['rw', 'math'];
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
 const moduleTitle = m => {
   const secName = SPEC[m.sec]?.name || (m.sec === 'rw' ? 'Reading and Writing' : 'Math');
   const modLabel = MODULE_NAME[m.kind] || (m.kind === 'm2' ? 'Module 2' : (m.kind === 'm1' ? 'Module 1' : m.kind));
   return `${secName}, ${modLabel.replace('Module', 'module')}`;
 };
 
+const stripHtml = html => {
+  if (!html) return '';
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+};
+
+const choiceDisplay = (q, val) => {
+  if (val == null || val === '') return '—';
+  if (!q || q.type !== 'mcq') return String(val);
+  const idx = LETTERS.indexOf(String(val).trim().toUpperCase());
+  if (Array.isArray(q.choices) && idx >= 0 && q.choices[idx] != null) {
+    return stripHtml(q.choices[idx]);
+  }
+  if (q.choices && typeof q.choices === 'object' && q.choices[val] != null) {
+    return stripHtml(q.choices[val]);
+  }
+  return String(val);
+};
+
+const fmtHMS = totalSec => {
+  const s = Math.max(0, Math.round(totalSec || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  return [h, m, sec].map(v => String(v).padStart(2, '0')).join(':');
+};
+
+const fmtTimestamp = ts => {
+  if (!ts) return '—';
+  const d = new Date(ts);
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+};
+
+function launchConfetti() {
+  const colors = ['#2563eb', '#16a34a', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'];
+  const wrap = document.createElement('div');
+  wrap.className = 'sd-confetti-wrap';
+  for (let i = 0; i < 65; i++) {
+    const p = document.createElement('span');
+    p.className = 'sd-confetti-piece';
+    p.style.left = `${Math.random() * 100}%`;
+    p.style.background = colors[i % colors.length];
+    p.style.animationDelay = `${Math.random() * 0.45}s`;
+    p.style.animationDuration = `${1.6 + Math.random() * 1.1}s`;
+    p.style.transform = `rotate(${Math.random() * 360}deg)`;
+    wrap.appendChild(p);
+  }
+  document.body.appendChild(wrap);
+  setTimeout(() => wrap.remove(), 3000);
+}
+
 // Every question of the test with its outcome.
 function rows(t) {
+  let seq = 0;
   return (t.modules || []).flatMap((m, mi) => (m.ids || []).map((id, i) => {
+    seq++;
     const q = bank.byId.get(id), answer = m.ans?.[id] ?? null;
-    return { q, m, mi, n: i + 1, answer, ok: isCorrect(q, answer), pre: (m.pretest || []).includes(id), marked: !!(m.marks && m.marks[id]),
-      secs: m.secs?.[id] || 0, extreme: (m.extreme || []).includes(id) };
+    return {
+      q, m, mi, n: i + 1, seq, id, answer,
+      ok: isCorrect(q, answer),
+      pre: (m.pretest || []).includes(id),
+      marked: !!(m.marks && m.marks[id]),
+      secs: m.secs?.[id] || 0,
+      extreme: (m.extreme || []).includes(id)
+    };
   }));
 }
 
 export function renderReport(view, t, { onBack }) {
   keys.ctl = null;
-  const all = rows(t), scored = all.filter(r => !r.pre), sc = t.score, secs = SECS.filter(s => sc[s]);
+  const all = rows(t), scored = all.filter(r => !r.pre), sc = t.score || {}, secs = SECS.filter(s => sc[s]);
   const missed = scored.filter(r => !r.ok);
+  const totalQs = scored.length || all.length;
+  const correctCount = scored.filter(r => r.ok).length;
+  const incorrectCount = totalQs - correctCount;
+  const totalSecs = all.reduce((sum, r) => sum + (r.secs || 0), 0);
+  const missedNums = missed.map(r => (t.modules?.length > 1 ? r.seq : r.n));
+  const sectionLabel = secs.map(s => SPEC[s]?.name || s).join(' & ') || 'Reading and Writing';
+
   const notes = secs.map(s => {
     const x = sc[s], name = SPEC[s].name;
     if (x.assumed === 'perfect') return `${name}: module 1 wasn't taken and is counted as all correct.`;
@@ -33,59 +103,190 @@ export function renderReport(view, t, { onBack }) {
     if (x.wouldRoute) return `${name}: module 1 only. This module 1 leads to the ${x.wouldRoute === 'hard' ? 'harder' : 'easier'} module 2.`;
     return '';
   }).filter(Boolean);
-  view.innerHTML = `<div class="report">
-    <div class="bar-top"><button class="btn-lite back">← Tests</button>
-      <span>${esc(t.name)} · Finished ${fmtDate(t.finished || t.started)}${timingLabel(t) ? ` · ${timingLabel(t)}` : ''}</span></div>
-    <div class="score-row">
-      ${sc?.total ? `<div class="score-card hero"><div class="k">Total score</div><div class="v">${sc.total}</div>
-        <div class="k">likely ${sc.rw && sc.math && sc.rw.range && sc.math.range ? `${sc.rw.range[0] + sc.math.range[0]}–${sc.rw.range[1] + sc.math.range[1]}` : (sc.rw?.range ? `${sc.rw.range[0]}–${sc.rw.range[1]}` : (sc.math?.range ? `${sc.math.range[0]}–${sc.math.range[1]}` : sc.total))}</div></div>` : ''}
-      ${secs.map(s => `<div class="score-card"><div class="k">${SPEC[s]?.name || s}</div><div class="v">${sc[s]?.scaled ?? '—'}</div>
-        <div class="k">likely ${sc[s]?.range ? `${sc[s].range[0]}–${sc[s].range[1]}` : (sc[s]?.scaled ?? '—')}</div>
-        <ul class="mods">${t.modules.filter(m => m.sec === s).map(m => `<li>${MODULE_NAME[m.kind] || (m.kind === 'm2' ? 'Module 2' : 'Module 1')}${m.routed ? ' <span class="muted">(routed)</span>' : ''}:
-          <b>${m.right ?? 0}/${scoredIds(m).length}</b></li>`).join('')}</ul></div>`).join('')}
-    </div>
-    ${notes.map(n => `<p class="small">${esc(n)}</p>`).join('')}
-    <div class="report-actions">
-      ${missed.length ? `<button class="btn redo">Redo the ${missed.length} question${missed.length === 1 ? '' : 's'} I missed</button>` : ''}
-      <button class="btn-lite focus">Practice my weakest skills</button>
-      <button class="btn-lite del">Delete this test</button></div>
-    <details class="how"><summary>How this score is estimated</summary>
-      <p class="small">Like the College Board, this uses item response theory: your score is the ability that best explains which
-        questions you got right, given how hard they are, so right answers on the harder module 2 count for more. The question
-        difficulties are estimated from official College Board data (see the project's README). "Likely" is one standard error
-        either side. The two pretest questions in each module are not scored. Questions marked <b>7+</b> are the hardest band-7
-        questions in the bank, which end the harder Math module 2.</p></details>
-    <h3>Knowledge and skills</h3>
-    <div class="ks">${secs.map(s => skillsTable(s, scored.filter(r => r.m.sec === s))).join('')}</div>
-    <h3>Pacing</h3>
-    ${t.modules.map(m => pacing(t, m, all.filter(r => r.m === m))).join('')}
-    <h3>Questions</h3>
-    <div class="filters qfilter">${[['all', 'All', all], ['wrong', 'Incorrect', scored.filter(r => !r.ok && r.answer != null)],
-      ['blank', 'Unanswered', all.filter(r => r.answer == null)], ['marked', 'Marked', all.filter(r => r.marked)], ['pre', 'Pretest', all.filter(r => r.pre)]]
-      .map(([k, l, xs], i) => `<button class="chip${i ? '' : ' on'}" data-f="${k}">${l} <span class="muted">${xs.length}</span></button>`).join('')}</div>
-    <div class="qtable"></div>
-  </div>`;
-  $('.back', view).onclick = onBack;
 
-  // question table, filtered
+  view.innerHTML = `<div class="report score-details">
+    <div class="sd-header">
+      <div class="sd-meta">
+        <h2 class="sd-title">Score Details</h2>
+        <div class="sd-meta-list">
+          <div class="sd-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>${esc(t.name)}${timingLabel(t) ? ` · ${esc(timingLabel(t))}` : ''}</span>
+          </div>
+          <div class="sd-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>${esc(sectionLabel)}</span>
+          </div>
+          <div class="sd-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>${fmtTimestamp(t.finished || t.started)}</span>
+          </div>
+          <div class="sd-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>${fmtHMS(totalSecs)}</span>
+          </div>
+          <div class="sd-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <span>${missedNums.length ? missedNums.join(', ') : 'None — Perfect!'}</span>
+          </div>
+        </div>
+      </div>
+      <div class="sd-top-actions">
+        <button class="sd-btn-blue" id="sd-celebrate">CELEBRATE</button>
+        <button class="sd-btn-blue back">BACK TO HOME</button>
+        <button class="sd-eye-btn" id="sd-eye" title="Show/hide answers" aria-label="Toggle answer visibility">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="sd-summary-bar">
+      <div class="sd-stat">
+        <div class="sd-stat-val">${totalQs}</div>
+        <div class="sd-stat-lbl">Total Questions</div>
+      </div>
+      <div class="sd-stat">
+        <div class="sd-stat-val">${correctCount}</div>
+        <div class="sd-stat-lbl">Correct Answers</div>
+      </div>
+      <div class="sd-stat">
+        <div class="sd-stat-val">${incorrectCount}</div>
+        <div class="sd-stat-lbl">Incorrect Answers</div>
+      </div>
+    </div>
+
+    <div class="sd-controls">
+      ${t.modules.length > 1 ? `
+        <div class="filters mfilter">
+          <button class="chip on" data-m="all">All Modules <span class="muted">${all.length}</span></button>
+          ${t.modules.map((m, i) => `<button class="chip" data-m="${i}">${esc(MODULE_NAME[m.kind] || `Module ${i + 1}`)} <span class="muted">${m.ids.length}</span></button>`).join('')}
+        </div>
+      ` : ''}
+      <div class="filters qfilter">
+        ${[['all', 'All', all], ['wrong', 'Incorrect', scored.filter(r => !r.ok && r.answer != null)],
+          ['blank', 'Unanswered', all.filter(r => r.answer == null)], ['marked', 'Starred', all.filter(r => r.marked)]]
+          .map(([k, l, xs], i) => `<button class="chip${i ? '' : ' on'}" data-f="${k}">${l} <span class="muted">${xs.length}</span></button>`).join('')}
+      </div>
+    </div>
+
+    <div class="qtable"></div>
+
+    <div class="sd-analytics">
+      <div class="score-row">
+        ${sc?.total ? `<div class="score-card hero"><div class="k">Total score</div><div class="v">${sc.total}</div>
+          <div class="k">likely ${sc.rw && sc.math && sc.rw.range && sc.math.range ? `${sc.rw.range[0] + sc.math.range[0]}–${sc.rw.range[1] + sc.math.range[1]}` : (sc.rw?.range ? `${sc.rw.range[0]}–${sc.rw.range[1]}` : (sc.math?.range ? `${sc.math.range[0]}–${sc.math.range[1]}` : sc.total))}</div></div>` : ''}
+        ${secs.map(s => `<div class="score-card"><div class="k">${SPEC[s]?.name || s}</div><div class="v">${sc[s]?.scaled ?? '—'}</div>
+          <div class="k">likely ${sc[s]?.range ? `${sc[s].range[0]}–${sc[s].range[1]}` : (sc[s]?.scaled ?? '—')}</div>
+          <ul class="mods">${t.modules.filter(m => m.sec === s).map(m => `<li>${MODULE_NAME[m.kind] || (m.kind === 'm2' ? 'Module 2' : 'Module 1')}${m.routed ? ' <span class="muted">(routed)</span>' : ''}:
+            <b>${m.right ?? 0}/${scoredIds(m).length}</b></li>`).join('')}</ul></div>`).join('')}
+      </div>
+      ${notes.map(n => `<p class="small">${esc(n)}</p>`).join('')}
+      <div class="report-actions">
+        ${missed.length ? `<button class="btn redo">Redo the ${missed.length} question${missed.length === 1 ? '' : 's'} I missed</button>` : ''}
+        <button class="btn-lite focus">Practice my weakest skills</button>
+        <button class="btn-lite del">Delete this test</button>
+      </div>
+      <details class="how"><summary>How this score is estimated</summary>
+        <p class="small">Like the College Board, this uses item response theory: your score is the ability that best explains which
+          questions you got right, given how hard they are, so right answers on the harder module 2 count for more.</p></details>
+      <h3>Knowledge and skills</h3>
+      <div class="ks">${secs.map(s => skillsTable(s, scored.filter(r => r.m.sec === s))).join('')}</div>
+      <h3>Pacing</h3>
+      ${t.modules.map(m => pacing(t, m, all.filter(r => r.m === m))).join('')}
+    </div>
+  </div>`;
+
+  $('.back', view).onclick = onBack;
+  $('#sd-celebrate', view).onclick = () => launchConfetti();
+
+  let hideAnswers = false;
+  $('#sd-eye', view).onclick = () => {
+    hideAnswers = !hideAnswers;
+    $('#sd-eye', view).classList.toggle('is-hidden', hideAnswers);
+    table();
+  };
+
   let filter = 'all';
-  const pick = () => all.filter(r => filter === 'all' || (filter === 'wrong' && !r.pre && !r.ok && r.answer != null)
-    || (filter === 'blank' && r.answer == null) || (filter === 'marked' && r.marked) || (filter === 'pre' && r.pre));
+  let modFilter = 'all';
+  const pick = () => all.filter(r => {
+    if (modFilter !== 'all' && r.mi !== Number(modFilter)) return false;
+    return filter === 'all' || (filter === 'wrong' && !r.pre && !r.ok && r.answer != null)
+      || (filter === 'blank' && r.answer == null) || (filter === 'marked' && r.marked);
+  });
+
   const table = () => {
     const xs = pick();
-    $('.qtable', view).innerHTML = xs.length ? t.modules.map(m => {
-      const mine = xs.filter(r => r.m === m); if (!mine.length) return '';
-      return `<h4>${moduleTitle(m)}</h4><div class="table-wrap"><table class="data qrows"><thead><tr><th>#</th><th></th><th>Skill</th><th>Band</th>
-        <th>Your Answer</th><th>Correct Answer</th><th class="num">Time</th></tr></thead><tbody>${mine.map(r => `<tr data-i="${all.indexOf(r)}" style="cursor: pointer;" title="Click question to inspect mistake and explanation">
-        <td>${r.n}</td><td class="${r.pre ? 'muted' : r.ok ? 'ok' : 'bad'}">${r.ok ? '✓' : '✗'}</td>
-        <td>${esc(r.q?.skill || 'General')}${r.pre ? ' <span class="muted">(pretest)</span>' : ''}${r.marked ? ' <span title="Marked for review">⚑</span>' : ''}</td>
-        <td>${r.q?.band ?? 4}${r.extreme ? '+' : ''}</td><td class="${r.ok ? 'ok' : 'bad'}"><b>${esc(r.answer ?? '—')}</b></td><td class="ok"><b>${esc(answerText(r.q))}</b></td>
-        <td class="num">${fmtSec(r.secs)}</td></tr>`).join('')}</tbody></table></div>`;
-    }).join('') : '<p class="muted">No questions here.</p>';
-    view.querySelectorAll('.qrows tr[data-i]').forEach(tr => tr.onclick = () => openReview(t, all, xs, +tr.dataset.i));
+    $('.qtable', view).innerHTML = xs.length ? `
+      <div class="sd-table-wrap">
+        <table class="sd-table">
+          <thead>
+            <tr>
+              <th style="width:64px">No.</th>
+              <th>Questions</th>
+              <th style="width:22%">Correct Answers</th>
+              <th style="width:22%">Your Answers</th>
+              <th style="width:140px;text-align:center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${xs.map(r => {
+              const stemText = stripHtml(r.q?.stem) || stripHtml(r.q?.stimulus) || r.q?.skill || 'Question';
+              const corrText = choiceDisplay(r.q, answerText(r.q));
+              const userText = r.answer == null ? '—' : choiceDisplay(r.q, r.answer);
+              const numLabel = modFilter === 'all' && t.modules.length > 1 ? r.seq : r.n;
+              return `
+                <tr data-i="${all.indexOf(r)}">
+                  <td class="sd-no">${numLabel}</td>
+                  <td class="sd-q-cell">${esc(stemText)}</td>
+                  <td class="sd-ans-cell">${hideAnswers ? '<span class="muted">•••••</span>' : esc(corrText)}</td>
+                  <td class="sd-your-cell ${r.answer == null ? 'muted' : r.ok ? 'is-ok' : 'is-bad'}">${hideAnswers ? '<span class="muted">•••••</span>' : esc(userText)}</td>
+                  <td class="sd-act-cell">
+                    <button class="sd-review-btn" data-review="${all.indexOf(r)}">Review</button>
+                    <button class="sd-star-btn${r.marked ? ' is-starred' : ''}" data-star="${all.indexOf(r)}" title="Star question" aria-label="Star question">
+                      ${r.marked ? '★' : '☆'}
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    ` : '<p class="muted" style="padding:16px 0">No questions match this filter.</p>';
+
+    view.querySelectorAll('[data-review]').forEach(btn => {
+      btn.onclick = e => {
+        e.stopPropagation();
+        openReview(t, all, xs, +btn.dataset.review);
+      };
+    });
+    view.querySelectorAll('[data-star]').forEach(btn => {
+      btn.onclick = e => {
+        e.stopPropagation();
+        const r = all[+btn.dataset.star];
+        if (!r || !r.m) return;
+        r.m.marks ||= {};
+        r.marked = !r.marked;
+        if (r.marked) r.m.marks[r.id] = true;
+        else delete r.m.marks[r.id];
+        save();
+        table();
+      };
+    });
+    view.querySelectorAll('.sd-table tbody tr[data-i]').forEach(tr => {
+      tr.onclick = () => openReview(t, all, xs, +tr.dataset.i);
+    });
   };
+
   view.querySelectorAll('.qfilter .chip').forEach(b => b.onclick = () => {
-    filter = b.dataset.f; view.querySelectorAll('.qfilter .chip').forEach(x => x.classList.toggle('on', x === b)); table();
+    filter = b.dataset.f;
+    view.querySelectorAll('.qfilter .chip').forEach(x => x.classList.toggle('on', x === b));
+    table();
+  });
+  view.querySelectorAll('.mfilter .chip').forEach(b => b.onclick = () => {
+    modFilter = b.dataset.m;
+    view.querySelectorAll('.mfilter .chip').forEach(x => x.classList.toggle('on', x === b));
+    table();
   });
   table();
 
@@ -114,8 +315,8 @@ function skillsTable(sec, rs) {
 
 // Time per question as bars (green right, red wrong, grey pretest), with the module's average.
 function pacing(t, m, rs) {
-  const used = rs.reduce((a, r) => a + r.secs, 0), allowed = SPEC[m.sec].minutes * 60 * (t.timing || 1), avg = used / (rs.length || 1);
-  const W = 640, H = 120, pad = 22, bw = (W - pad) / rs.length, max = Math.max(60, ...rs.map(r => r.secs));
+  const used = rs.reduce((a, r) => a + r.secs, 0), allowed = (m.minutes || SPEC[m.sec].minutes) * 60 * (t.timing || 1), avg = used / (rs.length || 1);
+  const W = 640, H = 120, pad = 22, bw = (W - pad) / (rs.length || 1), max = Math.max(60, ...rs.map(r => r.secs));
   const bars = rs.map((r, i) => {
     const h = (H - 26) * r.secs / max, x = pad + i * bw + bw * 0.15;
     return `<g><title>${esc(`Question ${r.n}: ${fmtSec(r.secs)}, ${r.pre ? 'pretest' : r.ok ? 'right' : 'wrong'}`)}</title>
@@ -135,6 +336,7 @@ function pacing(t, m, rs) {
 // Review one question at a time, stepping through the current filter.
 function openReview(t, all, list, start) {
   let pos = list.indexOf(all[start]);
+  if (pos < 0) pos = 0;
   const paint = card => {
     const r = list[pos];
     card.innerHTML = `<div class="rev-nav"><span class="muted small">${moduleTitle(r.m)}, question ${r.n} · ${pos + 1} of ${list.length}</span>

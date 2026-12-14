@@ -1142,3 +1142,94 @@ body.testing .leo-mascot { display: none !important; }
 @media (max-width: 760px) {
   .vt-tricks-grid, .vt-choices-2col { grid-template-columns: 1fr; }
 }
+
+
+/* Score Details (Report View) */
+.score-details { max-width: 1120px; margin: 0 auto; }
+.sd-header {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap; margin-bottom: 18px;
+}
+.sd-title { margin: 0 0 10px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: #09090b; }
+.sd-meta-list { display: flex; flex-direction: column; gap: 6px; }
+.sd-meta-item { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #27272a; }
+.sd-meta-item svg { color: #18181b; flex-shrink: 0; }
+.sd-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sd-btn-blue {
+  background: #1d74d8; color: #fff; border: 0; border-radius: 6px;
+  padding: 8px 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.03em;
+  cursor: pointer; transition: background 0.15s ease, transform 0.12s ease;
+}
+.sd-btn-blue:hover { background: #155eb5; transform: translateY(-1px); }
+.sd-eye-btn {
+  width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 1px solid transparent; border-radius: 6px;
+  color: #52525b; cursor: pointer;
+}
+.sd-eye-btn:hover { background: #f4f4f5; color: #09090b; }
+.sd-eye-btn.is-hidden { background: #eff6ff; color: #1d74d8; border-color: #bfdbfe; }
+
+.sd-summary-bar {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  background: #e6f4fb; border-radius: 4px; padding: 20px 12px; margin-bottom: 18px;
+}
+.sd-stat { text-align: center; padding: 4px 12px; position: relative; }
+.sd-stat + .sd-stat::before {
+  content: ''; position: absolute; left: 0; top: 10%; height: 80%; width: 1px; background: #cbd5e1;
+}
+.sd-stat-val { font-size: 32px; font-weight: 700; color: #3f3f46; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sd-stat-lbl { font-size: 12.5px; color: #52525b; margin-top: 4px; font-weight: 500; }
+
+.sd-controls {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  flex-wrap: wrap; margin-bottom: 10px;
+}
+.sd-table-wrap {
+  width: 100%; overflow-x: auto; border: 1px solid #e4e4e7; border-radius: 6px; background: #fff;
+}
+.sd-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+.sd-table thead th {
+  background: #2d2d2d; color: #ffffff; font-weight: 600; padding: 13px 14px;
+  font-size: 13px; white-space: nowrap;
+}
+.sd-table tbody tr {
+  border-bottom: 1px solid #e4e4e7; cursor: pointer; transition: background 0.12s ease;
+}
+.sd-table tbody tr:hover { background: #f8fafc; }
+.sd-table tbody td { padding: 13px 14px; vertical-align: middle; color: #18181b; }
+.sd-no { font-weight: 500; color: #52525b; font-variant-numeric: tabular-nums; }
+.sd-q-cell { line-height: 1.45; color: #27272a; }
+.sd-ans-cell { font-weight: 500; color: #18181b; }
+.sd-your-cell { font-weight: 500; }
+.sd-your-cell.is-ok { color: #15803d; }
+.sd-your-cell.is-bad { color: #b91c1c; }
+.sd-act-cell { text-align: center; white-space: nowrap; }
+.sd-review-btn {
+  background: #fff; border: 1px solid #18181b; color: #18181b; border-radius: 999px;
+  padding: 5px 16px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.sd-review-btn:hover { background: #18181b; color: #fff; }
+.sd-star-btn {
+  background: transparent; border: 0; font-size: 18px; line-height: 1;
+  color: #71717a; cursor: pointer; margin-left: 8px; vertical-align: middle; padding: 2px 4px;
+}
+.sd-star-btn.is-starred { color: #f59e0b; }
+
+.sd-analytics { margin-top: 28px; padding-top: 22px; border-top: 1px solid #e4e4e7; }
+
+.sd-confetti-wrap {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden;
+}
+.sd-confetti-piece {
+  position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px;
+  animation: sd-fall linear forwards;
+}
+@keyframes sd-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+}
+@media (max-width: 720px) {
+  .sd-summary-bar { grid-template-columns: 1fr; gap: 12px; }
+  .sd-stat + .sd-stat::before { display: none; }
+}
