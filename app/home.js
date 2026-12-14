@@ -90,33 +90,28 @@ export function renderHome(view) {
 
     <!-- 4 Balanced KPI Cards -->
     <div class="sh-kpis">
-      <div class="sh-card sh-score-card">
-        <div class="sh-card-top">
-          <span>${latestTest?.score?.total ? 'Latest Score' : 'Estimated Score'}</span>
-          <span class="sh-kpi-icon blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></span>
-        </div>
-        <div class="sh-score-gauge-row">
-          <div class="sh-score-gauge-wrap">
-            <svg class="sh-score-ring" viewBox="0 0 110 110" width="96" height="96" aria-hidden="true">
-              <defs>
-                <linearGradient id="shScoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#3b82f6"/>
-                  <stop offset="100%" stop-color="#1d4ed8"/>
-                </linearGradient>
-              </defs>
-              <circle class="sh-ring-bg" cx="55" cy="55" r="46"/>
-              <circle class="sh-ring-fg" cx="55" cy="55" r="46"
-                style="--circ:${ringCirc};--target:${ringOffset};"
-                stroke="url(#shScoreGrad)"/>
-            </svg>
-            <div class="sh-score-center">
-              <span class="sh-score-num" id="sh-score-num" data-target="${currentScore ?? ''}">${currentScore ? minScore : '—'}</span>
-              ${currentScore ? `<span class="sh-score-max">/ ${maxScore}</span>` : ''}
-            </div>
-          </div>
-          <div class="sh-score-breakdown">
-            <div class="sh-sb-row"><span>R&amp;W</span><b>${latestTest?.score?.rw?.scaled ?? estRw?.scaled ?? '—'}</b></div>
-            <div class="sh-sb-row"><span>Math</span><b>${latestTest?.score?.math?.scaled ?? estMath?.scaled ?? '—'}</b></div>
+      <div class="sh-score-standalone">
+        <div class="sh-score-gauge-wrap">
+          <svg class="sh-score-ring" viewBox="0 0 140 140" width="168" height="168" aria-hidden="true">
+            <defs>
+              <linearGradient id="shScoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+            </defs>
+            <circle class="sh-ring-bg" cx="70" cy="70" r="58"/>
+            <circle class="sh-ring-fg" cx="70" cy="70" r="58"
+              style="--circ:364.42;--target:${+(364.42 * (1 - scorePct)).toFixed(2)};"
+              stroke="url(#shScoreGrad)"/>
+          </svg>
+          <div class="sh-score-center">
+            <span class="sh-score-kicker">${latestTest?.score?.total ? 'Latest Score' : 'Est. Score'}</span>
+            <span class="sh-score-num" id="sh-score-num" data-target="${currentScore ?? ''}">${currentScore ? minScore : '—'}</span>
+            <span class="sh-score-max">${currentScore ? `of ${maxScore}` : 'No score yet'}</span>
+            ${(latestTest?.score?.rw?.scaled || estRw?.scaled || latestTest?.score?.math?.scaled || estMath?.scaled) ? `
+              <span class="sh-score-splits">RW ${latestTest?.score?.rw?.scaled ?? estRw?.scaled ?? '—'} · M ${latestTest?.score?.math?.scaled ?? estMath?.scaled ?? '—'}</span>
+            ` : ''}
           </div>
         </div>
       </div>
