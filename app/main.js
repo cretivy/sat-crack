@@ -14,7 +14,7 @@ import { renderPlan } from './plan.js';
 import { renderData } from './dataview.js';
 import { initFirebase, updateAuthUI, scheduleCloudSync, setupAuthGate, onAuth } from './firebase.js';
 import { initMascot, nudgeMascot } from './mascot.js';
-import { $, $$, keys, toast, n, nav, closeModal, textScale, install, reportProblemURL } from './util.js';
+import { $, $$, keys, toast, n, nav, closeModal, textScale, reportProblemURL } from './util.js';
 
 onSave(scheduleCloudSync);
 
@@ -209,13 +209,8 @@ onSync(({ serverOk }) => {
   el.classList.toggle('linked', linked && serverOk);
 });
 
-// ---------- install button, text size ----------
+// ---------- text size ----------
 textScale.apply();
-const installBtn = $('#install');
-const paintInstall = () => { installBtn.hidden = !install.event || install.standalone(); };
-addEventListener('beforeinstallprompt', () => setTimeout(paintInstall));
-addEventListener('appinstalled', () => { installBtn.hidden = true; toast('Installed. Open SAT Practice from your home screen or app list.'); });
-installBtn.onclick = async () => { await install.prompt(); paintInstall(); };
 
 // ---------- boot ----------
 (async () => {
