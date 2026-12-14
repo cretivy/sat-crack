@@ -233,7 +233,7 @@ function nextModule(t, i) {
       ans: {}, marks: {}, struck: {}, secs: {}, idx: 0,
       submitted: false,
       routed: false,
-      remaining: t.timing === 0 ? 0 : (t.moduleMinutes ? t.moduleMinutes * 60 : SPEC[fm.sec].minutes * 60) * (t.timing || 1)
+      remaining: t.timing === 0 ? 0 : (fm.minutes ? fm.minutes * 60 : (t.moduleMinutes ? t.moduleMinutes * 60 : SPEC[fm.sec].minutes * 60)) * (t.timing || 1)
     };
   }
   const used = new Set(t.modules.flatMap(m => m.ids));

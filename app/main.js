@@ -5,6 +5,7 @@ import { renderHome } from './home.js';
 import { renderPractice, refreshPractice, nextQuestion, settings, wanted } from './practice.js';
 import { renderTests, testRunning, refreshTests } from './tests.js';
 import { renderPredictions, predictionRunning } from './predictions.js';
+import { renderPastPapers, pastPaperRunning } from './pastpapers.js';
 import { renderHomework, homeworkRunning, setPendingHomeworkCode, resumeLockedHomeworkIfAny } from './homework.js';
 import { renderVocab } from './vocab.js';
 import { renderStats } from './stats.js';
@@ -17,14 +18,14 @@ import { $, $$, keys, toast, n, nav, closeModal, textScale, install, reportProbl
 
 onSave(scheduleCloudSync);
 
-const VIEWS = ['home', 'practice', 'tests', 'predictions', 'homework', 'vocab', 'stats', 'browse', 'plan', 'data'];
+const VIEWS = ['home', 'practice', 'tests', 'predictions', 'pastpapers', 'homework', 'vocab', 'stats', 'browse', 'plan', 'data'];
 let current = null;
 
 function show(v) {
   if (!VIEWS.includes(v)) return;
   if (homeworkRunning() && v !== current) return toast('Locked homework in progress. Submit your test to finish.');
-  if ((testRunning() || predictionRunning()) && v !== current) return toast('Use "Save & exit" to leave the test first.');
-  if (!testRunning() && !predictionRunning() && !homeworkRunning()) document.body.classList.remove('testing');
+  if ((testRunning() || predictionRunning() || pastPaperRunning()) && v !== current) return toast('Use "Save & exit" to leave the test first.');
+  if (!testRunning() && !predictionRunning() && !pastPaperRunning() && !homeworkRunning()) document.body.classList.remove('testing');
   current = v;
   for (const name of VIEWS) {
     const el = $('#v-' + name);
@@ -32,7 +33,7 @@ function show(v) {
   }
   const VIEW_LABELS = {
     home: 'Dashboard', practice: 'Practice', tests: 'Mock Tests', predictions: 'Predictions',
-    homework: 'Homework', vocab: 'Vocab & Sprint', stats: 'Stats', browse: 'Question Bank', plan: 'Study Plan', data: 'Bank Data'
+    pastpapers: 'Past Papers', homework: 'Homework', vocab: 'Vocab & Sprint', stats: 'Stats', browse: 'Question Bank', plan: 'Study Plan', data: 'Bank Data'
   };
   const crumb = $('#crumb-view');
   if (crumb) crumb.textContent = VIEW_LABELS[v] || v;
@@ -52,6 +53,7 @@ function show(v) {
     else if (v === 'practice') renderPractice(view);
     else if (v === 'tests') renderTests(view);
     else if (v === 'predictions') renderPredictions(view);
+    else if (v === 'pastpapers') renderPastPapers(view);
     else if (v === 'homework') renderHomework(view);
     else if (v === 'vocab') renderVocab(view);
     else if (v === 'stats') renderStats(view, { browseSkill });
@@ -61,7 +63,7 @@ function show(v) {
   } catch (err) {
     console.error(`Error rendering view ${v}:`, err);
   }
-  if (v !== 'tests' && v !== 'predictions') keys.ctl = null;
+  if (v !== 'tests' && v !== 'predictions' && v !== 'pastpapers') keys.ctl = null;
   view.classList.remove('view-enter');
   void view.offsetWidth;
   view.classList.add('view-enter');
@@ -102,6 +104,7 @@ const repaint = () => {
   else if (current === 'practice') { refreshPractice(); if (!$('#pcard')?._ctl) nextQuestion(); }
   else if (current === 'tests') refreshTests();
   else if (current === 'predictions') { const v = $('#v-predictions'); if (v && !v.hidden) renderPredictions(v); }
+  else if (current === 'pastpapers') { const v = $('#v-pastpapers'); if (v && !v.hidden) renderPastPapers(v); }
   else if (current === 'stats') { const v = $('#v-stats'); if (v && !v.hidden) renderStats(v, { browseSkill }); }
 };
 onAuth(() => {
@@ -229,7 +232,7 @@ installBtn.onclick = async () => { await install.prompt(); paintInstall(); };
     await loadSeed();
   }
   // Ensure December 5 & December 19 predictions questions are always populated
-  for (const url of ['data/predictions_dec5.json', 'data/predictions_dec19_math.json']) {
+  for (const url of ['data/predictions_dec5.json', 'data/predictions_dec19_math.json', 'data/past_papers.json']) {
     try {
       const pr = await fetch(url, { cache: 'no-store' });
       if (pr.ok) {
