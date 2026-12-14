@@ -1256,3 +1256,21 @@ body.testing .leo-mascot { display: none !important; }
   .sd-summary-bar { grid-template-columns: 1fr; gap: 12px; }
   .sd-stat + .sd-stat::before { display: none; }
 }
+
+/* Clean Dashboard Refinements */
+.sh-kpi-den { font-size: 16px; font-weight: 500; color: var(--muted); margin-left: 2px; }
+.sh-mini-bar {
+  height: 5px; background: #f4f4f5; border-radius: 999px; overflow: hidden; margin: 8px 0 6px;
+}
+.sh-mini-bar span {
+  display: block; height: 100%; background: #2563eb; border-radius: inherit; transition: width .35s var(--ease);
+}
+.sh-right-col { display: flex; flex-direction: column; gap: 16px; }
+.sh-focus-card { padding: 18px 20px; }
+.sh-launch-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1020px) {
+  .sh-launch-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .sh-launch-4 { grid-template-columns: 1fr; }
+}

@@ -1,4 +1,5 @@
-// Shadcn Dashboard Home: pure white surface, crisp Zinc borders, 4 KPI cards, overview bar chart & recent tests.
+// Clean Shadcn Dashboard Home: clear hierarchy, 4 balanced KPI cards, 8-day activity chart,
+// study plan + recent scores, and 4 quick-start cards.
 import { state, save } from './store.js';
 import { bank, attemptsById } from './data.js';
 import { estimateFromPractice } from './scoring.js';
@@ -13,9 +14,6 @@ export function renderHome(view) {
   const A = attemptsById();
   const right = H.filter(x => x.correct).length;
   const acc = H.length ? pct(right, H.length) : 0;
-
-  let streak = 0;
-  for (let i = H.length - 1; i >= 0 && H[i].correct; i--) streak++;
 
   const withBand = H.map(x => ({ ...x, q: bank.byId.get(x.id) })).filter(x => x.q);
   const estRw = estimateFromPractice('rw', withBand.filter(x => x.q.section === 'Reading & Writing'), bank.Q);
@@ -48,19 +46,24 @@ export function renderHome(view) {
   }
   const maxDay = Math.max(10, ...days.map(d => d.count));
 
+  const destForTest = t => {
+    if (t.pastPaperId || (t.name || '').startsWith('2023 March')) return 'pastpapers';
+    if ((t.name || '').includes('Prediction')) return 'predictions';
+    return 'tests';
+  };
+
   view.innerHTML = `
     <div class="sh-header">
       <div>
-        <h2>${firstName ? `Dashboard · ${esc(firstName)}` : 'Dashboard'}</h2>
-        <p class="muted">Track your SAT readiness, launch mock exams, and review recent scores.</p>
+        <h2>${firstName ? `Welcome back, ${esc(firstName)}` : 'Dashboard'}</h2>
+        <p class="muted">Your SAT progress, daily practice goal, and quick actions in one place.</p>
       </div>
       <div class="sh-header-actions">
         <button type="button" class="btn-lite small" id="home-set-goal">
           ${targetScore || daysLeft !== null
-            ? `🎯 ${targetScore ? `Goal ${targetScore}` : 'Goal'}${daysLeft !== null ? ` · ${daysLeft}d left` : ''}`
-            : '🎯 Set Exam Goal'}
+            ? `Goal: ${targetScore || '—'}${daysLeft !== null ? ` · ${daysLeft}d left` : ''}`
+            : 'Set Exam Goal'}
         </button>
-        <button class="btn-lite" data-go="predictions">Dec 19 Predictions</button>
         <button class="sh-btn-dark" data-go="tests">Start Mock Test</button>
       </div>
     </div>
@@ -73,51 +76,31 @@ export function renderHome(view) {
               <b>${esc(t.name)}</b>
               <div class="muted small">Started ${fmtDate(t.started)} · ${progressText(t)}${timingLabel(t) ? ` · ${timingLabel(t)}` : ''}</div>
             </div>
-            <button class="sh-btn-dark small" data-go="${(t.name || '').includes('Prediction') ? 'predictions' : 'tests'}">Resume</button>
+            <button class="sh-btn-dark small" data-go="${destForTest(t)}">Resume</button>
           </div>
         `).join('')}
       </div>
     ` : ''}
 
-    <!-- Daily Homework & Mock Study Path Habit Card -->
-    <div class="panel sp-home-banner${daily.doneToday ? ' done' : ''}">
-      <div class="sp-home-left">
-        <div class="sp-home-badges">
-          <span class="pexam-tag ${daily.doneToday ? 'blue' : 'gold'}">${daily.doneToday ? 'Daily Goal Met ✓' : 'Daily Homework Due'}</span>
-          <span class="chip small">🔥 ${daily.streakDays}-day streak</span>
-          ${studyPath?.weak?.[0] ? `<span class="muted small">Focus: <b>${esc(studyPath.weak[0].domain)}</b></span>` : ''}
-        </div>
-        <div class="sp-home-prog">
-          <b>${daily.todayCount} / ${daily.goal} questions today</b>
-          <div class="qb-prog-bar"><span style="width:${daily.pct}%"></span></div>
-        </div>
-      </div>
-      <div class="sp-home-actions">
-        <button type="button" class="btn-lite small" data-go="plan">View 7-Day Path</button>
-        <button type="button" class="sh-btn-dark small" id="home-daily-hw">
-          ${daily.doneToday ? 'Bonus Practice' : 'Do Today’s Homework'}
-        </button>
-      </div>
-    </div>
-
-    <!-- 4 Shadcn KPI Cards -->
+    <!-- 4 Balanced KPI Cards -->
     <div class="sh-kpis">
       <div class="sh-card">
         <div class="sh-card-top">
-          <span>${latestTest?.score?.total ? 'Latest Mock Score' : 'Estimated Score'}</span>
+          <span>${latestTest?.score?.total ? 'Latest Score' : 'Estimated Score'}</span>
           <span class="sh-kpi-icon blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></span>
         </div>
         <div class="sh-kpi-val">${currentScore ?? '—'}</div>
-        <div class="sh-kpi-sub">${latestTest?.score?.rw?.scaled || estRw?.scaled ? `R&W ${latestTest?.score?.rw?.scaled ?? estRw?.scaled ?? '—'} · Math ${latestTest?.score?.math?.scaled ?? estMath?.scaled ?? '—'}` : 'Complete 20+ questions per section'}</div>
+        <div class="sh-kpi-sub">${latestTest?.score?.rw?.scaled || estRw?.scaled ? `R&W ${latestTest?.score?.rw?.scaled ?? estRw?.scaled ?? '—'} · Math ${latestTest?.score?.math?.scaled ?? estMath?.scaled ?? '—'}` : 'Solve 20+ questions to estimate'}</div>
       </div>
 
       <div class="sh-card">
         <div class="sh-card-top">
-          <span>Questions Solved</span>
-          <span class="sh-kpi-icon violet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></span>
+          <span>Daily Goal</span>
+          <span class="sh-kpi-icon amber"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
         </div>
-        <div class="sh-kpi-val">${n(H.length)}</div>
-        <div class="sh-kpi-sub">${n(A.size)} of ${n(totalBank)} unique seen</div>
+        <div class="sh-kpi-val">${daily.todayCount}<span class="sh-kpi-den">/${daily.goal}</span></div>
+        <div class="sh-mini-bar"><span style="width:${daily.pct}%"></span></div>
+        <div class="sh-kpi-sub">${daily.doneToday ? 'Goal completed today' : `${Math.max(0, daily.goal - daily.todayCount)} left today`} · ${daily.streakDays}d streak</div>
       </div>
 
       <div class="sh-card">
@@ -126,20 +109,20 @@ export function renderHome(view) {
           <span class="sh-kpi-icon emerald"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
         </div>
         <div class="sh-kpi-val">${H.length ? acc + '%' : '—'}</div>
-        <div class="sh-kpi-sub">${right} correct · ${streak} current streak</div>
+        <div class="sh-kpi-sub">${n(right)} correct · ${n(A.size)}/${n(totalBank)} bank seen</div>
       </div>
 
       <div class="sh-card">
         <div class="sh-card-top">
           <span>Mocks Completed</span>
-          <span class="sh-kpi-icon amber"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
+          <span class="sh-kpi-icon violet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
         </div>
         <div class="sh-kpi-val">${doneTests.length}</div>
         <div class="sh-kpi-sub">${doneTests.length ? `Last: ${fmtDate(doneTests[0].finished)}` : 'No mock tests finished yet'}</div>
       </div>
     </div>
 
-    <!-- Shadcn 2-Column Main Grid -->
+    <!-- 2-Column Main Section -->
     <div class="sh-main-grid">
       <div class="sh-card">
         <div class="sh-box-head">
@@ -147,7 +130,7 @@ export function renderHome(view) {
             <h3>Activity Overview</h3>
             <span class="muted small">Questions answered over the last 8 days</span>
           </div>
-          <button class="linkbtn" data-go="stats">Full Analytics →</button>
+          <button class="linkbtn" data-go="stats">Analytics →</button>
         </div>
         <div class="sh-chart-wrap">
           <svg viewBox="0 0 480 190" width="100%" role="img" aria-label="8-day practice activity">
@@ -163,8 +146,8 @@ export function renderHome(view) {
               return `
                 <g>
                   <title>${d.label}: ${d.count} questions</title>
-                  <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="5" fill="${d.count > 0 ? '#09090b' : '#f4f4f5'}"></rect>
-                  ${d.count > 0 ? `<text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="600" fill="#09090b">${d.count}</text>` : ''}
+                  <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="5" fill="${d.count > 0 ? '#2563eb' : '#f4f4f5'}"></rect>
+                  ${d.count > 0 ? `<text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="600" fill="#18181b">${d.count}</text>` : ''}
                   <text x="${x + barW / 2}" y="176" text-anchor="middle" font-size="11" fill="#71717a">${d.label}</text>
                 </g>`;
             }).join('')}
@@ -172,56 +155,76 @@ export function renderHome(view) {
         </div>
       </div>
 
-      <div class="sh-card">
-        <div class="sh-box-head">
-          <div>
-            <h3>Recent Scores</h3>
-            <span class="muted small">Your latest completed mock exams</span>
+      <div class="sh-right-col">
+        <!-- Today's Focus Action Card -->
+        <div class="sh-card sh-focus-card">
+          <div class="sh-box-head" style="margin-bottom:10px;">
+            <div>
+              <h3>Today’s Study Focus</h3>
+              <span class="muted small">${studyPath?.weak?.[0] ? `Priority: ${esc(studyPath.weak[0].domain)}` : 'Adaptive daily practice set'}</span>
+            </div>
+            <button class="linkbtn" data-go="plan">7-Day Path →</button>
           </div>
-          <button class="linkbtn" data-go="tests">All tests →</button>
+          <button type="button" class="sh-btn-dark" id="home-daily-hw" style="width:100%;">
+            ${daily.doneToday ? 'Practice Bonus Set (15 Qs)' : `Start Daily Homework (${Math.max(5, daily.goal - daily.todayCount)} Qs)`}
+          </button>
         </div>
-        ${doneTests.length ? `
-          <div class="sh-recent-list">
-            ${doneTests.slice(0, 5).map(t => {
-              const tag = (t.name || '').includes('Math') ? 'M' : (t.name || '').includes('Prediction') ? 'P' : 'S';
-              return `
-                <div class="sh-recent-item" data-go="${(t.name || '').includes('Prediction') ? 'predictions' : 'tests'}">
-                  <div class="sh-avatar">${tag}</div>
-                  <div class="sh-recent-info">
-                    <b>${esc(t.name)}</b>
-                    <span>${fmtDate(t.finished || t.started)}</span>
-                  </div>
-                  <div class="sh-recent-val">${t.score?.total ?? '—'}</div>
-                </div>`;
-            }).join('')}
+
+        <!-- Recent Scores Card -->
+        <div class="sh-card" style="flex:1;">
+          <div class="sh-box-head">
+            <div>
+              <h3>Recent Scores</h3>
+              <span class="muted small">Latest finished mocks</span>
+            </div>
+            <button class="linkbtn" data-go="tests">All tests →</button>
           </div>
-        ` : `
-          <div class="empty-state" style="border:0;padding:24px 8px;">
-            <b>No completed tests yet</b>
-            <p>Take a mock test or prediction exam to see your score history here.</p>
-            <button class="btn-lite small" data-go="tests">Start First Test</button>
-          </div>
-        `}
+          ${doneTests.length ? `
+            <div class="sh-recent-list">
+              ${doneTests.slice(0, 4).map(t => {
+                const tag = (t.name || '').includes('Math') ? 'M' : (t.name || '').includes('Prediction') ? 'P' : (t.pastPaperId ? 'PP' : 'S');
+                return `
+                  <div class="sh-recent-item" data-go="${destForTest(t)}">
+                    <div class="sh-avatar">${tag}</div>
+                    <div class="sh-recent-info">
+                      <b>${esc(t.name)}</b>
+                      <span>${fmtDate(t.finished || t.started)}</span>
+                    </div>
+                    <div class="sh-recent-val">${t.score?.total ?? '—'}</div>
+                  </div>`;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="empty-state" style="border:0;padding:18px 8px;">
+              <b>No completed tests yet</b>
+              <p>Take a mock or past paper to see your score history here.</p>
+            </div>
+          `}
+        </div>
       </div>
     </div>
 
-    <!-- Quick Launch Section -->
+    <!-- Clean 4-Tile Quick Start -->
     <div class="sh-section-head">
-      <h3>Quick Launch</h3>
-      <span class="muted small">Official Bluebook format · Timed &amp; scored</span>
+      <h3>Quick Start</h3>
+      <span class="muted small">Jump straight into a mode</span>
     </div>
-    <div class="sh-launch-grid">
-      <button class="sh-launch-card" data-go="predictions">
-        <div class="sh-lc-top"><b>December 19 Predictions</b><span class="score-badge">Math A &amp; B</span></div>
-        <p>Two full 44-question Math-only mocks with Desmos and 200–800 IRT scoring.</p>
+    <div class="sh-launch-grid sh-launch-4">
+      <button class="sh-launch-card" data-go="practice">
+        <div class="sh-lc-top"><b>Practice</b><span class="score-badge neutral">Custom</span></div>
+        <p>Drill Reading &amp; Writing or Math by skill and difficulty band.</p>
       </button>
       <button class="sh-launch-card" data-go="tests">
-        <div class="sh-lc-top"><b>Full-Length Digital SAT</b><span class="score-badge neutral">98 Qs</span></div>
-        <p>Adaptive Reading &amp; Writing + Math modules with 10-minute break.</p>
+        <div class="sh-lc-top"><b>Mock Tests</b><span class="score-badge neutral">98 Qs</span></div>
+        <p>Full adaptive Digital SAT with official Bluebook timer and tools.</p>
       </button>
-      <button class="sh-launch-card" data-go="homework">
-        <div class="sh-lc-top"><b>Homework &amp; Proctoring</b><span class="score-badge neutral">Locked</span></div>
-        <p>Join teacher-assigned timed exams or manage your class results.</p>
+      <button class="sh-launch-card" data-go="pastpapers">
+        <div class="sh-lc-top"><b>Past Papers</b><span class="score-badge">2023 March A</span></div>
+        <p>54-question R&amp;W past-paper mock (27 Qs · 32 min per module).</p>
+      </button>
+      <button class="sh-launch-card" data-go="predictions">
+        <div class="sh-lc-top"><b>Predictions</b><span class="score-badge neutral">Dec 5 &amp; 19</span></div>
+        <p>Targeted R&amp;W and Math-only prediction exams with Desmos.</p>
       </button>
     </div>
   `;
